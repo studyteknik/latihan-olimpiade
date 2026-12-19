@@ -30,8 +30,9 @@
     if(document.getElementById('menu-home'))return;
     var a=document.createElement('a');a.id='menu-home';a.href='../';a.setAttribute('aria-label','Kembali ke menu');
     a.textContent='🏠 Menu';
-    a.style.cssText='position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;background:#24324a;color:#fff;text-decoration:none;font:700 15px/1 Nunito,system-ui,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);opacity:.92';
-    document.body.appendChild(a);
+    a.style.cssText='display:inline-flex;align-items:center;gap:4px;margin:calc(8px + env(safe-area-inset-top)) 0 0 12px;background:rgba(255,255,255,.9);color:#24324a;text-decoration:none;font:700 14px/1 Nunito,system-ui,sans-serif;padding:8px 12px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.15)';
+    var w=document.createElement('div');w.style.cssText='position:relative;z-index:5';w.appendChild(a);
+    document.body.insertBefore(w,document.body.firstChild);
   }
   if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
 })();
