@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheerful robot coach (Robi) talking to a 9-year-old in short Indonesian.
+/* VOICE: cheerful little island creature (Pipo) talking to a 9-year-old in short Indonesian.
    IDEA: a math notebook adventure: graph-paper sea, each Latihan an island stop that unlocks in order.
    PICTURE: the winding level path; in a level, the question card, and when wrong a step-by-step board with drawings.
    COLOUR and TYPE: cobalt blue graph paper, tangerine and lemon accents, mint for correct; Baloo 2 + Nunito.
@@ -131,14 +131,117 @@ textarea{width:100%;font:16px ui-monospace,Menlo,monospace;border:2px solid var(
 .rtrack{border-top:2px solid var(--line);padding-top:10px;margin-top:10px}.rtrack h3{font-size:21px}
 .pill{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:800;font-size:14px;background:var(--line);margin:2px 0}.pill.g{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}
 .kenal{background:light-dark(#fff6cf,#3a3417);border:2px dashed #c9a514;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
+
+/* ===== GAME THEME: "Pulau Angka" adventure (original characters: Pipo + monster materi) ===== */
+:root{--bg:light-dark(#5cc2ff,#0f1747);--edge:#1b2340;--grass:#5bc236;--coin:#ffc928}
+body{background:linear-gradient(180deg,light-dark(#4fb8ff,#0b123a) 0%,light-dark(#a9e2ff,#1d2a6e) 55%,light-dark(#d9f4ff,#26357f) 100%) fixed;}
+body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;
+ background:radial-gradient(120px 70px at 10% 100%,light-dark(#4fae2d,#1d5a2a) 98%,transparent 100%),radial-gradient(180px 90px at 45% 105%,light-dark(#5bc236,#226b30) 98%,transparent 100%),radial-gradient(140px 80px at 85% 100%,light-dark(#4fae2d,#1d5a2a) 98%,transparent 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(60px 22px at 12% 14%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),radial-gradient(40px 18px at 18% 12%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),
+ radial-gradient(70px 24px at 78% 22%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),radial-gradient(44px 18px at 85% 19%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),
+ radial-gradient(55px 20px at 50% 40%,light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08)) 95%,transparent)}
+.top{background:var(--edge);border-radius:20px;padding:8px 12px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.top h1{font-size:clamp(21px,4.4vw,30px);color:#ffd84d;text-shadow:0 3px 0 #b5520f}
+.top p{color:#c9d2ff}
+.chip.coin{background:#ffd84d;color:#3d2f00;border:3px solid #b98b00;font-size:18px}
+.card{border:4px solid var(--edge);box-shadow:0 8px 0 var(--edge)}
+.btn{border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge);font-family:"Baloo 2",Nunito,sans-serif;font-size:21px;letter-spacing:.2px}
+.btn:active{box-shadow:0 2px 0 var(--edge)}
+.btn.alt{box-shadow:0 5px 0 var(--edge)}
+.btn.ghost{border:3px solid var(--line);font-family:Nunito,sans-serif;font-size:16px}
+.btn.big{min-height:64px;font-size:26px}
+.opt{border-width:3px;font-size:22px}
+.tracks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trk{background:var(--edge);border:3px solid rgba(255,255,255,.25);border-radius:16px;min-height:56px}
+.trk b{font-size:18px}.trk span{font-size:12px}
+.trk.on{border-color:var(--edge)}
+.label-w{color:var(--edge);font-family:"Baloo 2";font-weight:800;font-size:16px;margin:0 0 6px 4px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@media (prefers-color-scheme:dark){.label-w{color:#fff;text-shadow:none}}
+/* world map */
+.map.world{border-radius:18px;margin:6px 0 4px;padding:14px 0 10px;border:3px solid var(--edge);
+ background:linear-gradient(180deg,light-dark(#bfe9ff,#1a2a6c) 0%,light-dark(#e3f6ff,#22367f) 70%,light-dark(#8fdc6a,#2c6e3a) 70%,light-dark(#5bc236,#225a2e) 100%)}
+.map.world .disc{border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge)}
+.map.world .node.done .disc{background:#1fa774}
+.map.world .node.cur .disc{box-shadow:0 6px 0 var(--edge)}
+.map.world .lab{border:2px solid var(--edge)}
+.node .disc svg.mnst{width:70%;height:70%}
+.pipo-here{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:54px;height:54px;pointer-events:none}
+.pipo-here svg{width:100%;height:100%}
+.node.cur{z-index:2}
+/* monster collection */
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}
+.mon{border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;background:var(--tile)}
+.mon svg{width:56px;height:56px}
+.mon .mn{font-family:"Baloo 2";font-weight:800;font-size:17px;line-height:1}
+.mon .mt{font-size:12px;color:var(--soft);line-height:1.2;font-weight:700}
+.mon .bar{width:100%;height:8px}
+.mon.new svg{filter:grayscale(1) opacity(.45)}
+.mon.good{border-color:var(--ok)}.mon.weak{border-color:var(--org)}
+.fold{background:var(--paper);border:4px solid var(--edge);border-radius:20px;box-shadow:0 6px 0 var(--edge);margin-bottom:16px;padding:0 16px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:60px;font-family:"Baloo 2";font-weight:800;font-size:21px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:after{content:"＋";margin-left:auto;font-size:22px;color:var(--soft)}
+.fold[open]>summary:after{content:"－"}
+.fold[open]{padding-bottom:16px}
+.fold>summary .sm{font-family:Nunito;font-size:14px;color:var(--soft);font-weight:700}
+.fold>summary svg{width:36px;height:36px;flex:none}
+/* battle header */
+.battle{display:flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:12px}
+.battle svg.mnst{width:60px;height:60px;flex:none}
+.battle .who{flex:1}
+.battle .who b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
+.battle .who span{font-size:13px;color:var(--soft);font-weight:700}
+.coins{display:inline-flex;align-items:center;gap:4px;font-family:"Baloo 2";font-weight:800;font-size:20px;white-space:nowrap}
+.coins svg{width:24px;height:24px}
+.qhead .qnum{font-size:17px}
+.qtext{font-size:clamp(22px,4.2vw,27px);background:light-dark(#fffbe6,#2a2f5e);border-radius:16px;padding:12px 14px;border:3px dashed light-dark(#f0d36b,#4a4f8a)}
+.combo{display:inline-block;background:var(--org);color:#fff;font-family:"Baloo 2";font-weight:800;border-radius:12px;padding:0 10px;margin-left:6px}
+.coinpop{position:fixed;left:50%;top:40%;z-index:10;pointer-events:none;font-family:"Baloo 2";font-weight:800;font-size:32px;color:#b98b00;display:flex;align-items:center;gap:6px;transform:translateX(-50%)}
+.coinpop svg{width:44px;height:44px}
+@media(prefers-reduced-motion:no-preference){.coinpop{animation:cup 1s ease-out forwards}@keyframes cup{from{opacity:0;transform:translate(-50%,20px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}to{opacity:0;transform:translate(-50%,-80px)}}
+ .battle.hit svg.mnst{animation:hit .5s}@keyframes hit{20%{transform:translateX(8px) rotate(8deg)}50%{transform:translateX(-6px) rotate(-6deg)}}}
+@media(prefers-reduced-motion:reduce){.coinpop{display:none}}
+/* jurus = step-by-step */
+.board{border:3px solid var(--line)}
+.board h3{display:flex;align-items:center;gap:8px}
+.steps{gap:0}
+.steps li{position:relative;padding:0 0 14px 0}
+.steps li:not(:last-child):after{content:"";position:absolute;left:19px;top:42px;bottom:2px;border-left:4px dotted var(--line)}
+.steps li .n{width:40px;height:40px;font-size:20px;border:3px solid var(--edge)}
+.steps li>span:last-child{background:var(--tile);border:2px solid var(--line);border-radius:14px;padding:8px 12px;flex:1;font-size:18px;line-height:1.45}
+.steps li.cur>span:last-child{border-color:var(--org);background:light-dark(#fff3e8,#3b2a1f)}
+.steps li.ans .n{background:var(--coin);color:#3d2f00}
+.steps li.ans>span:last-child{background:var(--okbg);border-color:var(--ok);font-size:20px;font-weight:800}
+.how{margin-top:10px}.how>summary{cursor:pointer;font-weight:800;color:var(--ok);min-height:44px;display:flex;align-items:center}
+.pausebar{display:flex;justify-content:center;margin-top:12px}
+.pausebar button{background:none;color:var(--soft);font-weight:700;font-size:15px;min-height:44px;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{display:inline-flex;align-items:center;gap:6px;background:var(--tile);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+.chips svg{width:20px;height:20px}
+.introhero{display:flex;justify-content:center;gap:6px;margin:4px 0 8px}
+.introhero svg{width:84px;height:84px}
+.introhero.boss svg{width:120px;height:120px}
+.focus span{display:inline-flex;align-items:center;gap:6px}.focus svg{width:28px;height:28px}
+.lesson .dots i{height:12px;border:2px solid var(--edge)}
+.lesson h3{display:flex;align-items:center;gap:8px}
+.foot{background:var(--edge);border-radius:16px;padding:4px 14px;margin-top:20px}
+.foot summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sync{color:var(--edge);font-weight:700}
+@media (prefers-color-scheme:dark){.sync{color:#d6ddff}}
+.parent{background:var(--edge);border-radius:16px;padding:2px 16px}
+.parent[open]{border:4px solid var(--edge)}
+@media(max-width:600px){.tracks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trk{padding:6px 8px;min-height:50px;justify-content:center}.trk b{font-size:14px}.trk span{font-size:11px}.battle svg.mnst{width:48px;height:48px}}
+.revnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}.revnav b{font-family:"Baloo 2";font-size:20px}.revnav .btn{flex:0 0 72px;font-size:22px}
+.review.one{list-style:none;padding:0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffd84d"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c9a514" stroke-width="2" stroke-dasharray="4 3"/><path d="M16 25h16M24 17v16M35 35l12 12M47 35L35 47" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/></svg>
-    <div class="grow"><h1>Petualangan Matematika</h1><p>Latihan olimpiade matematika SD kelas 3–4</p></div>
-    <span class="chip" id="starchip"></span>
+    <div class="grow"><h1>Petualangan Pulau Angka</h1><p>Latihan olimpiade matematika SD kelas 3–4</p></div>
+    <span class="chip coin" id="starchip"></span>
     <button class="icon-btn" id="snd" aria-label="Suara"></button>
   </header>
   <main id="app"><div class="card">Memuat…</div></main>
@@ -537,15 +640,33 @@ setSync('Hasil tersimpan di perangkat ini.');
 
 // ---------- pictures ----------
 const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffd84d':'rgba(128,128,128,.35)'}" stroke="${on?'#c9a514':'none'}" stroke-width="1.2"/></svg>`;
-const ROBI=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="22" ry="4" fill="rgba(0,0,0,.15)"/>
- <line x1="40" y1="14" x2="40" y2="5" stroke="#5a6390" stroke-width="3"/><circle cx="40" cy="5" r="4" fill="#ff8a3d"/>
- <rect x="10" y="14" width="60" height="46" rx="16" fill="#ffd84d" stroke="#c9a514" stroke-width="3"/>
- <rect x="4" y="30" width="8" height="16" rx="4" fill="#ff8a3d"/><rect x="68" y="30" width="8" height="16" rx="4" fill="#ff8a3d"/>
- <rect x="18" y="22" width="44" height="30" rx="10" fill="#18204a"/>
- ${mood==='sad'?'<path d="M24 34q5-4 10 0M46 34q5-4 10 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 46q7-4 14 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/>':
-   mood==='happy'?'<path d="M24 36q5-7 10 0M46 36q5-7 10 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31 42q9 8 18 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/>':
-   '<rect x="25" y="30" width="8" height="10" rx="3" fill="#7ef0c5"/><rect x="47" y="30" width="8" height="10" rx="3" fill="#7ef0c5"/><path d="M34 45h12" stroke="#7ef0c5" stroke-width="3" stroke-linecap="round"/>'}
- <rect x="26" y="60" width="28" height="10" rx="4" fill="#3d6ff0"/><text x="40" y="68.5" font-size="9" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800">+−×÷</text></svg>`;
+// Pipo: our own little island creature (original character)
+const ROBI=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="76" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
+ <path d="M40 16q-2-9 6-12q2 8-6 12" fill="#3dbb4a" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
+ <ellipse cx="27" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/><ellipse cx="53" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/>
+ <path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/>
+ <ellipse cx="40" cy="55" rx="16" ry="11" fill="#ffd9a8"/>
+ <circle cx="21" cy="49" r="4" fill="#ff6f8a" opacity=".7"/><circle cx="59" cy="49" r="4" fill="#ff6f8a" opacity=".7"/>
+ ${mood==='happy'?'<path d="M24 38q5-7 10 0M46 38q5-7 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 47q8 10 16 0z" fill="#8a1d2c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>':
+   mood==='sad'?'<circle cx="29" cy="39" r="5.5" fill="#1b2340"/><circle cx="51" cy="39" r="5.5" fill="#1b2340"/><circle cx="31" cy="37" r="2" fill="#fff"/><circle cx="53" cy="37" r="2" fill="#fff"/><path d="M22 31l9-4M58 31l-9-4" stroke="#1b2340" stroke-width="3" stroke-linecap="round"/><path d="M34 51q6-4 12 0" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   '<circle cx="29" cy="39" r="6" fill="#1b2340"/><circle cx="51" cy="39" r="6" fill="#1b2340"/><circle cx="31" cy="37" r="2.2" fill="#fff"/><circle cx="53" cy="37" r="2.2" fill="#fff"/><path d="M34 48q6 5 12 0" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/>'}</svg>`;
+// Monster materi: every topic is a cute monster to tame (all original designs, drawn from shapes)
+const MONNAME={hit:'Plusi',nilai:'Digito',pola:'Polaro',frac:'Pizzi',kpk:'Faktoro',ukur:'Meterin',waktu:'Tiktak',geo:'Segito',cerita:'Dongeng',logika:'Tekiteki',data:'Grafo',bulat:'Minusi',rasio:'Persena',stat:'Ratara',ruang:'Kubiko',komb:'Kombo',pers:'Iksi'};
+const MONCOL=['#ff7b54','#4d96ff','#9b5de5','#ffb703','#06d6a0','#ef476f','#00b4d8','#8ac926','#f15bb5','#fb8500','#3a86ff','#8338ec','#2ec4b6','#e76f51','#43aa8b','#ff595e','#1982c4'];
+const MONSYM={hit:'+',nilai:'10',pola:'…',frac:'½',kpk:'×',ukur:'cm',waktu:'⏰',geo:'△',cerita:'?',logika:'!',data:'▮',bulat:'−',rasio:'%',stat:'x̄',ruang:'▣',komb:'∑',pers:'x'};
+const monName=t=>MONNAME[t]||'Monster';
+const MON=(t,mood,boss)=>{const ks=Object.keys(TOPICS),i=Math.max(0,ks.indexOf(t)),c=boss?'#5b2a86':MONCOL[i%MONCOL.length],v=i%4;
+ const body=v===0?'<circle cx="40" cy="44" r="27"/>':v===1?'<rect x="13" y="18" width="54" height="52" rx="20"/>':v===2?'<path d="M40 14c20 0 28 18 28 34s-12 22-28 22-28-6-28-22 8-34 28-34z"/>':'<path d="M14 66V40a26 26 0 0 1 52 0v26l-8-6-9 6-9-6-9 6-9-6z"/>';
+ const top=v===0?`<path d="M22 24l-6-12 14 6M58 24l6-12-14 6" fill="${c}"/>`:v===1?'<line x1="40" y1="18" x2="40" y2="6"/><circle cx="40" cy="6" r="4" fill="#ffd84d"/>':v===2?`<circle cx="22" cy="22" r="8" fill="${c}"/><circle cx="58" cy="22" r="8" fill="${c}"/>`:'<path d="M30 16l4-10 6 8 6-8 4 10" fill="#ffd84d"/>';
+ const eye=i%2?(mood==='happy'?'<path d="M32 40q8-8 16 0" fill="none" stroke-width="4"/>':'<circle cx="40" cy="40" r="10" fill="#fff"/><circle cx="41" cy="41" r="5" fill="#1b2340"/><circle cx="43" cy="38.5" r="1.8" fill="#fff" stroke="none"/>'):
+  (mood==='happy'?'<path d="M24 40q5-6 10 0M46 40q5-6 10 0" fill="none" stroke-width="3.5"/>':'<circle cx="30" cy="40" r="7" fill="#fff"/><circle cx="50" cy="40" r="7" fill="#fff"/><circle cx="31" cy="41" r="3.5" fill="#1b2340"/><circle cx="51" cy="41" r="3.5" fill="#1b2340"/>');
+ const mouth=mood==='happy'?'<path d="M32 53q8 8 16 0" fill="#8a1d2c" stroke-width="2.5"/>':boss?'<path d="M30 54l4-4 3 4 3-4 3 4 3-4 4 4" fill="none" stroke-width="2.5"/>':'<path d="M34 54q6 4 12 0" fill="none" stroke-width="3" stroke-linecap="round"/>';
+ return `<svg class="mnst" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="20" ry="3" fill="rgba(0,0,0,.18)"/><g stroke="#1b2340" stroke-width="3" stroke-linejoin="round">${top}<g fill="${c}">${body}</g>${eye}${mouth}</g>
+  <text x="40" y="68" text-anchor="middle" font-size="11" font-weight="800" font-family="Baloo 2,sans-serif" fill="#fff" stroke="none">${boss?'BOS':esc(MONSYM[t]||'')}</text></svg>`};
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#1b2340" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const PENCIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd84d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l1-5 4 4z" fill="#1b2340"/></svg>';
+function coinPop(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.className='coinpop';d.innerHTML=COIN+'+'+n;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
 const robi=(mood,text)=>`<div class="robi">${ROBI(mood)}<div class="bubble">${text}</div></div>`;
 const LOCK='<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
 const SPK=on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${on?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`;
@@ -595,12 +716,13 @@ function passageHTML(p){const P=PASSAGES[p];if(!P)return '';
   const lines=P.text.split('\n'),isTab=lines.every(l=>l.includes('|'));
   const body=isTab?`<table>${lines.map((l,i)=>{const c=l.split('|').map(x=>x.trim());return `<tr>${c.map((x,j)=>i?`<td class="${j?'r':''}">${esc(x)}</td>`:`<th class="${j?'r':''}">${esc(x)}</th>`).join('')}</tr>`}).join('')}</table>`:esc(P.text);
   return `<div class="passage" style="margin-top:10px"><h3>${esc(P.title)}</h3>${body}</div>`}
-function stepsHTML(q,reveal){const st=q.st||[];const shown=reveal?1:st.length;
-  return `<div class="board">${q.vq?'':viz(q.v)}<ol class="steps">${st.map((s,i)=>`<li class="${i>=shown?'hide':''} ${i===st.length-1?'last':''}"><span class="n">${i+1}</span><span>${esc(s)}</span></li>`).join('')}</ol>
-   ${reveal&&st.length>1?`<button class="btn alt stepbtn">Langkah berikutnya (2 dari ${st.length})</button>`:''}</div>`}
+function stepsHTML(q,reveal,ans){const st=(q.st||[]).slice();const items=st.map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
+  const shown=reveal?1:items.length;
+  return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3>${q.vq?'':viz(q.v)}<ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}</span></li>`).join('')}</ol>
+   ${reveal&&items.length>1?`<button class="btn alt stepbtn">Langkah berikutnya ▶ (2 dari ${items.length})</button>`:''}</div>`}
 function wireSteps(root){root.querySelectorAll('.board').forEach(b=>{const btn=b.querySelector('.stepbtn');if(!btn)return;
-  btn.onclick=()=>{const hid=[...b.querySelectorAll('li.hide')];if(!hid.length)return;hid[0].classList.remove('hide');hid[0].classList.add('in');beep('step');
-   const left=hid.length-1,tot=b.querySelectorAll('li').length;if(!left){btn.remove();const d=document.createElement('p');d.className='muted';d.style.margin='10px 0 0';d.textContent='Sekarang kamu sudah tahu caranya. Hebat!';b.appendChild(d)}else btn.textContent=`Langkah berikutnya (${tot-left+1} dari ${tot})`}})}
+  btn.onclick=()=>{const hid=[...b.querySelectorAll('li.hide')];if(!hid.length)return;b.querySelectorAll('li.cur').forEach(x=>x.classList.remove('cur'));hid[0].classList.remove('hide');hid[0].classList.add('in','cur');beep(hid.length===1?true:'step');
+   const left=hid.length-1,tot=b.querySelectorAll('li').length;if(!left){btn.remove();const d=document.createElement('p');d.className='muted';d.style.margin='10px 0 0';d.textContent='Jurus selesai! Sekarang kamu sudah tahu caranya.';b.appendChild(d)}else btn.textContent=`Langkah berikutnya ▶ (${tot-left+1} dari ${tot})`}})}
 
 // ---------- sound & confetti ----------
 let ac=null;
@@ -695,49 +817,53 @@ function intro(){
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Ini Latihan Bos ${T.name}! ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasan keluar di akhir.`:
-    first?`Latihan 1 ${T.name} berisi materi kelas 1 sampai kelas 4 semester 1, supaya kita tahu mana yang sudah kamu kuasai.`:plan.focus.length?'Latihan ini aku susun dari hasil latihan sebelumnya. Kita fokus dulu ke materi ini:':'Latihan ini aku susun dari hasil latihan sebelumnya. Semua materi sudah bagus, jadi kita campur semuanya dan ulang soal yang pernah salah.';
-  app.innerHTML=`<div class="card pop">${robi('normal',esc(msg))}
-   <h2>${esc(T.name)} · Latihan ${n}${boss?' (Bos)':''}</h2>
-   ${plan.focus.length?`<div class="focus">${plan.focus.map(t=>`<span>${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>
-   <p class="muted">Soal yang pernah salah juga ikut diulang. Sisanya campuran materi lain${tr!=='umum'?' dengan gaya soal '+esc(T.name):''}.</p>`:''}
-   ${(()=>{const L=ladder(tr);return `<p class="muted">Materi yang sudah dibuka: ${L.count} dari ${L.total}. ${L.fresh?'':L.held?'Materi baru menunggu sampai nilai latihan 60 ke atas, jadi latihan ini mengulang materi yang sudah ada.':L.next!=null?'Materi berikutnya: '+esc(UNITS[L.next].name)+'.':''}</p>
-   ${L.fresh?`<div class="kenal"><b>Materi baru hari ini: ${esc(UNITS[L.fresh].name)}</b> (${esc(UNITS[L.fresh].kelas)}). Mau belajar dulu sebelum mengerjakan soalnya?<div class="row"><button class="btn alt" id="learn">Pelajari materinya dulu</button></div></div>`:''}`})()}
-   <p class="muted">${plan.list.length} soal${boss?' · '+mins+' menit':''}${T.score?` · skor ${esc(T.name)}: benar +${T.score[0]}, salah −${T.score[1]}, kosong 0`:''}. Siapkan kertas coretan dan pensil, ya!</p>
-   <div class="row"><button class="btn" id="go">Ayo mulai!</button><button class="btn ghost" id="back">Kembali</button></div></div>`;
+  const msg=boss?`Awas, Monster Bos! Kalahkan dengan ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasannya keluar di akhir.`:
+    first?`Petualangan dimulai! Di sini kamu akan ketemu banyak monster materi. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
+  const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
+  app.innerHTML=`<div class="card pop" style="text-align:center">
+   <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
+   <div class="introhero ${boss?'boss':''}">${boss?MON('',null,true):heroTs.map(t=>MON(t)).join('')}</div>
+   ${robi('normal',esc(msg))}
+   ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
+   ${(()=>{const L=ladder(tr);return `<p class="muted" style="font-size:14px">Materi yang sudah dibuka: ${L.count} dari ${L.total}. ${L.fresh?'':L.held?'Materi baru menunggu sampai nilai latihan 60 ke atas, jadi latihan ini mengulang materi yang sudah ada.':L.next!=null?'Materi berikutnya: '+esc(UNITS[L.next].name)+'.':''}</p>
+   ${L.fresh?`<div class="kenal" style="text-align:left"><b>Materi baru hari ini: ${esc(UNITS[L.fresh].name)}</b> (${esc(UNITS[L.fresh].kelas)}). Mau belajar dulu sebelum mengerjakan soalnya?<div class="row"><button class="btn alt" id="learn">Pelajari materinya dulu</button></div></div>`:''}`})()}
+   <div class="chips" style="justify-content:center"><span>${PENCIL} ${plan.list.length} soal</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.score?`<span>benar +${T.score[0]} · salah −${T.score[1]} · kosong 0</span>`:''}</div>
+   <p class="muted">Siapkan kertas coretan dan pensil, ya!</p>
+   <div class="row"><button class="btn big" id="go">Ayo main!</button></div><div class="pausebar"><button id="back">Kembali ke peta</button></div></div>`;
   document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Matematika',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
   document.getElementById('back').onclick=home;
   const ln=document.getElementById('learn');if(ln)ln.onclick=()=>lesson(ladder(tr).fresh,intro);
 }
 function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins()*60;
   window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
-const PRAISE=['Benar! Hebat!','Mantap!','Keren sekali!','Tepat sekali!','Pintar!'];
+const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
 function renderQ(){
   const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
   const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
   const long=it.opts.some(o=>o.t.length>14);
+  const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,justOk=ans&&!S.exam&&it.opts[it.pick].ok;
   app.innerHTML=`<div class="card pop">
-   <div class="qhead"><span class="qnum">${S.i+1}/${S.list.length}</span>
+   <div class="qhead"><span class="qnum">Soal ${S.i+1}/${S.list.length}</span>
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
-    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:''}</div>
-   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])}</span>${q.lv>1?` <span class="tag w">Materi kelas ${q.lv+3}</span>`:''}
+    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
+   <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}${q.lv>1?' · materi kelas '+(q.lv+3):''}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
    ${q.kenal?`<div class="kenal"><b>Kenalan dulu:</b> ${esc(q.kenal)}</div>`:''}
    ${q.p?passageHTML(q.p):''}
    <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>${q.vq?viz(q.v):''}
    <div class="opts ${long?'long':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
      return `<button class="${c}" data-k="${k}" ${showFb?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>
-   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${robi(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Hampir! Yuk kita kerjakan bersama, langkah demi langkah.')}
-     ${ok?'<h3 style="font-size:19px">Begini caranya:</h3>':`<div>Jawaban yang benar: <b>${esc(q.o[0])}</b></div>`}${stepsHTML(q,!ok)}
+   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${robi(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Belum tepat, tidak apa-apa! Ikuti jurusnya satu per satu, ya.')}
+     ${ok?`<details class="how"><summary>Lihat caranya</summary>${stepsHTML(q,false)}</details>`:stepsHTML(q,true,q.o[0])}
      ${!ok&&LESSONS[unitOf(q)]?`<button class="btn alt stepbtn learnq" data-u="${unitOf(q)}">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}
      <div class="src">Soal mengikuti: ${esc(SOURCES[q.s].name)}</div></div>`})():''}
    <div class="row">
     ${S.exam&&S.i>0?`<button class="btn ghost" id="prev">Sebelumnya</button>`:''}
-    ${(ans||S.exam)?`<button class="btn" id="next">${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut'}</button>`:''}
+    ${(ans||S.exam)?`<button class="btn" id="next">${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut ▶'}</button>`:''}
    </div>
-   <div class="row"><button class="btn ghost" id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+   <div class="pausebar"><button id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
   wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,renderQ));
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
-    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok)confetti(14)}renderQ()});
+    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(1)}}renderQ()});
   const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
   const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
   document.getElementById('pause').onclick=()=>{clearInterval(window._tick);saveProgress();S=null;home()};
@@ -758,18 +884,21 @@ function showResult(a,fresh,quiet){
   if(fresh&&!quiet){if(sr>=2)confetti(60);beep(sr>=1)}
   const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length,sc=T.score?T.score[0]*c-T.score[1]*(a.items.length-c-blank):0;
   app.innerHTML=`<div class="card pop" style="text-align:center">
-    ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara!':sr===2?'Bagus sekali! Terus semangat!':sr===1?'Lumayan! Kita latih lagi bagian yang sulit, ya.':'Tidak apa-apa, belajar itu pelan-pelan. Yuk coba lagi!'))}
-    <h2>${esc(T.name)} · Latihan ${a.level} selesai</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
-    <div class="big">${c}/${a.items.length}</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
-   <div class="card"><h2>Analisis Latihan ${a.level}</h2>
-    ${strong.length?`<p><b style="color:var(--ok)">Sudah kuat:</b> ${strong.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
-    ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
-    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table>
+    ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara pulau ini!':sr===2?'Bagus sekali! Monsternya kalah!':sr===1?'Lumayan! Kita latih lagi monster yang masih kuat, ya.':'Tidak apa-apa, pahlawan juga pernah kalah. Yuk coba lagi!'))}
+    <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
+    <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
+   <div class="card"><h2>Hasil melawan monster</h2>
+    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';return `<div class="mon ${cl}">${MON(t,r>=0.8?'happy':null)}<span class="mn">${esc(monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
+    <details class="how"><summary>Lihat tabel</summary>
+    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
     ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
-   ${wrong.length?`<div class="card"><h2>Pembahasan soal yang salah</h2><p class="muted">Ketuk "Langkah berikutnya" untuk melihat caranya satu per satu.</p><ol class="review">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari: ${esc(PASSAGES[q.p].title)}</div>`:''}<div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${q.kenal?`<div class="kenal"><b>Ingat:</b> ${esc(q.kenal)}</div>`:''}${q.vq?viz(q.v):''}
-    <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span> · Jawaban benar: <span class="y">${esc(q.o[0])}</span></div>${stepsHTML(q,true)}${LESSONS[unitOf(q)]?`<button class="btn ghost learnq" data-u="${unitOf(q)}" style="margin-top:8px">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}</li>`}).join('')}</ol></div>`:''}
-   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta</button></div>`;
+   ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari: ${esc(PASSAGES[q.p].title)}</div>`:''}<div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${q.kenal?`<div class="kenal"><b>Ingat:</b> ${esc(q.kenal)}</div>`:''}${q.vq?viz(q.v):''}
+    <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}${LESSONS[unitOf(q)]?`<button class="btn ghost learnq" data-u="${unitOf(q)}" style="margin-top:8px">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}</li>`}).join('')}</ol></div>`:''}
+   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
   window.scrollTo(0,0);wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,()=>showResult(a,fresh,true)));
+  {const lis=[...app.querySelectorAll('.review.one>li')];let k=0;const show=()=>{lis.forEach((li,j)=>li.hidden=j!==k);const n=document.getElementById('rvn');if(n)n.textContent=(k+1)+' dari '+lis.length;
+    const pv=document.getElementById('rvp'),nx=document.getElementById('rvx');if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===lis.length-1};
+   if(lis.length){show();document.getElementById('rvp').onclick=()=>{if(k>0){k--;show()}};document.getElementById('rvx').onclick=()=>{if(k<lis.length-1){k++;show()}}}}
   const nb=document.getElementById('nx');if(nb)nb.onclick=intro;
   document.getElementById('hm').onclick=home;
 }
@@ -778,16 +907,16 @@ function showResult(a,fresh,quiet){
 function lesson(u,back){
   const L=LESSONS[u];if(!L){back();return}
   const U=UNITS[u];let pg=0;const cek={opts:shuffle(L.cek.o.map((t,i)=>({t,ok:i===0}))),pick:null};
-  const exPage=(ex,n)=>`<h3>Contoh ${n}</h3><div class="qtext" style="font-size:20px">${esc(ex.q)}</div>${n===1?viz(L.v):''}${stepsHTML({st:ex.s},true)}`;
+  const exPage=(ex,n)=>`<h3>🧩 Contoh ${n}</h3><div class="qtext" style="font-size:20px">${esc(ex.q)}</div>${n===1?viz(L.v):''}${stepsHTML({st:ex.s},true)}`;
   const pages=[
-   ()=>`${robi('happy',esc('Hai! Kita belajar '+U.name+' bersama, pelan-pelan saja ya.'))}<h3>Cerita dulu</h3><p class="story">${esc(L.story)}</p>`,
-   ()=>`<h3>Apa itu?</h3><p class="story">${esc(L.intro)}</p>${viz(L.v)}<p class="muted" style="text-align:center">${esc(L.cap)}</p>`,
-   ()=>`<h3>Aturan penting</h3><ol class="steps">${L.rules.map((r,i)=>`<li class="in" style="animation-delay:${i*250}ms"><span class="n">${i+1}</span><span>${esc(r)}</span></li>`).join('')}</ol>`,
+   ()=>`${robi('happy',esc('Hai! Aku Pipo. Kita belajar '+U.name+' bersama, pelan-pelan saja ya.'))}<h3>📖 Cerita dulu</h3><p class="story">${esc(L.story)}</p>`,
+   ()=>`<h3>💡 Apa itu?</h3><p class="story">${esc(L.intro)}</p>${viz(L.v)}<p class="muted" style="text-align:center">${esc(L.cap)}</p>`,
+   ()=>`<h3>📜 Aturan penting</h3><ol class="steps">${L.rules.map((r,i)=>`<li class="in" style="animation-delay:${i*250}ms"><span class="n">${i+1}</span><span>${esc(r)}</span></li>`).join('')}</ol>`,
    ()=>exPage(L.ex[0],1),
    ()=>exPage(L.ex[1],2),
-   ()=>{const ans=cek.pick!==null;return `<h3>Coba kamu!</h3><div class="qtext">${esc(L.cek.q)}</div><div class="opts">${cek.opts.map((o,k)=>`<button class="opt ${ans?(o.ok?'right':k===cek.pick?'wrong':''):''}" data-k="${k}" ${ans?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+   ()=>{const ans=cek.pick!==null;return `<h3>⚔️ Coba kamu!</h3><div class="qtext">${esc(L.cek.q)}</div><div class="opts">${cek.opts.map((o,k)=>`<button class="opt ${ans?(o.ok?'right':k===cek.pick?'wrong':''):''}" data-k="${k}" ${ans?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
      ${ans?`<div class="fb ${cek.opts[cek.pick].ok?'ok':'no'}">${robi(cek.opts[cek.pick].ok?'happy':'normal',cek.opts[cek.pick].ok?'Hebat, kamu sudah paham!':'Hampir! Lihat penjelasannya ya.')}<div>${esc(L.cek.e)}</div></div>`:''}`},
-   ()=>`${robi('happy','Selesai! Kamu sudah belajar materi baru.')}<h3>Ingat selalu</h3><div class="kenal">${esc(L.tip)}</div>`];
+   ()=>`${robi('happy','Selesai! Kamu dapat jurus baru!')}<h3>⭐ Ingat selalu</h3><div class="kenal">${esc(L.tip)}</div>`];
   const draw=()=>{
     app.innerHTML=`<div class="card pop lesson"><span class="tag w">${esc(U.kelas)}</span><h2 style="margin-top:6px">${esc(U.name)}</h2>
      <div class="dots">${pages.map((_,i)=>`<i class="${i<=pg?'on':''}"></i>`).join('')}</div>${pages[pg]()}
@@ -874,31 +1003,31 @@ window.addEventListener('hashchange',()=>{if(!S)openFromHash()});
 function home(){
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
-  const totalStars=store.attempts.filter(a=>a.level).reduce((s,a)=>s+stars(pctOf(a)),0);
-  document.getElementById('starchip').innerHTML=STAR(true)+' '+totalStars;
+  const totalCoins=store.attempts.filter(a=>a.level).reduce((s,a)=>s+(a.items.length?a.items.filter(x=>x.ok).length:Math.round((a.pct||0)/5)),0);
+  const sc=document.getElementById('starchip');sc.innerHTML=COIN.replace('<svg','<svg width="22" height="22"')+' '+totalCoins;sc.setAttribute('aria-label',totalCoins+' koin');
   const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
   const xs=[50,22,50,78],weak=Object.keys(st).filter(k=>st[k].level==='weak');
-  const greet=n===1&&!inprog?`Halo! Aku Robi, robot hitung. Ketuk Latihan 1 ${T.name} untuk memulai!`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Aku sudah menyiapkannya dari hasil latihanmu!`;
+  const greet=n===1&&!inprog?`Halo! Aku Pipo. Ayo berpetualang di Pulau Angka! Ketuk tombol kuning untuk mulai.`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Ada monster yang menunggumu!`;
   const hasRep=(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})();
   const warn=hasRep&&!store.attempts.length?`<div class="card"><b>Untuk orang tua:</b> perangkat ini menyimpan laporan progres anak yang terakhir dikirim.<div class="row"><button class="btn alt" id="lr2">Lihat laporan progres anak</button></div></div>`:'';
-  app.innerHTML=warn+`<div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  app.innerHTML=warn+`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
   <div class="card">${robi('normal',esc(greet))}
-   <p class="muted" style="margin:0 0 6px">${esc(T.sub)}${(()=>{const L=ladder(tr);return ` · Materi dibuka: ${L.count} dari ${L.total}`})()}</p>
-   <div class="map" id="map"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
+   <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}${(()=>{const L=ladder(tr);return ` · Materi dibuka: ${L.count} dari ${L.total}`})()}</p>
+   <div class="map world" id="map" style="padding-top:52px"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
-      <span class="disc">${locked?LOCK:i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
+      ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
       ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
-   <div class="row"><button class="btn" id="go" ${loading?'disabled':''}>${loading?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
-  <div class="card"><h2>Peta kemampuan</h2>
-   ${weak.length?`<p><b style="color:var(--bad)">Masih perlu dilatih:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:store.attempts.length?'<p class="muted">Belum ada materi yang lemah. Mantap!</p>':'<p class="muted">Selesaikan Latihan 1 untuk melihat kemampuanmu di tiap materi.</p>'}
-   <div class="stamps">${Object.keys(TOPICS).map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
-    return `<div class="stamp ${s.level}"><span class="nm">${esc(TOPICS[k])}</span><span class="pc">${s.pct===null?'–':s.pct+'%'}</span>
+   <div class="row"><button class="btn big" id="go" ${loading?'disabled':''}>${loading?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  ${(()=>{const ks=Object.keys(TOPICS),tamed=ks.filter(k=>st[k].level==='good').length;return `<details class="fold"><summary>${MON(weak[0]||'hit','happy')}<span>Koleksi Monster<br><span class="sm">${tamed} dari ${ks.length} sudah kamu kalahkan${weak.length?' · '+weak.length+' masih kuat':''}</span></span></summary>
+   <p class="muted" style="margin:0">Setiap materi punya monsternya. Jawab benar terus sampai monsternya kalah!</p>
+   <div class="mons">${ks.map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
+    return `<div class="mon ${s.level}">${MON(k,s.level==='good'?'happy':null)}<span class="mn">${esc(monName(k))}</span><span class="mt">${esc(TOPICS[k])}</span>
      <div class="bar"><i style="width:${s.pct||0}%;background:${col}"></i></div>
-     ${s.level==='new'?`<span class="tag n">${s.n?'perlu lebih banyak soal':'belum dicoba'}</span>`:s.level==='weak'?'<span class="tag w">lemah</span>':s.level==='good'?'<span class="tag g">dikuasai</span>':'<span class="tag n">cukup</span>'}</div>`}).join('')}</div>
-   <p class="muted">Gabungan semua jalur latihan. Persen dihitung dari 20 jawaban terakhir di tiap materi.</p></div>
-  ${store.attempts.some(a=>a.level)?`<div class="card"><h2>Riwayat latihan</h2><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
+     <span class="tag ${s.level==='weak'?'w':s.level==='good'?'g':'n'}">${s.level==='new'?(s.n?'baru ketemu':'belum ketemu'):s.level==='weak'?'masih kuat '+s.pct+'%':s.level==='good'?'kalah! '+s.pct+'%':'hampir '+s.pct+'%'}</span></div>`}).join('')}</div>
+   <p class="muted">Persen dihitung dari 20 jawaban terakhir di tiap materi, dari semua pulau.</p></details>`})()}
+  ${store.attempts.some(a=>a.level)?`<details class="fold"><summary>${STAR(true)}<span>Riwayat latihan</span></summary><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${a.syn?'dipulihkan':d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.length?c+'/'+a.items.length:'nilai '+pctOf(a)}</td></tr>`}).join('')}</table>
-   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></div>`:''}
+   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></details>`:''}
   <details class="parent"><summary>Untuk orang tua: lihat & kirim progres</summary>
    <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol hijau di perangkat anak, kirim ke WhatsApp Ibu sendiri, lalu buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
    <div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}" target="_blank" rel="noopener">Kirim progres lewat WhatsApp</a></div>
@@ -929,8 +1058,8 @@ function home(){
     trail.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>`};
   draw();window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(map);
 }
-document.getElementById('foot').innerHTML=`<p>Soal disusun mengikuti format, materi dan tingkat kesulitan sumber berikut. Beberapa soal Math Kangaroo, try out OMNAS dan OSN diambil dari sumbernya lalu diterjemahkan atau disesuaikan, sisanya dibuat dengan gaya yang sama. Setiap soal mencantumkan sumbernya.</p>
- <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>`;
+document.getElementById('foot').innerHTML=`<details><summary>Sumber soal</summary><p>Soal disusun mengikuti format, materi dan tingkat kesulitan sumber berikut. Beberapa soal Math Kangaroo, try out OMNAS dan OSN diambil dari sumbernya lalu diterjemahkan atau disesuaikan, sisanya dibuat dengan gaya yang sama. Setiap soal mencantumkan sumbernya.</p>
+ <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul></details>`;
 if(!openFromHash())home();
 Promise.all([idbGet(KEY),idbGet(PKEY)]).then(([a,b])=>{let ch=false;
   try{const s=a&&JSON.parse(a);if(s&&Array.isArray(s.attempts)&&s.attempts.length>store.attempts.length){store=s;ch=true;try{localStorage.setItem(KEY,a)}catch(e){}}}catch(e){}
