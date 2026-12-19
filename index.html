@@ -34,7 +34,7 @@ a.card:active{transform:translateY(3px)}
 <p class="tip" id="tip">Untuk orang tua: progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
 <div class="tip" style="margin-top:10px"><button id="tes" style="font:inherit;border:0;background:#24324a;color:#fff;border-radius:12px;padding:8px 14px">Tes notifikasi (orang tua)</button><div id="tesmsg" style="margin-top:8px"></div></div>
 </main>
-<script src="notify.js?v=4"></script>
+<script src="notify.js?v=5"></script>
 <script>
 if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab.';
 document.getElementById('tes').onclick=function(){var m=document.getElementById('tesmsg');m.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();m.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
