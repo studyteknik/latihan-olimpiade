@@ -21,3 +21,17 @@
   addEventListener('online',flush);document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')flush()});
   setTimeout(flush,1500);setInterval(flush,30000);
 })();
+
+// "Menu" button back to the home page, shown inside the Matematika and Bahasa Inggris apps
+// (the Home Screen app has no browser back button).
+(function(){
+  if(!/\/(matematika|inggris)\/?(index\.html)?$/.test(location.pathname))return;
+  function add(){
+    if(document.getElementById('menu-home'))return;
+    var a=document.createElement('a');a.id='menu-home';a.href='../';a.setAttribute('aria-label','Kembali ke menu');
+    a.textContent='🏠 Menu';
+    a.style.cssText='position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;background:#24324a;color:#fff;text-decoration:none;font:700 15px/1 Nunito,system-ui,sans-serif;padding:11px 16px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.18);opacity:.92';
+    document.body.appendChild(a);
+  }
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+})();
