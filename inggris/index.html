@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Latihan Olimpiade">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script src="../notify.js"></script>
+
+<title>Latihan Olimpiade Bahasa Inggris</title>
+<meta name="claude:search" content="Petualangan latihan olimpiade bahasa Inggris untuk anak SD kelas 4 sampai 6, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot burung hantu, bintang, efek konfeti, pembahasan langsung dan peta kemampuan per materi. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful coach (Olly the owl) talking to a 10-year-old; short Indonesian, English questions.
+   IDEA: an adventure map; each Latihan is an island stop that unlocks after the previous one.
+   PICTURE: the winding level path with stars; in a level, the big question card with Olly.
+   COLOUR and TYPE: deep teal sea, sunflower yellow, coral accent, grass green for correct; Fredoka + Nunito.
+   LAYOUT: one column; header with streak and sound, map, skill stamps, then sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#0f5257,#0a2e31);--paper:light-dark(#fffaf0,#163a3d);--ink:light-dark(#173133,#eaf4f2);
+--soft:light-dark(#5e7473,#a8c2bf);--line:light-dark(#e6dcc6,#2c5559);--sun:#ffc93c;--coral:#ff6f59;--ok:#2a9d6f;--bad:#e04f3c;--sky:#4fc1c6;
+--okbg:light-dark(#e3f6ec,#1b4a39);--badbg:light-dark(#fde8e4,#4d2621);--tile:light-dark(#fff,#1d4649)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:radial-gradient(circle at 15% 10%,rgba(79,193,198,.25) 0 120px,transparent 121px),radial-gradient(circle at 90% 40%,rgba(255,201,60,.12) 0 90px,transparent 91px),radial-gradient(circle at 10% 80%,rgba(255,111,89,.12) 0 70px,transparent 71px);background-attachment:fixed}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(14px,3vw,30px) max(4vw,14px) 60px}
+.top{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
+.top h1{font-size:clamp(22px,4.6vw,32px)}.top p{margin:0;color:#cfe7e3;font-size:14px}
+.top .grow{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip svg{width:20px;height:20px}
+.icon-btn{background:rgba(255,255,255,.12);color:#fff;min-height:44px;min-width:44px;padding:8px;border-radius:14px}
+.card{background:var(--paper);border-radius:24px;padding:clamp(18px,3.5vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.2);margin-bottom:18px}
+.card h2{font-size:24px;margin-bottom:10px}
+.muted{color:var(--soft);font-size:15px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--sun);color:#3a2a00;font-weight:800;box-shadow:0 5px 0 #c99510;font-size:18px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c99510}
+.btn.alt{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c24a37}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;font-weight:700;font-size:16px}
+.btn:disabled{opacity:.5}
+/* Olly */
+.olly{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.olly svg{flex:none;width:76px;height:76px}
+.bubble{position:relative;background:var(--tile);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px}
+.bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--tile);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+/* map */
+.map{position:relative;padding:10px 0}
+.map svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:relative;height:118px}
+.node{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:0;min-height:0}
+.disc{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-weight:700;font-size:30px;background:var(--line);color:var(--soft);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.node.done .disc{background:var(--ok);color:#fff;box-shadow:0 6px 0 #1d6f4f}
+.node.cur .disc{background:var(--sun);color:#3a2a00;box-shadow:0 6px 0 #c99510;width:92px;height:92px;font-size:36px}
+.node.boss .disc{border-radius:26px}
+.node.cur.boss .disc,.node.done.boss .disc{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c24a37}
+.node .lab{font-weight:800;font-size:14px;white-space:nowrap;background:var(--paper);padding:0 8px;border-radius:10px}
+.stars{display:flex;gap:2px}.stars svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.node.cur .disc{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+/* skills */
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.stamp{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.stamp .nm{font-weight:800;font-size:14px;line-height:1.25}
+.stamp .pc{font-family:Fredoka;font-size:26px;font-weight:700}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.stamp.weak{border:2px solid var(--coral)}.stamp.good{border:2px solid var(--ok)}
+.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;align-self:flex-start}
+.tag.w{background:var(--coral);color:#fff}.tag.g{background:var(--ok);color:#fff}.tag.n{background:var(--line);color:var(--soft)}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.focus span{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:12px;padding:4px 10px;font-size:15px}
+/* quiz */
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qnum{font-family:Fredoka;font-weight:600;font-size:18px;white-space:nowrap}
+.prog{flex:1}.prog .bar{height:14px}
+.timer{font-family:Fredoka;font-weight:700;background:var(--line);padding:4px 10px;border-radius:10px;white-space:nowrap}
+.passage{background:light-dark(#f4ecd8,#10302f);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:16px;white-space:pre-line;max-height:40vh;overflow:auto}
+.passage h3{font-size:18px;margin-bottom:6px;white-space:normal}
+.qtext{font-size:clamp(20px,3.6vw,24px);font-weight:800;white-space:pre-line;margin:4px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--line);font-weight:700;font-size:18px;padding:10px 14px;min-height:58px;box-shadow:0 4px 0 var(--line)}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:Fredoka;font-weight:700}
+.opt:nth-child(1) .k{background:#4f8bd8}.opt:nth-child(2) .k{background:#9b6bd6}.opt:nth-child(3) .k{background:#e58a2e}.opt:nth-child(4) .k{background:#3aa8a0}
+.opt.sel{border-color:var(--sun);box-shadow:0 4px 0 #c99510}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}.opt.right .k{background:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}.opt.wrong .k{background:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.opt.wrong{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.3}}}
+.fb{border-radius:18px;padding:12px 16px;margin-top:14px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.fb h3{font-size:21px;margin-bottom:4px}
+.src{font-size:13px;color:var(--soft);margin-top:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1 1 160px}
+.big{font-family:Fredoka;font-weight:700;font-size:clamp(56px,13vw,88px);line-height:1}
+.bigstars{display:flex;justify-content:center;gap:8px;margin:8px 0}.bigstars svg{width:54px;height:54px}
+.review li{margin-bottom:12px}.review .y{color:var(--ok);font-weight:800}.review .x{color:var(--bad);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.sync{font-size:13px;color:#cfe7e3;text-align:center;margin-top:10px}
+.foot{font-size:13px;color:#cfe7e3}.foot a{color:var(--sun)}.foot ul{padding-left:18px}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:no-preference){.confetti{animation:fall 1.6s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+@media(max-width:520px){.olly svg{width:60px;height:60px}.top p{display:none}}
+.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.trk{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.2);padding:10px 12px;text-align:left}
+.trk b{font-family:Fredoka;font-size:18px;font-weight:600;line-height:1.15}.trk span{font-size:13px;color:#cfe7e3}
+.trk.on{background:var(--sun);color:#3a2a00;border-color:#c99510;box-shadow:0 4px 0 #c99510}.trk.on span{color:#5b4300}
+.seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:6px 0 4px}
+.seg button{min-height:40px;padding:6px 12px;border:2px solid var(--line);background:var(--tile);font-weight:700;font-size:14px}
+.seg button.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.code{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--tile);color:var(--ink);word-break:break-all;resize:vertical}
+details.parent{background:rgba(255,255,255,.08);color:#e7f3f1;border-radius:16px;padding:4px 16px;margin-bottom:18px}details.parent .muted{color:#cfe7e3}details.parent[open]{padding-bottom:16px}details.parent .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.warn{background:var(--badbg);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}.warn b{color:var(--bad)}
+@media(max-width:420px){.trk b{font-size:15px}.trk{padding:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93c"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c99510" stroke-width="2" stroke-dasharray="4 3"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ff6f59"/></svg>
+    <div class="grow"><h1>English Olympiad Adventure</h1><p>Latihan olimpiade bahasa Inggris SD kelas 4–6</p></div>
+    <span class="chip" id="starchip"></span>
+    <button class="icon-btn" id="snd" aria-label="Suara"></button>
+  </header>
+  <main id="app"><div class="card">Memuat…</div></main>
+  <div class="sync" id="sync"></div>
+  <footer class="foot" id="foot"></footer>
+</div>
+<script>
+// Bank soal. Format: opsi pertama = jawaban benar (diacak saat tampil).
+// src: kode sumber format/olimpiade yang dijadikan acuan (lihat SOURCES).
+const SOURCES = {
+  SCO: {name: "SCO International English Olympiad, Kelas 5 (contoh soal 2026)", url: "https://db3j0qymgyg7e.cloudfront.net/pdfs/subjects/english/classes/class-5th/sample-papers/2026/SCO_International_English_Olympiad_Class5_Sample.pdf"},
+  HIPPO: {name: "HIPPO English Olympiad, HIPPO 1 Preliminary Round 2021", url: "https://english.edu.my/assets/files/Hippo-12021PreliminaryRound.pdf"},
+  CREST: {name: "CREST English Olympiad, Kelas 5 (contoh soal)", url: "https://www.crestolympiads.com/english-olympiad-ceo-sample-papers-class-5"},
+  IDN: {name: "Soal Olimpiade Bahasa Inggris SD (IDN Times)", url: "https://www.idntimes.com/life/education/soal-olimpiade-bahasa-inggris-sd-c1c2-01-7nxh4-crspss"},
+  HB: {name: "20 Soal Olimpiade Bahasa Inggris SD, persiapan OSN (HaiBunda)", url: "https://www.haibunda.com/parenting/20240218135940-61-330348/20-soal-olimpiade-bahasa-inggris-tingkat-sd-dan-jawabannya-latihan-persiapan-osn"},
+  IEO: {name: "International English Olympiad, contoh soal Kelas 3 & 5", url: "https://res.cloudinary.com/dppzcsvzo/raw/upload/syllabax_practice_papers/ieo_grade_5.pdf"}
+};
+
+const TOPICS = {
+  voc: "Kosakata",
+  gram: "Tenses & kata kerja",
+  struct: "Artikel, preposisi & pronoun",
+  conj: "Kata sambung",
+  dlg: "Ungkapan & percakapan",
+  sign: "Tanda & pengumuman",
+  read: "Membaca pemahaman",
+  order: "Menyusun kalimat",
+  word: "Ejaan & bentuk kata",
+  idiom: "Sinonim, antonim & idiom"
+};
+
+const PASSAGES = {
+  whale: {title: "The Blue Whale", text: "The blue whale is the largest animal that has ever lived on Earth. It can grow up to 30 metres long, which is about as long as three buses in a row. Its heart alone is as big as a small car. Even though it is so huge, the blue whale eats tiny animals called krill. In summer, an adult blue whale can eat about four tonnes of krill every day.\n\nBlue whales travel long distances every year. They spend the summer in cold seas, where there is a lot of food, and swim to warmer waters in winter to have their babies. A baby blue whale, called a calf, drinks its mother's milk and gains about 90 kilograms every day.\n\nMany years ago, people hunted blue whales, and they almost disappeared. Today, hunting them is against the law in most countries, and their number is slowly growing again."},
+  trip: {title: "Rina's School Trip", text: "Last Friday, Rina's class went on a trip to the zoo. The bus left school at seven o'clock in the morning. Rina sat next to her best friend, Maya. They sang songs all the way there.\n\nAt the zoo, the children saw elephants, giraffes and a very noisy group of monkeys. Rina's favourite animal was the orangutan. It was sitting high in a tree, eating a banana slowly. The zookeeper told the children that orangutans only live in the forests of Sumatra and Borneo.\n\nAt twelve o'clock, they had lunch under a big tree. Maya forgot her lunch box at home, so Rina shared her sandwiches with her. In the afternoon it started to rain, so the teacher took everyone to the reptile house. Rina did not like the snakes, but Maya thought they were beautiful. They arrived back at school at three o'clock, tired but happy."},
+  library: {title: "Library Week", text: "SUNSHINE PRIMARY SCHOOL – LIBRARY WEEK\nMonday 14 to Friday 18 October\n\n• Monday: Story time with Mrs. Lee, 10.00 – 10.30 in the library.\n• Tuesday: Bring a book from home and swap it with a friend.\n• Wednesday: Meet the writer of 'The Brave Little Turtle', 1.00 pm in the school hall.\n• Thursday: Drawing competition – draw your favourite book character. Use A4 paper only.\n• Friday: Dress as a book character! Prizes for the best costumes.\n\nThe library will close at 2.00 pm on Wednesday. Students may borrow up to 3 books during Library Week instead of 2."},
+  email: {title: "An Email from Tom", text: "Hi Dimas,\n\nThanks for your email and the photos of Bali. The beach looks amazing! It is winter here in London now, and it is very cold. Yesterday it snowed for the first time this year. My little sister and I built a snowman in our garden. We used a carrot for its nose and two stones for its eyes.\n\nNext week is the end of term. We are going to have a party at school, and I am going to play the guitar. I have practised every day for a month, but I am still a bit nervous.\n\nWhat do you usually do in the holidays? Please write back soon.\n\nYour friend,\nTom"}
+};
+
+const Q = [
+// ---------- Kosakata (voc) ----------
+{id:"v01",t:"voc",s:"HIPPO",q:"You use this to cut paper. What is it?",o:["scissors","ruler","eraser","glue"],e:"Scissors = gunting, alat untuk memotong kertas. Ruler = penggaris, eraser = penghapus, glue = lem."},
+{id:"v02",t:"voc",s:"HIPPO",q:"A person who looks after sick animals is a ...",o:["vet","dentist","pilot","farmer"],e:"Vet (veterinarian) = dokter hewan. Dentist = dokter gigi."},
+{id:"v03",t:"voc",s:"IDN",q:"My father's sister is my ...",o:["aunt","niece","cousin","uncle"],e:"Saudara perempuan ayah/ibu = aunt (bibi). Uncle = paman, cousin = sepupu, niece = keponakan perempuan."},
+{id:"v04",t:"voc",s:"HB",q:"Which word does NOT belong to the group?",o:["carrot","apple","mango","banana"],e:"Apple, mango, banana adalah buah (fruit). Carrot (wortel) adalah sayuran (vegetable)."},
+{id:"v05",t:"voc",s:"HIPPO",q:"We keep milk and vegetables cold in the ...",o:["fridge","oven","cupboard","sink"],e:"Fridge = kulkas, tempat menyimpan makanan agar dingin. Oven untuk memanggang."},
+{id:"v06",t:"voc",s:"IDN",q:"The day after Wednesday is ...",o:["Thursday","Tuesday","Friday","Monday"],e:"Urutan hari: Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday."},
+{id:"v07",t:"voc",s:"SCO",q:"Choose the correct word: The baby is ___ because it is time for her milk.",o:["hungry","angry","thirsty","sleepy"],e:"Waktu minum susu menunjukkan bayi lapar = hungry. (Thirsty = haus, biasanya untuk air.)"},
+{id:"v08",t:"voc",s:"HIPPO",q:"You can see this in the sky at night. It is round and white.",o:["the moon","the sun","a rainbow","a cloud"],e:"Benda bulat putih di langit malam = the moon (bulan)."},
+{id:"v09",t:"voc",s:"IDN",q:"A cow gives us ...",o:["milk","eggs","wool","honey"],e:"Sapi menghasilkan susu (milk). Eggs dari ayam, wool dari domba, honey dari lebah."},
+{id:"v10",t:"voc",s:"IEO",q:"Which month comes between May and July?",o:["June","April","August","March"],e:"May (Mei) – June (Juni) – July (Juli)."},
+{id:"v11",t:"voc",s:"SCO",q:"The opposite season of summer is ...",o:["winter","spring","autumn","rainy"],e:"Summer (musim panas) berlawanan dengan winter (musim dingin)."},
+{id:"v12",t:"voc",s:"IDN",q:"We wear these on our feet: ...",o:["socks","gloves","scarves","hats"],e:"Socks = kaus kaki. Gloves = sarung tangan, scarves = syal, hats = topi."},
+{id:"v13",t:"voc",s:"HIPPO",q:"A baby cat is called a ...",o:["kitten","puppy","calf","chick"],e:"Anak kucing = kitten. Puppy = anak anjing, calf = anak sapi, chick = anak ayam."},
+{id:"v14",t:"voc",s:"CREST",q:"Choose the word that describes how someone feels before a big test: 'I have butterflies in my stomach.'",o:["nervous","hungry","happy","sick"],e:"'Butterflies in my stomach' artinya deg-degan atau gugup = nervous."},
+{id:"v15",t:"voc",s:"IDN",q:"A doctor works in a ...",o:["hospital","library","bakery","post office"],e:"Dokter bekerja di rumah sakit = hospital."},
+
+// ---------- Tenses (gram) ----------
+{id:"g01",t:"gram",s:"IDN",q:"She ___ to school every day.",o:["walks","walk","walking","is walk"],e:"Kebiasaan (every day) memakai Simple Present. Subjek she/he/it → kata kerja + s: walks."},
+{id:"g02",t:"gram",s:"IDN",q:"___ she read comics in her free time?",o:["Does","Do","Is","Are"],e:"Kalimat tanya Simple Present untuk she/he/it memakai Does + kata kerja dasar (read, bukan reads)."},
+{id:"g03",t:"gram",s:"SCO",q:"Look! The children ___ in the garden now.",o:["are playing","play","plays","played"],e:"'Look!' dan 'now' menunjukkan sedang terjadi → Present Continuous: are + verb-ing."},
+{id:"g04",t:"gram",s:"SCO",q:"We ___ to Yogyakarta last holiday.",o:["went","go","goes","have gone"],e:"'Last holiday' = waktu lampau → Simple Past. Go berubah menjadi went."},
+{id:"g05",t:"gram",s:"CREST",q:"Julie ___ in Italy since May.",o:["has been living","is living","lived","lives"],e:"'Since May' (sejak Mei sampai sekarang) memakai Present Perfect (Continuous): has been living."},
+{id:"g06",t:"gram",s:"CREST",q:"My cousin ___ me for years, so we were very happy when we ___ last week.",o:["had not seen / met","has not seen / meet","did not see / have met","not saw / meeting"],e:"Kejadian sebelum masa lampau (sebelum bertemu minggu lalu) memakai Past Perfect: had not seen. 'Last week' memakai Simple Past: met."},
+{id:"g07",t:"gram",s:"HIPPO",q:"Tomorrow I ___ my grandmother.",o:["will visit","visited","visiting","visits"],e:"'Tomorrow' = masa depan → will + kata kerja dasar: will visit."},
+{id:"g08",t:"gram",s:"IEO",q:"While I was doing my homework, the lights ___ out.",o:["went","go","were going","goes"],e:"Kejadian panjang (was doing) disela kejadian singkat di masa lampau → Simple Past: went."},
+{id:"g09",t:"gram",s:"SCO",q:"Choose the correct sentence.",o:["He doesn't like spicy food.","He don't like spicy food.","He doesn't likes spicy food.","He not like spicy food."],e:"Negatif Simple Present untuk he/she/it: doesn't + kata kerja dasar (like)."},
+{id:"g10",t:"gram",s:"HIPPO",q:"There ___ some apples on the table.",o:["are","is","be","am"],e:"'Some apples' jamak → There are."},
+{id:"g11",t:"gram",s:"IDN",q:"I can ___ very fast.",o:["swim","swims","swimming","swam"],e:"Setelah modal (can, will, must, should) selalu kata kerja dasar: swim."},
+{id:"g12",t:"gram",s:"SCO",q:"The cake ___ by my mother yesterday.",o:["was made","made","is made","was make"],e:"Kalimat pasif masa lampau: was/were + verb 3. Make → made."},
+{id:"g13",t:"gram",s:"IEO",q:"I have already ___ my lunch.",o:["eaten","ate","eat","eating"],e:"Present Perfect: have/has + verb 3. Eat – ate – eaten."},
+{id:"g14",t:"gram",s:"HIPPO",q:"Where ___ you yesterday afternoon?",o:["were","was","are","did"],e:"Yesterday = lampau; subjek you memakai were."},
+{id:"g15",t:"gram",s:"CREST",q:"If it rains, we ___ at home.",o:["will stay","stayed","would stayed","stays"],e:"Conditional tipe 1: If + Simple Present, will + kata kerja dasar."},
+
+// ---------- Artikel, preposisi, pronoun (struct) ----------
+{id:"s01",t:"struct",s:"CREST",q:"We reached ___ airport after ___ hour.",o:["the / an","an / a","a / the","the / a"],e:"'The airport' karena tempat tertentu. 'An hour' karena hour berbunyi awal vokal (h tidak dibaca)."},
+{id:"s02",t:"struct",s:"IDN",q:"She wants to be ___ engineer.",o:["an","a","the","–"],e:"Engineer diawali bunyi vokal /e/ → an."},
+{id:"s03",t:"struct",s:"HIPPO",q:"The cat is sleeping ___ the table. (di bawah meja)",o:["under","on","in","at"],e:"Under = di bawah. On = di atas (menempel), in = di dalam."},
+{id:"s04",t:"struct",s:"SCO",q:"My birthday is ___ 5 June.",o:["on","in","at","by"],e:"Tanggal dan hari memakai on (on Monday, on 5 June). Bulan/tahun memakai in."},
+{id:"s05",t:"struct",s:"SCO",q:"The film starts ___ seven o'clock.",o:["at","on","in","for"],e:"Jam memakai at (at 7 o'clock, at noon)."},
+{id:"s06",t:"struct",s:"CREST",q:"Annie bought a bouquet. ___ bouquet is beautiful. The bouquet is ___.",o:["Her / hers","She / her","Hers / her","Her / her"],e:"Her + benda (possessive adjective): her bouquet. Hers berdiri sendiri (possessive pronoun): the bouquet is hers."},
+{id:"s07",t:"struct",s:"HIPPO",q:"Tom and I are brothers. ___ live in Bandung.",o:["We","They","Us","Our"],e:"Tom and I = kami → We (sebagai subjek)."},
+{id:"s08",t:"struct",s:"IEO",q:"This book is not mine. It is ___.",o:["yours","your","you","you're"],e:"Setelah 'It is' tanpa benda, pakai possessive pronoun: yours (milikmu)."},
+{id:"s09",t:"struct",s:"SCO",q:"How ___ water do you drink every day?",o:["much","many","lot","few"],e:"Water tidak bisa dihitung (uncountable) → how much. How many untuk benda yang bisa dihitung."},
+{id:"s10",t:"struct",s:"HIPPO",q:"Can I have ___ orange, please?",o:["an","a","some","many"],e:"Orange diawali bunyi vokal → an orange."},
+{id:"s11",t:"struct",s:"IDN",q:"The girl ___ is wearing a red dress is my sister.",o:["who","which","what","whose"],e:"Who dipakai untuk menerangkan orang. Which untuk benda/hewan."},
+{id:"s12",t:"struct",s:"SCO",q:"Rudi is ___ than his brother.",o:["taller","tallest","more tall","tall"],e:"Membandingkan dua orang (than) → comparative: taller."},
+{id:"s13",t:"struct",s:"SCO",q:"This is the ___ book I have ever read.",o:["most interesting","more interesting","interestingest","interesting"],e:"'Ever read' menunjukkan paling → superlative. Kata panjang memakai the most: the most interesting."},
+{id:"s14",t:"struct",s:"IEO",q:"He is good ___ drawing.",o:["at","in","on","for"],e:"Ungkapan tetap: good at (pandai dalam)."},
+{id:"s15",t:"struct",s:"HIPPO",q:"There aren't ___ students in the classroom. It's empty.",o:["any","some","much","a"],e:"Kalimat negatif dan tanya biasanya memakai any."},
+
+// ---------- Kata sambung (conj) ----------
+{id:"c01",t:"conj",s:"CREST",q:"The children ran inside ___ it started to rain.",o:["when","but","so","or"],e:"When = ketika. Anak-anak masuk ketika hujan mulai turun."},
+{id:"c02",t:"conj",s:"IDN",q:"I was tired, ___ I went to bed early.",o:["so","but","because","although"],e:"So = jadi/sehingga, menunjukkan akibat."},
+{id:"c03",t:"conj",s:"IDN",q:"She stayed at home ___ she was sick.",o:["because","so","but","and"],e:"Because = karena, menunjukkan alasan."},
+{id:"c04",t:"conj",s:"IDN",q:"___ the heavy rain, they still played football.",o:["Despite","Although","Because","So"],e:"Despite + kata benda (the heavy rain). Although harus diikuti kalimat lengkap (although it rained heavily)."},
+{id:"c05",t:"conj",s:"IDN",q:"He studied hard ___ pass the exam.",o:["in order to","because","so that he","although"],e:"In order to + kata kerja dasar = agar/supaya."},
+{id:"c06",t:"conj",s:"SCO",q:"Do you want tea ___ coffee?",o:["or","and","but","so"],e:"Or = atau, dipakai untuk pilihan."},
+{id:"c07",t:"conj",s:"IEO",q:"I like cats, ___ my sister likes dogs.",o:["but","so","because","or"],e:"But = tetapi, menunjukkan perbedaan."},
+{id:"c08",t:"conj",s:"IDN",q:"It was very cold. ___, he didn't wear a jacket.",o:["However","Although","Because","So"],e:"However (namun) dipakai di awal kalimat baru diikuti koma. Although tidak bisa berdiri seperti itu."},
+{id:"c09",t:"conj",s:"SCO",q:"Wash your hands ___ you eat.",o:["before","after","until","since"],e:"Cuci tangan sebelum makan = before."},
+{id:"c10",t:"conj",s:"IDN",q:"The match was cancelled because ___ the storm.",o:["of","to","for","from"],e:"Because of + kata benda. Because + kalimat."},
+
+// ---------- Ungkapan & percakapan (dlg) ----------
+{id:"d01",t:"dlg",s:"IDN",q:"A: How are you today?\nB: ...",o:["I'm fine, thank you.","I'm ten years old.","Nice to meet you.","See you later."],e:"Jawaban umum untuk 'How are you?' adalah 'I'm fine, thank you.'"},
+{id:"d02",t:"dlg",s:"HIPPO",q:"A: Thank you for the present!\nB: ...",o:["You're welcome.","Yes, please.","I'm sorry.","Good night."],e:"Untuk membalas terima kasih: You're welcome (sama-sama)."},
+{id:"d03",t:"dlg",s:"HIPPO",q:"Shop assistant: Can I help you?\nCustomer: ...",o:["Yes, I'm looking for a blue T-shirt.","No, I don't help.","Yes, you can't.","I'm fine, thanks."],e:"Di toko, pembeli menjawab dengan menyebut barang yang dicari."},
+{id:"d04",t:"dlg",s:"IDN",q:"A: ___ is this bag?\nB: It's fifty thousand rupiah.",o:["How much","How many","How old","How long"],e:"Menanyakan harga: How much is ...?"},
+{id:"d05",t:"dlg",s:"SCO",q:"A: I failed my maths test.\nB: ...",o:["Don't worry, you'll do better next time.","Congratulations!","That's great!","Have a nice day."],e:"Menghibur teman yang sedih: Don't worry... Congratulations dipakai untuk ucapan selamat."},
+{id:"d06",t:"dlg",s:"HIPPO",q:"A: Would you like some juice?\nB: ...",o:["Yes, please.","Yes, I would like you.","No, I don't juice.","You're welcome."],e:"Menerima tawaran dengan sopan: Yes, please. Menolak: No, thank you."},
+{id:"d07",t:"dlg",s:"SCO",q:"A: May I borrow your pencil?\nB: ...",o:["Sure, here you are.","No, you mayn't borrow.","Yes, I borrow.","Thank you very much."],e:"Memberi izin dan menyerahkan barang: Sure, here you are."},
+{id:"d08",t:"dlg",s:"IDN",q:"A: Happy birthday, Sinta!\nB: ...",o:["Thank you!","Happy birthday too!","Same to you.","Sorry."],e:"Membalas ucapan ulang tahun cukup dengan Thank you!"},
+{id:"d09",t:"dlg",s:"HIPPO",q:"A: What's the matter?\nB: ...",o:["I have a headache.","It's on the table.","I'm a student.","It's sunny."],e:"'What's the matter?' = Ada apa/kenapa? Jawaban menyebut masalah: I have a headache."},
+{id:"d10",t:"dlg",s:"SCO",q:"Which sentence is the most polite way to ask for help?",o:["Could you help me, please?","Help me now!","You help me.","I want help, quick."],e:"Could you ..., please? adalah cara paling sopan untuk meminta bantuan."},
+{id:"d11",t:"dlg",s:"IDN",q:"A: I'm sorry I'm late.\nB: ...",o:["That's all right.","You're welcome.","Nice to meet you.","Congratulations."],e:"Menerima permintaan maaf: That's all right / Never mind."},
+{id:"d12",t:"dlg",s:"SCO",q:"A: What's the weather like today?\nB: ...",o:["It's rainy and cold.","I like the weather.","It's Monday.","It's half past two."],e:"Pertanyaan tentang cuaca dijawab dengan keadaan cuaca: rainy, sunny, cloudy, dsb."},
+
+// ---------- Tanda & pengumuman (sign) ----------
+{id:"n01",t:"sign",s:"HB",q:"Where do you usually see the sign 'Do not walk on the grass'?",o:["in a park","on a beach","in a toilet","in a kitchen"],e:"Tanda 'jangan injak rumput' biasanya ada di taman (park)."},
+{id:"n02",t:"sign",s:"SCO",q:"The sign says 'KEEP QUIET'. Where is it most likely to be?",o:["in a library","at a football match","at a playground","at a concert"],e:"Perpustakaan (library) adalah tempat yang harus tenang."},
+{id:"n03",t:"sign",s:"SCO",q:"'WET PAINT' means ...",o:["Don't touch, the paint is not dry.","You can paint here.","Buy paint here.","The floor is wet from rain."],e:"Wet paint = cat masih basah, jangan disentuh."},
+{id:"n04",t:"sign",s:"SCO",q:"'NO ENTRY' means ...",o:["You must not go in.","The door is open.","Enter quickly.","Exit here."],e:"No entry = dilarang masuk."},
+{id:"n05",t:"sign",s:"SCO",q:"A sign at a swimming pool says 'NO DIVING'. What should you NOT do?",o:["jump into the water head first","swim","wear a swimsuit","sit by the pool"],e:"Diving = terjun/menyelam dengan kepala lebih dulu. Itu yang dilarang."},
+{id:"n06",t:"sign",s:"IEO",q:"A notice on a shop door says 'CLOSED FOR LUNCH 12–1'. At 12.30 the shop is ...",o:["closed","open","full","new"],e:"Pukul 12.30 berada di antara 12–1, jadi toko tutup."},
+{id:"n07",t:"sign",s:"SCO",q:"'Please queue here' means ...",o:["Stand in a line and wait.","Sit down here.","Pay here quickly.","Run here."],e:"Queue = antre/berbaris menunggu giliran."},
+{id:"n08",t:"sign",s:"SCO",q:"'Mind the step' tells you to ...",o:["be careful not to fall","climb the stairs quickly","sit on the step","clean the step"],e:"Mind the step = hati-hati ada anak tangga, jangan sampai jatuh."},
+
+// ---------- Menyusun kalimat (order) ----------
+{id:"o01",t:"order",s:"HB",q:"Arrange: goes – to – my – every – school – brother – morning",o:["My brother goes to school every morning.","My brother every morning goes school to.","Every brother my goes to school morning.","Goes my brother to every school morning."],e:"Pola: Subjek (My brother) + kata kerja (goes) + keterangan tempat (to school) + keterangan waktu (every morning)."},
+{id:"o02",t:"order",s:"SCO",q:"Arrange: you – where – live – do – ?",o:["Where do you live?","Where you do live?","Do where you live?","You live where do?"],e:"Kalimat tanya: Kata tanya + do/does + subjek + kata kerja."},
+{id:"o03",t:"order",s:"IDN",q:"Arrange: always – she – breakfast – has – at seven",o:["She always has breakfast at seven.","She has always breakfast at seven.","Always she breakfast has at seven.","She has breakfast always at seven."],e:"Adverb of frequency (always, usually, never) diletakkan sebelum kata kerja utama."},
+{id:"o04",t:"order",s:"SCO",q:"Arrange: a – big – dog – black – has – he",o:["He has a big black dog.","He has a black big dog.","He a big black dog has.","A big black dog he has."],e:"Urutan kata sifat: ukuran (big) sebelum warna (black)."},
+{id:"o05",t:"order",s:"IDN",q:"Arrange: never – late – is – Andi – for school",o:["Andi is never late for school.","Andi never is late for school.","Never Andi is late for school.","Andi is late never for school."],e:"Adverb of frequency diletakkan setelah 'to be' (is/am/are): is never late."},
+{id:"o06",t:"order",s:"SCO",q:"Arrange: playing – the – are – children – football",o:["The children are playing football.","The children playing are football.","Are the children football playing.","Football the children are playing."],e:"Present Continuous: Subjek + are + verb-ing + objek."},
+{id:"o07",t:"order",s:"HB",q:"Choose the correct sentence.",o:["There is a beautiful garden behind my house.","There a beautiful garden is behind my house.","Behind my house there garden beautiful is.","A garden beautiful is there behind my house."],e:"Pola: There is + a + kata sifat + kata benda + keterangan tempat."},
+{id:"o08",t:"order",s:"SCO",q:"Arrange: did – what – yesterday – you – do – ?",o:["What did you do yesterday?","What you did do yesterday?","Did what you do yesterday?","What did you yesterday do?"],e:"Tanya Simple Past: Kata tanya + did + subjek + kata kerja dasar + keterangan."},
+
+// ---------- Ejaan & bentuk kata (word) ----------
+{id:"w01",t:"word",s:"CREST",q:"Rearrange the letters to make a word: T-C-H-I-K-E-N",o:["kitchen","chicken","ticket","kitten"],e:"Huruf T, C, H, I, K, E, N menyusun kata 'kitchen' (dapur). 'Chicken' perlu huruf C dua kali."},
+{id:"w02",t:"word",s:"SCO",q:"Which word is spelled correctly?",o:["beautiful","beatiful","beautifull","beutiful"],e:"Ejaan yang benar: b-e-a-u-t-i-f-u-l."},
+{id:"w03",t:"word",s:"SCO",q:"Add a prefix to make the opposite of 'happy'.",o:["unhappy","dishappy","imhappy","nonhappy"],e:"Awalan un- memberi arti kebalikan: unhappy (tidak senang)."},
+{id:"w04",t:"word",s:"SCO",q:"The opposite of 'possible' is ...",o:["impossible","unpossible","dispossible","inpossible"],e:"Possible → impossible. Awalan im- biasanya dipakai sebelum huruf p, m, b."},
+{id:"w05",t:"word",s:"SCO",q:"A person who teaches is a teacher. A person who paints is a ...",o:["painter","paintist","paintor","painting"],e:"Akhiran -er membentuk kata pelaku: teach → teacher, paint → painter."},
+{id:"w06",t:"word",s:"IDN",q:"The plural of 'child' is ...",o:["children","childs","childes","childrens"],e:"Child memiliki bentuk jamak tidak beraturan: children."},
+{id:"w07",t:"word",s:"IDN",q:"The plural of 'box' is ...",o:["boxes","boxs","boxies","box"],e:"Kata berakhiran x, s, sh, ch ditambah -es: boxes."},
+{id:"w08",t:"word",s:"IEO",q:"The plural of 'mouse' (the animal) is ...",o:["mice","mouses","mices","mousen"],e:"Mouse → mice (jamak tidak beraturan), seperti foot → feet, tooth → teeth."},
+{id:"w09",t:"word",s:"SCO",q:"She sings very ___. (beautiful)",o:["beautifully","beautiful","beauty","beautify"],e:"Menerangkan kata kerja (sings) memakai adverb: beautiful + ly = beautifully."},
+{id:"w10",t:"word",s:"CREST",q:"In the sentence 'He almost drowned', the word 'almost' is a/an ...",o:["adverb","noun","verb","adjective"],e:"Almost (hampir) menerangkan kata kerja drowned, jadi termasuk adverb (kata keterangan)."},
+{id:"w11",t:"word",s:"IEO",q:"Which word is a noun?",o:["happiness","happy","happily","happier"],e:"Akhiran -ness membentuk kata benda: happiness (kebahagiaan)."},
+{id:"w12",t:"word",s:"CREST",q:"Choose the sentence with correct punctuation.",o:["She asked me where I lived.","She asked me where I lived?","She asked me, \"where I lived.\"","She asked me where, I lived."],e:"Pertanyaan tidak langsung (indirect question) diakhiri titik, tanpa tanda tanya dan tanpa tanda kutip."},
+
+// ---------- Sinonim, antonim & idiom (idiom) ----------
+{id:"i01",t:"idiom",s:"HB",q:"The opposite of 'clever' is ...",o:["stupid","smart","bright","wise"],e:"Clever = pintar. Lawannya stupid (bodoh). Smart, bright, wise justru sinonimnya."},
+{id:"i02",t:"idiom",s:"HB",q:"The opposite of 'diligent' is ...",o:["lazy","hardworking","busy","careful"],e:"Diligent = rajin. Lawannya lazy (malas)."},
+{id:"i03",t:"idiom",s:"IDN",q:"'Big' has the same meaning as ...",o:["large","small","tiny","short"],e:"Sinonim big adalah large (besar)."},
+{id:"i04",t:"idiom",s:"IDN",q:"'Begin' has the same meaning as ...",o:["start","finish","stop","end"],e:"Begin = start (mulai)."},
+{id:"i05",t:"idiom",s:"SCO",q:"'It's raining cats and dogs' means ...",o:["It's raining very heavily.","Animals are falling from the sky.","It's a little bit rainy.","Cats and dogs are playing in the rain."],e:"Idiom 'raining cats and dogs' artinya hujan sangat deras."},
+{id:"i06",t:"idiom",s:"SCO",q:"'A piece of cake' means something is ...",o:["very easy","very tasty","very small","very expensive"],e:"Idiom 'a piece of cake' = sangat mudah."},
+{id:"i07",t:"idiom",s:"SCO",q:"'I'm all ears' means ...",o:["I'm listening carefully.","My ears are big.","I can't hear you.","I'm tired."],e:"'I'm all ears' = saya mendengarkan dengan sungguh-sungguh."},
+{id:"i08",t:"idiom",s:"IEO",q:"The opposite of 'ancient' is ...",o:["modern","old","antique","historic"],e:"Ancient = kuno. Lawannya modern."},
+{id:"i09",t:"idiom",s:"IEO",q:"'Huge' has the same meaning as ...",o:["enormous","tiny","narrow","weak"],e:"Huge = enormous (sangat besar)."},
+{id:"i10",t:"idiom",s:"SCO",q:"'Break a leg!' is something you say to a friend before ...",o:["a performance, to wish good luck","a race, to make them fall","a meal","going to bed"],e:"'Break a leg!' = semoga sukses, biasanya diucapkan sebelum pentas."},
+
+// ---------- Membaca (read) ----------
+{id:"r01",t:"read",s:"SCO",p:"whale",q:"How long can a blue whale grow?",o:["up to 30 metres","up to 3 metres","as long as one bus","up to 90 metres"],e:"Teks: 'It can grow up to 30 metres long.'"},
+{id:"r02",t:"read",s:"SCO",p:"whale",q:"What does the blue whale eat?",o:["krill","big fish","seaweed","other whales"],e:"Teks: 'the blue whale eats tiny animals called krill.'"},
+{id:"r03",t:"read",s:"SCO",p:"whale",q:"Why do blue whales swim to warmer waters in winter?",o:["to have their babies","to find more krill","to escape from hunters","because cold water is dangerous"],e:"Teks: 'swim to warmer waters in winter to have their babies.'"},
+{id:"r04",t:"read",s:"SCO",p:"whale",q:"The word 'calf' in the text means ...",o:["a baby whale","an adult whale","a type of krill","a cold sea"],e:"Teks: 'A baby blue whale, called a calf...'"},
+{id:"r05",t:"read",s:"SCO",p:"whale",q:"Which statement is TRUE?",o:["The number of blue whales is slowly growing.","People can hunt blue whales in every country.","Blue whales almost disappeared because of krill.","A blue whale's heart is as small as a ball."],e:"Paragraf terakhir: 'their number is slowly growing again.'"},
+{id:"r06",t:"read",s:"HIPPO",p:"trip",q:"What time did the bus leave school?",o:["at seven o'clock","at twelve o'clock","at three o'clock","at ten o'clock"],e:"Teks: 'The bus left school at seven o'clock in the morning.'"},
+{id:"r07",t:"read",s:"HIPPO",p:"trip",q:"What was Rina's favourite animal?",o:["the orangutan","the elephant","the monkey","the snake"],e:"Teks: 'Rina's favourite animal was the orangutan.'"},
+{id:"r08",t:"read",s:"HIPPO",p:"trip",q:"Why did Rina share her sandwiches?",o:["Maya forgot her lunch box.","Maya didn't like her lunch.","Rina wasn't hungry.","The teacher asked her to."],e:"Teks: 'Maya forgot her lunch box at home, so Rina shared her sandwiches.'"},
+{id:"r09",t:"read",s:"HIPPO",p:"trip",q:"Why did the class go to the reptile house?",o:["Because it started to rain.","Because Rina liked snakes.","Because it was lunch time.","Because the zoo was closing."],e:"Teks: 'it started to rain, so the teacher took everyone to the reptile house.'"},
+{id:"r10",t:"read",s:"HIPPO",p:"trip",q:"How did the children feel at the end of the day?",o:["tired but happy","sad and angry","bored","scared"],e:"Kalimat terakhir: 'tired but happy.'"},
+{id:"r11",t:"read",s:"SCO",p:"library",q:"On which day can students meet a writer?",o:["Wednesday","Monday","Thursday","Friday"],e:"'Wednesday: Meet the writer ... 1.00 pm in the school hall.'"},
+{id:"r12",t:"read",s:"SCO",p:"library",q:"What should students bring on Tuesday?",o:["a book from home","A4 paper","a costume","a turtle"],e:"'Tuesday: Bring a book from home and swap it with a friend.'"},
+{id:"r13",t:"read",s:"SCO",p:"library",q:"How many books can a student borrow during Library Week?",o:["3","2","1","5"],e:"'Students may borrow up to 3 books during Library Week instead of 2.'"},
+{id:"r14",t:"read",s:"SCO",p:"library",q:"Andi wants to borrow a book at 3 pm on Wednesday. Can he?",o:["No, the library closes at 2 pm that day.","Yes, the library is open all day.","Yes, but only one book.","No, the library is closed all week."],e:"'The library will close at 2.00 pm on Wednesday.'"},
+{id:"r15",t:"read",s:"HIPPO",p:"email",q:"Where does Tom live?",o:["in London","in Bali","in Jakarta","in Sumatra"],e:"Tom menulis: 'It is winter here in London now.'"},
+{id:"r16",t:"read",s:"HIPPO",p:"email",q:"What did Tom use for the snowman's nose?",o:["a carrot","a stone","a banana","a button"],e:"'We used a carrot for its nose and two stones for its eyes.'"},
+{id:"r17",t:"read",s:"HIPPO",p:"email",q:"Why is Tom nervous?",o:["He is going to play the guitar at a party.","It snowed for the first time.","He didn't get photos from Dimas.","His sister broke the snowman."],e:"'I am going to play the guitar. I have practised ... but I am still a bit nervous.'"},
+{id:"r18",t:"read",s:"HIPPO",p:"email",q:"What does Tom want Dimas to do?",o:["write back and tell him about his holidays","send more photos of London","come to his school party","build a snowman"],e:"'What do you usually do in the holidays? Please write back soon.'"}
+];
+
+// Jalur lomba: OMNAS (Emerald Education Centre) dan IOB (Indonesian Olympiad Battle)
+Object.assign(SOURCES,{
+  OM3:{name:"OMNAS Bahasa Inggris Level 3, contoh soal (25 soal pilihan ganda)",url:"https://pdfcoffee.com/omnas-contoh-soal-e-3-pdf-free.html"},
+  OM2:{name:"OMNAS Bahasa Inggris Level 2, contoh soal",url:"https://www.scribd.com/document/601044597/OMNAS-CONTOH-SOAL"},
+  OMI:{name:"Info OMNAS EEC: 4 level, 25 soal per babak",url:"https://kandhanglintang.blogspot.com/2022/04/download-soal-omnas-eec.html"},
+  IOB:{name:"Indonesian Olympiad Battle (IOB) Rising Star: 60 menit, skor +5/−1/0, soal penalaran",url:"https://iob.co.id/iob-rising-star"}
+});
+Object.assign(TOPICS,{cloze:"Teks rumpang (cerita)",logic:"Penalaran bahasa"});
+Object.assign(PASSAGES,{
+  fairy:{title:"The Sleeping Princess",text:"Once upon a time, a king and queen (1) ___ a big party for their new baby daughter. They invited twelve fairies, but they (2) ___ to invite the thirteenth fairy because they only had twelve golden plates.\n\nDuring the party, each fairy gave the baby a magic gift. When eleven fairies (3) ___ their gifts, the door suddenly opened. The thirteenth fairy walked in. She was very angry because nobody (4) ___ her. She cackled and shouted, \"When the princess is fifteen, she will prick her finger on a spindle and fall down dead!\"\n\nEveryone was shocked. Luckily, the twelfth fairy (5) ___ her gift yet. She said softly, \"The princess will not die. She will only (6) ___ for a hundred years.\""},
+  river:{title:"Tiny Plastic, Big Problem",text:"Scientists who studied a river in West Java last year found something worrying. In every litre of river water, they discovered hundreds of tiny pieces of plastic called microplastics. Most of the pieces were smaller than a grain of rice, so people could not see them easily.\n\nMicroplastics come from bigger plastic things, such as bottles and bags, that break into smaller and smaller pieces. Some also come from clothes made of polyester, which lose tiny threads every time they are washed.\n\nThe scientists are worried because fish and other river animals often mistake the pieces for food. When people eat these fish, the plastic may end up in their bodies too. The researchers say that everyone can help by using fewer single-use plastics, bringing their own bottles, and putting rubbish in the right bins."},
+  note:{title:"A Note on the Fridge",text:"Mum,\n\nI've gone to Nadia's house to finish our science project. Her mother will drive me home at 5 o'clock. I've already fed the cat and taken the washing in because it looked like rain. Please don't forget that I need 20,000 rupiah for the school trip tomorrow.\n\nLove,\nSalsa"},
+  jelly:{title:"Jellyfish",text:"Jellyfish live in every ocean in the world. They have been on Earth for more than 500 million years, even longer than dinosaurs! A jellyfish has no brain, no heart and no bones. Its body is about 95 percent water.\n\nJellyfish use their long tentacles to catch small fish and tiny sea animals. The tentacles have stingers that can hurt people, so swimmers should never touch a jellyfish, even one that is lying on the beach."},
+  cooker:{title:"How to Use the Rice Cooker",text:"1. Wash the rice two or three times.\n2. Put the rice in the inner pot and add water up to the line.\n3. Dry the outside of the pot and put it into the rice cooker.\n4. Close the lid and plug in the cable.\n5. Press the COOK button. The red light will go on.\n6. When the rice is ready, the yellow WARM light will go on. Wait 10 minutes before you open the lid."},
+  places:{title:"Two Famous Places",text:"The Merlion is a famous statue in Singapore. It has the head of a lion and the body of a fish. Water comes out of its mouth into the sea. Many tourists take photos with it, especially at night when it is lit up.\n\nBorobudur is in Central Java, Indonesia. It is the largest Buddhist temple in the world and was built more than 1,200 years ago. Visitors like to climb to the top early in the morning to watch the sunrise over the mountains."},
+  poster:{title:"Fun Run for Kids",text:"GREEN CITY FUN RUN\nSunday, 7 June · Start: City Park gate\n\n• 2 km run (age 6–9): starts 7.00 am\n• 5 km run (age 10–12): starts 7.30 am\n• Registration: Rp 50.000 (Rp 40.000 if you register before 1 June)\n• Every runner gets a T-shirt and a medal.\n• Bring your own water bottle. There are no plastic cups at this event."},
+  log:{title:"Reading Club Record",text:"Book club – books finished in March\n\nAldi: 3 books (all about animals)\nBella: 5 books (2 comics, 3 mystery stories)\nCaca: 4 books (all mystery stories)\nDion: 2 books (1 comic, 1 science book)\n\nThe student who finishes the most books each month chooses the book for the next club meeting."}
+});
+Q.push(
+// ================= OMNAS Level 3 =================
+{id:"m301",t:"voc",s:"OM3",tr:"omnas",lv:3,q:"She ___ the secret into my ear so that nobody else could hear it.",o:["whispered","shouted","stammered","croaked"],e:"Whisper = berbisik (bicara sangat pelan). Shout = berteriak, stammer = gagap, croak = suara serak."},
+{id:"m302",t:"idiom",s:"OM3",tr:"omnas",lv:3,q:"All of these words have a similar meaning to 'brave', EXCEPT ...",o:["timid","bold","fearless","courageous"],e:"Bold, fearless, courageous = berani. Timid = penakut, jadi bukan sinonim. Pada soal EXCEPT, cari yang berbeda sendiri."},
+{id:"m303",t:"idiom",s:"OM3",tr:"omnas",lv:3,q:"The opposite of 'generous' is ...",o:["selfish","kind","helpful","friendly"],e:"Generous = murah hati/suka memberi. Lawannya selfish (egois)."},
+{id:"m304",t:"idiom",s:"OM3",tr:"omnas",lv:3,q:"All of these words mean 'very big', EXCEPT ...",o:["minor","enormous","gigantic","massive"],e:"Enormous, gigantic, massive = sangat besar. Minor = kecil/tidak penting."},
+{id:"m305",t:"voc",s:"OM3",tr:"omnas",lv:3,q:"The puzzle was so ___ that even my teacher couldn't solve it.",o:["baffling","simple","boring","tiny"],e:"Baffling = membingungkan, sulit dipahami. Cocok dengan 'even my teacher couldn't solve it'."},
+{id:"m306",t:"idiom",s:"OM3",tr:"omnas",lv:3,q:"'The old man cackled when he saw the mess.' The word 'cackled' means ...",o:["laughed in a loud, unpleasant way","cried quietly","spoke politely","coughed loudly"],e:"Cackle = tertawa keras dengan suara tidak enak didengar (seperti tawa penyihir)."},
+{id:"m307",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (1): The king and queen (1) ___ a big party.",o:["held","hold","have held","holding"],e:"Cerita masa lampau (Once upon a time) memakai Simple Past: hold → held."},
+{id:"m308",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (2): but they (2) ___ to invite the thirteenth fairy.",o:["forgot","forget","forgotten","forgets"],e:"Simple Past dari forget adalah forgot."},
+{id:"m309",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (3): When eleven fairies (3) ___ their gifts, the door suddenly opened.",o:["had given","have given","give","were give"],e:"Kejadian yang selesai lebih dulu sebelum kejadian lampau lain (pintu terbuka) memakai Past Perfect: had given."},
+{id:"m310",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (4): She was very angry because nobody (4) ___ her.",o:["had invited","invites","has invited","inviting"],e:"Tidak diundang terjadi sebelum ia marah (lampau) → Past Perfect: had invited."},
+{id:"m311",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (5): Luckily, the twelfth fairy (5) ___ her gift yet.",o:["had not given","did not gave","has not give","not gave"],e:"'Yet' dalam cerita lampau → Past Perfect negatif: had not given."},
+{id:"m312",t:"cloze",s:"OM3",tr:"omnas",lv:3,p:"fairy",q:"Blank (6): She will only (6) ___ for a hundred years.",o:["sleep","slept","sleeping","sleeps"],e:"Setelah will selalu kata kerja dasar: will sleep."},
+{id:"m313",t:"read",s:"OM3",tr:"omnas",lv:3,p:"river",q:"What did the scientists find in the river water?",o:["hundreds of tiny pieces of plastic in every litre","big plastic bottles and bags","grains of rice","many dead fish"],e:"Paragraf 1: 'In every litre of river water, they discovered hundreds of tiny pieces of plastic.'"},
+{id:"m314",t:"read",s:"OM3",tr:"omnas",lv:3,p:"river",q:"Microplastics come from the following, EXCEPT ...",o:["grains of rice","plastic bottles that break apart","plastic bags","polyester clothes that are washed"],e:"Paragraf 2 menyebut botol, kantong plastik dan baju polyester. Butir beras hanya dipakai untuk membandingkan ukuran."},
+{id:"m315",t:"read",s:"OM3",tr:"omnas",lv:3,p:"river",q:"Why are the scientists worried?",o:["Animals eat the plastic, and it may reach people who eat the fish.","The river is too cold for fish.","People can see the plastic easily.","Polyester clothes are too expensive."],e:"Paragraf 3: ikan mengira plastik itu makanan, lalu plastik bisa masuk ke tubuh manusia."},
+{id:"m316",t:"read",s:"OM3",tr:"omnas",lv:3,p:"river",q:"The word 'mistake ... for' in paragraph 3 means ...",o:["think wrongly that something is something else","make a mistake in a test","break into pieces","throw away"],e:"Mistake A for B = salah mengira A sebagai B."},
+{id:"m317",t:"read",s:"OM3",tr:"omnas",lv:3,p:"river",q:"What is the main idea of the text?",o:["Microplastics in rivers are a problem that everyone can help reduce.","Fish like eating rice.","Polyester clothes are the best clothes.","Scientists like swimming in rivers."],e:"Ide pokok: masalah mikroplastik dan cara kita membantu menguranginya."},
+{id:"m318",t:"read",s:"OM3",tr:"omnas",lv:3,p:"note",q:"Why did Salsa write the note?",o:["to tell her mother where she was","to ask her mother to feed the cat","to invite Nadia to her house","to say sorry for the rain"],e:"Salsa menulis 'I've gone to Nadia's house', memberi tahu ibunya ke mana ia pergi."},
+{id:"m319",t:"read",s:"OM3",tr:"omnas",lv:3,p:"note",q:"Which of these has Salsa already done?",o:["fed the cat","finished the science project","paid for the school trip","come home at 5 o'clock"],e:"'I've already fed the cat and taken the washing in.'"},
+{id:"m320",t:"read",s:"OM3",tr:"omnas",lv:3,p:"note",q:"Why did Salsa take the washing in?",o:["It looked like it was going to rain.","Her mother asked her to.","The cat was playing with it.","Nadia needed it."],e:"'...because it looked like rain.'"},
+{id:"m321",t:"gram",s:"OM3",tr:"omnas",lv:3,q:"The new bridge ___ by the workers next year.",o:["will be built","will build","is built","was built"],e:"Pasif masa depan: will be + verb 3. Jembatan dibangun (bukan membangun)."},
+{id:"m322",t:"gram",s:"OM3",tr:"omnas",lv:3,q:"English ___ in many countries around the world.",o:["is spoken","speaks","is speaking","spoke"],e:"Fakta umum dalam bentuk pasif: is + verb 3 (spoken)."},
+{id:"m323",t:"struct",s:"OM3",tr:"omnas",lv:3,q:"That is the boy ___ bicycle was stolen yesterday.",o:["whose","who","whom","which"],e:"Whose menunjukkan kepemilikan (sepedanya)."},
+{id:"m324",t:"struct",s:"OM3",tr:"omnas",lv:3,q:"The woman ___ we met at the museum is a famous painter.",o:["whom","whose","which","what"],e:"Whom dipakai untuk orang sebagai objek (we met her)."},
+{id:"m325",t:"gram",s:"OM3",tr:"omnas",lv:3,q:"I saw Marshall at the bus stop. He ___ for the bus.",o:["was waiting","waits","is waited","has waiting"],e:"Kejadian yang sedang berlangsung di masa lampau saat dilihat → Past Continuous: was waiting."},
+{id:"m326",t:"gram",s:"OM3",tr:"omnas",lv:3,q:"By the time we arrived at the cinema, the film ___.",o:["had already started","already starts","has already started","is starting"],e:"'By the time' + lampau → kejadian sebelumnya memakai Past Perfect."},
+{id:"m327",t:"gram",s:"OM3",tr:"omnas",lv:3,q:"Neither my brother nor my sister ___ coffee.",o:["drinks","drink","are drinking","have drunk"],e:"Neither ... nor: kata kerja mengikuti subjek terdekat (my sister, tunggal) → drinks."},
+{id:"m328",t:"voc",s:"OM3",tr:"omnas",lv:3,q:"A person who writes about events for a newspaper is a ...",o:["journalist","librarian","pharmacist","plumber"],e:"Journalist = wartawan. Librarian = pustakawan, pharmacist = apoteker, plumber = tukang ledeng."},
+{id:"m329",t:"word",s:"OM3",tr:"omnas",lv:3,q:"Her ___ surprised everyone. (decide)",o:["decision","decide","decisive","decided"],e:"Setelah 'Her' dibutuhkan kata benda: decide → decision."},
+{id:"m330",t:"conj",s:"OM3",tr:"omnas",lv:3,q:"___ he was very tired, he finished his homework.",o:["Although","Because","So","Despite"],e:"Although + kalimat lengkap = meskipun. Despite harus diikuti kata benda."},
+{id:"m331",t:"voc",s:"OM3",tr:"omnas",lv:3,q:"The campaign asked people to stay at home to stop the virus from ___.",o:["spreading","sleeping","shrinking","shining"],e:"Spread = menyebar. Kampanye ini mencegah virus menyebar."},
+{id:"m332",t:"idiom",s:"OM3",tr:"omnas",lv:3,q:"'She felt under the weather, so she stayed home.' This means she ...",o:["felt a little sick","liked rainy days","was afraid of storms","was very happy"],e:"Under the weather = kurang enak badan."},
+// ================= OMNAS Level 2 =================
+{id:"m201",t:"read",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"How long have jellyfish been on Earth?",o:["more than 500 million years","about 95 years","since the dinosaurs died","only 500 years"],e:"'They have been on Earth for more than 500 million years.'"},
+{id:"m202",t:"read",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"A jellyfish does NOT have ...",o:["a brain","tentacles","stingers","water in its body"],e:"'A jellyfish has no brain, no heart and no bones.'"},
+{id:"m203",t:"read",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"Why should swimmers never touch a jellyfish?",o:["Its stingers can hurt people.","It is too heavy.","It will run away.","It is made of water."],e:"'The tentacles have stingers that can hurt people.'"},
+{id:"m204",t:"read",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"What do jellyfish use to catch food?",o:["their tentacles","their teeth","their brain","their bones"],e:"'Jellyfish use their long tentacles to catch small fish.'"},
+{id:"m205",t:"read",s:"OM2",tr:"omnas",lv:2,p:"cooker",q:"What should you do first?",o:["wash the rice","press the COOK button","plug in the cable","open the lid"],e:"Langkah 1: 'Wash the rice two or three times.'"},
+{id:"m206",t:"read",s:"OM2",tr:"omnas",lv:2,p:"cooker",q:"How do you know the rice is ready?",o:["The yellow WARM light goes on.","The red light goes on.","The lid opens by itself.","The water is above the line."],e:"Langkah 6: 'When the rice is ready, the yellow WARM light will go on.'"},
+{id:"m207",t:"read",s:"OM2",tr:"omnas",lv:2,p:"cooker",q:"What must you do before you put the pot into the rice cooker?",o:["dry the outside of the pot","press COOK","wait 10 minutes","turn on the yellow light"],e:"Langkah 3: 'Dry the outside of the pot and put it into the rice cooker.'"},
+{id:"m208",t:"read",s:"OM2",tr:"omnas",lv:2,p:"places",q:"The Merlion has the head of a ...",o:["lion","fish","bird","tiger"],e:"'It has the head of a lion and the body of a fish.'"},
+{id:"m209",t:"read",s:"OM2",tr:"omnas",lv:2,p:"places",q:"Where is Borobudur?",o:["in Central Java","in Singapore","in Bali","in West Java"],e:"'Borobudur is in Central Java, Indonesia.'"},
+{id:"m210",t:"read",s:"OM2",tr:"omnas",lv:2,p:"places",q:"Why do visitors climb Borobudur early in the morning?",o:["to watch the sunrise","to take photos at night","to see the Merlion","because it is closed later"],e:"'Visitors like to climb to the top early in the morning to watch the sunrise.'"},
+{id:"m211",t:"read",s:"OM2",tr:"omnas",lv:2,p:"places",q:"What is the same about the Merlion and Borobudur?",o:["Both are famous places that tourists visit.","Both are in Indonesia.","Both are more than 1,200 years old.","Both have water coming out of them."],e:"Teks menunjukkan keduanya tempat terkenal yang dikunjungi wisatawan. Pilihan lain hanya benar untuk salah satunya."},
+{id:"m212",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"We buy medicine at the ...",o:["pharmacy","bakery","stationery shop","butcher's"],e:"Pharmacy = apotek. Bakery = toko roti, stationery shop = toko alat tulis, butcher's = toko daging."},
+{id:"m213",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"My grandmother's son is my father. So my grandmother is my father's ...",o:["mother","sister","aunt","daughter"],e:"Nenek adalah ibu dari ayah: father's mother."},
+{id:"m214",t:"gram",s:"OM2",tr:"omnas",lv:2,q:"Dina and her friends ___ in the school choir.",o:["sing","sings","singing","is sing"],e:"Subjek jamak (Dina and her friends) → kata kerja tanpa s: sing."},
+{id:"m215",t:"gram",s:"OM2",tr:"omnas",lv:2,q:"Last night it ___ heavily.",o:["rained","rains","is raining","rain"],e:"'Last night' = lampau → Simple Past: rained."},
+{id:"m216",t:"struct",s:"OM2",tr:"omnas",lv:2,q:"An elephant is ___ than a horse.",o:["heavier","heavy","heaviest","more heavy"],e:"Comparative untuk kata berakhiran -y: ganti y jadi i + er → heavier."},
+{id:"m217",t:"dlg",s:"OM2",tr:"omnas",lv:2,q:"A: Excuse me, where is the library?\nB: ...",o:["Go straight, then turn left. It's next to the canteen.","It's at seven o'clock.","I like reading books.","Yes, it is."],e:"Pertanyaan 'where' tentang arah dijawab dengan petunjuk jalan."},
+{id:"m218",t:"sign",s:"OM2",tr:"omnas",lv:2,q:"A sign at a zoo says 'DO NOT FEED THE ANIMALS'. It means ...",o:["You must not give food to the animals.","You must bring food for the animals.","The animals are hungry.","The zoo sells animal food."],e:"Feed = memberi makan. Do not feed = dilarang memberi makan."},
+{id:"m219",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"Which one is NOT a means of transport?",o:["umbrella","ferry","motorcycle","train"],e:"Ferry, motorcycle, train adalah alat transportasi. Umbrella = payung."},
+{id:"m220",t:"struct",s:"OM2",tr:"omnas",lv:2,q:"The keys are ___ the bag and the books. (di antara)",o:["between","behind","above","inside"],e:"Between ... and ... = di antara dua benda."},
+// ================= IOB =================
+{id:"b01",t:"logic",s:"IOB",tr:"iob",q:"Bird is to nest as bee is to ...",o:["hive","honey","flower","sting"],e:"Analogi tempat tinggal: burung tinggal di sarang (nest), lebah tinggal di sarang lebah (hive)."},
+{id:"b02",t:"logic",s:"IOB",tr:"iob",q:"Hot is to cold as early is to ...",o:["late","soon","morning","fast"],e:"Analogi lawan kata: hot ↔ cold, early ↔ late."},
+{id:"b03",t:"logic",s:"IOB",tr:"iob",q:"Which word is the odd one out?",o:["chair","violin","drum","guitar"],e:"Violin, drum, guitar adalah alat musik. Chair (kursi) bukan."},
+{id:"b04",t:"logic",s:"IOB",tr:"iob",q:"Pen is to write as knife is to ...",o:["cut","kitchen","sharp","fork"],e:"Analogi fungsi: pena untuk menulis, pisau untuk memotong (cut)."},
+{id:"b05",t:"logic",s:"IOB",tr:"iob",q:"Rani is taller than Budi. Budi is taller than Citra. Who is the shortest?",o:["Citra","Budi","Rani","We can't tell."],e:"Urutan: Rani > Budi > Citra, jadi Citra paling pendek."},
+{id:"b06",t:"logic",s:"IOB",tr:"iob",q:"Today is Friday. What day was it three days ago?",o:["Tuesday","Wednesday","Monday","Thursday"],e:"Mundur 3 hari dari Friday: Thursday, Wednesday, Tuesday."},
+{id:"b07",t:"logic",s:"IOB",tr:"iob",q:"Which letter comes next? A, C, E, G, ...",o:["I","H","J","K"],e:"Polanya melompati satu huruf: A (b) C (d) E (f) G (h) → I."},
+{id:"b08",t:"logic",s:"IOB",tr:"iob",q:"Take the first letter of 'star', the first letter of 'umbrella' and the first letter of 'nose'. What word do you get?",o:["sun","sum","son","run"],e:"s (star) + u (umbrella) + n (nose) = sun."},
+{id:"b09",t:"logic",s:"IOB",tr:"iob",q:"Change one letter in 'BOOK' to make something you do in the kitchen.",o:["COOK","LOOK","HOOK","BOOT"],e:"BOOK → COOK (memasak). Look = melihat, hook = kait, boot = sepatu bot."},
+{id:"b10",t:"logic",s:"IOB",tr:"iob",q:"Which word can go before all of these: ___ball, ___print, ___path?",o:["foot","hand","base","finger"],e:"Football, footprint, footpath. Hand/finger tidak cocok dengan 'path', base tidak cocok dengan 'print'."},
+{id:"b11",t:"logic",s:"IOB",tr:"iob",q:"I have keys but no locks. I have space but no room. You can enter but can't go inside. What am I?",o:["a keyboard","a house","a car","a door"],e:"Teka-teki: keyboard punya keys (tombol), space bar, dan tombol Enter."},
+{id:"b12",t:"read",s:"IOB",tr:"iob",p:"poster",q:"Kiki is 11 years old. What time does her run start?",o:["7.30 am","7.00 am","8.00 am","She can't join."],e:"Usia 10–12 ikut lari 5 km yang mulai pukul 7.30."},
+{id:"b13",t:"read",s:"IOB",tr:"iob",p:"poster",q:"Tom registered on 3 June. How much did he pay?",o:["Rp 50.000","Rp 40.000","Rp 90.000","nothing"],e:"Harga Rp 40.000 hanya untuk yang daftar sebelum 1 Juni. 3 Juni sudah lewat, jadi Rp 50.000."},
+{id:"b14",t:"read",s:"IOB",tr:"iob",p:"poster",q:"Two sisters registered on 20 May. How much did they pay together?",o:["Rp 80.000","Rp 100.000","Rp 40.000","Rp 90.000"],e:"Sebelum 1 Juni masing-masing Rp 40.000. Dua orang: 2 × 40.000 = Rp 80.000."},
+{id:"b15",t:"read",s:"IOB",tr:"iob",p:"poster",q:"Why should runners bring their own water bottle?",o:["There will be no plastic cups.","The water is very expensive.","Bottles are given as prizes.","The park has no water."],e:"'Bring your own water bottle. There are no plastic cups at this event.'"},
+{id:"b16",t:"read",s:"IOB",tr:"iob",p:"log",q:"Who will choose the book for the next meeting?",o:["Bella","Caca","Aldi","Dion"],e:"Bella membaca paling banyak (5 buku), jadi Bella yang memilih."},
+{id:"b17",t:"read",s:"IOB",tr:"iob",p:"log",q:"How many mystery stories did the club read in March?",o:["7","3","4","5"],e:"Bella 3 + Caca 4 = 7 cerita misteri."},
+{id:"b18",t:"read",s:"IOB",tr:"iob",p:"log",q:"Which statement is TRUE?",o:["Dion read the fewest books.","Aldi read only comics.","Caca read more books than Bella.","Everyone read a science book."],e:"Dion hanya 2 buku, paling sedikit. Pilihan lain bertentangan dengan tabel."},
+{id:"b19",t:"read",s:"IOB",tr:"iob",q:"'Lina looked at the dark clouds and took her umbrella.' Why did Lina take her umbrella?",o:["She thought it would rain.","It was very sunny.","She wanted to give it to a friend.","The umbrella was new."],e:"Inferensi: awan gelap = tanda akan hujan."},
+{id:"b20",t:"read",s:"IOB",tr:"iob",q:"'Andi's hands were shaking and his voice was very quiet when he stood in front of the class.' How did Andi feel?",o:["nervous","excited","angry","bored"],e:"Tangan gemetar dan suara pelan menunjukkan gugup (nervous)."},
+{id:"b21",t:"read",s:"IOB",tr:"iob",q:"'The shop opens at 9 and closes 8 hours later.' What time does the shop close?",o:["5 pm","8 pm","6 pm","4 pm"],e:"9 pagi + 8 jam = 5 sore (5 pm)."},
+{id:"b22",t:"gram",s:"IOB",tr:"iob",q:"Which sentence is correct?",o:["There were many people at the party.","There was many people at the party.","There were much people at the party.","There is many people at the party yesterday."],e:"People jamak → were + many. Yesterday menuntut bentuk lampau."},
+{id:"b23",t:"gram",s:"IOB",tr:"iob",q:"Find the mistake: 'My sister (A) don't (B) like (C) eating (D) vegetables.'",o:["A: don't","B: like","C: eating","D: vegetables"],e:"Subjek my sister (she) → doesn't, bukan don't."},
+{id:"b24",t:"gram",s:"IOB",tr:"iob",q:"Find the mistake: 'Yesterday we (A) go to the beach and (B) swam (C) in the (D) sea.'",o:["A: go","B: swam","C: in","D: sea"],e:"Yesterday → Simple Past. Go harus went."},
+{id:"b25",t:"struct",s:"IOB",tr:"iob",q:"Find the mistake: 'She is (A) the (B) most tallest girl (C) in (D) my class.'",o:["B: most tallest","A: the","C: in","D: my class"],e:"Tallest sudah superlatif, tidak perlu 'most'. Benar: the tallest girl."},
+{id:"b26",t:"dlg",s:"IOB",tr:"iob",q:"A: I'm going to the shop. Do you need anything?\nB: ...\nA: OK, how many?\nB: Six, please.",o:["Yes, could you buy some eggs?","No, thank you.","I went to the shop yesterday.","The shop is closed."],e:"Jawaban B harus menyebut barang yang bisa dihitung, karena A lalu bertanya 'how many?'."},
+{id:"b27",t:"dlg",s:"IOB",tr:"iob",q:"Choose the best order for a dialogue:\n1. Sure. What time?\n2. Would you like to play badminton tomorrow?\n3. Great, see you then!\n4. How about four o'clock?",o:["2 – 1 – 4 – 3","2 – 4 – 1 – 3","1 – 2 – 3 – 4","4 – 2 – 1 – 3"],e:"Ajakan (2) → setuju dan tanya waktu (1) → usul waktu (4) → penutup (3)."},
+{id:"b28",t:"order",s:"IOB",tr:"iob",q:"Put the sentences in order to make a story:\nP. She opened it and found a puppy inside.\nQ. Maya came home from school.\nR. She saw a big box on the table.\nS. She shouted with joy.",o:["Q – R – P – S","R – Q – P – S","Q – P – R – S","S – Q – R – P"],e:"Pulang sekolah (Q) → melihat kotak (R) → membuka dan menemukan anak anjing (P) → bersorak (S)."},
+{id:"b29",t:"voc",s:"IOB",tr:"iob",q:"Which word fits both sentences? 'I can't ___ the noise.' / 'A brown ___ lives in the forest.'",o:["bear","bare","stand","wolf"],e:"Bear = tahan (can't bear the noise) dan beruang. Bare (telanjang/kosong) bunyinya sama tetapi artinya beda."},
+{id:"b30",t:"voc",s:"IOB",tr:"iob",q:"Choose the correct word: 'I ___ a letter to my friend last week.'",o:["wrote","write","right","written"],e:"'Last week' butuh bentuk lampau: wrote. Right berbunyi mirip write tetapi artinya benar/kanan."},
+{id:"b31",t:"word",s:"IOB",tr:"iob",q:"Which word is spelled correctly?",o:["necessary","neccessary","necesary","neccesary"],e:"Necessary: satu c, dua s."},
+{id:"b32",t:"conj",s:"IOB",tr:"iob",q:"You can have ice cream ___ you finish your dinner.",o:["if","unless","but","or"],e:"If = jika. Boleh es krim jika makan malam dihabiskan."},
+{id:"b33",t:"logic",s:"IOB",tr:"iob",q:"All cats have whiskers. Tom is a cat. So ...",o:["Tom has whiskers.","Tom is a dog.","All animals have whiskers.","Tom has no whiskers."],e:"Penalaran: semua kucing berkumis, Tom kucing, maka Tom berkumis."},
+{id:"b34",t:"logic",s:"IOB",tr:"iob",q:"Which word uses ALL the letters of 'LISTEN' exactly once?",o:["silent","listed","stolen","lentils"],e:"S-I-L-E-N-T memakai huruf L, I, S, T, E, N tepat satu kali. Kata lain punya huruf tambahan (d, o, atau l dan s ganda)."},
+{id:"b35",t:"idiom",s:"IOB",tr:"iob",q:"'Don't put all your eggs in one basket' is advice to ...",o:["not depend on only one plan","carry eggs carefully","eat more eggs","buy a bigger basket"],e:"Idiom ini artinya jangan bergantung pada satu rencana/pilihan saja."}
+);
+Object.assign(PASSAGES,{
+  pet:{title:"My Rabbit, Coco",text:"I have a rabbit. Her name is Coco. She is white with brown spots on her back. Coco has long ears and a short, fluffy tail. She likes to eat carrots and green leaves. Every morning before school, I give her fresh water and clean her cage. On Sunday afternoons, I let her hop around in the garden. Coco is my best friend at home."},
+  invite:{title:"Party Invitation",text:"Dear Rafi,\n\nPlease come to my birthday party!\nDay: Saturday, 12 April\nTime: 3 pm – 5 pm\nPlace: My house, Jl. Mawar No. 8\n\nThere will be games, a magic show and chocolate cake.\nPlease tell me by Thursday if you can come.\n\nYour friend,\nKeisha"}
+});
+Q.push(
+{id:"m221",t:"read",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"What colour is Coco?",o:["white with brown spots","brown with white spots","all white","grey"],e:"'She is white with brown spots on her back.'"},
+{id:"m222",t:"read",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"What does the writer do every morning?",o:["gives Coco water and cleans her cage","lets Coco hop in the garden","buys carrots","takes Coco to school"],e:"'Every morning before school, I give her fresh water and clean her cage.'"},
+{id:"m223",t:"read",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"When does Coco play in the garden?",o:["on Sunday afternoons","every morning","after school every day","on Saturday nights"],e:"'On Sunday afternoons, I let her hop around in the garden.'"},
+{id:"m224",t:"read",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"The word 'fluffy' describes Coco's ...",o:["tail","ears","cage","carrots"],e:"'a short, fluffy tail' – fluffy menerangkan ekor."},
+{id:"m225",t:"read",s:"OM2",tr:"omnas",lv:2,p:"invite",q:"Why did Keisha write this letter?",o:["to invite Rafi to her birthday party","to say thank you for a present","to ask Rafi to bring a cake","to tell Rafi about a magic book"],e:"'Please come to my birthday party!'"},
+{id:"m226",t:"read",s:"OM2",tr:"omnas",lv:2,p:"invite",q:"How long is the party?",o:["two hours","three hours","five hours","one hour"],e:"Dari pukul 3 sampai 5 sore = 2 jam."},
+{id:"m227",t:"read",s:"OM2",tr:"omnas",lv:2,p:"invite",q:"Rafi must give his answer ...",o:["by Thursday","on Saturday","at 3 pm","on 12 April"],e:"'Please tell me by Thursday if you can come.'"},
+{id:"m228",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"We use our ___ to smell flowers.",o:["nose","ears","eyes","tongue"],e:"Mencium bau memakai hidung (nose)."},
+{id:"m229",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"Which one is a vegetable?",o:["spinach","grape","watermelon","papaya"],e:"Spinach (bayam) adalah sayuran. Lainnya buah."},
+{id:"m230",t:"voc",s:"OM2",tr:"omnas",lv:2,q:"A person who flies a plane is a ...",o:["pilot","driver","sailor","farmer"],e:"Pilot = penerbang pesawat. Sailor = pelaut."},
+{id:"m231",t:"gram",s:"OM2",tr:"omnas",lv:2,q:"My mother ___ cooking in the kitchen right now.",o:["is","are","am","be"],e:"Present Continuous, subjek my mother (she) → is cooking."},
+{id:"m232",t:"gram",s:"OM2",tr:"omnas",lv:2,q:"___ you like ice cream?",o:["Do","Does","Are","Is"],e:"Kalimat tanya Simple Present untuk you memakai Do."},
+{id:"m233",t:"struct",s:"OM2",tr:"omnas",lv:2,q:"This is my sister. ___ name is Lia.",o:["Her","She","His","Hers"],e:"Kepemilikan untuk perempuan sebelum kata benda: her name."},
+{id:"m234",t:"dlg",s:"OM2",tr:"omnas",lv:2,q:"A: What time is it?\nB: ...",o:["It's half past nine.","It's Tuesday.","It's sunny.","It's my book."],e:"'What time' menanyakan jam. Half past nine = 9.30."},
+{id:"m235",t:"word",s:"OM2",tr:"omnas",lv:2,q:"Which word is spelled correctly?",o:["Wednesday","Wensday","Wednesdai","Wedensday"],e:"Ejaan yang benar: W-e-d-n-e-s-d-a-y."},
+{id:"m236",t:"idiom",s:"OM2",tr:"omnas",lv:2,q:"The opposite of 'empty' is ...",o:["full","open","clean","heavy"],e:"Empty = kosong, lawannya full = penuh."}
+);
+// ---- OMNAS: sinonim & antonim (format: kata KAPITAL = kata yang digarisbawahi di soal asli) ----
+Object.assign(TOPICS,{syn:"Sinonim & antonim"});
+Q.push(
+{id:"y01",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The baby is sleeping. Please be QUIET.\nThe word in capital letters has the closest meaning to ...",o:["silent","noisy","busy","happy"],e:"Quiet = tenang/tidak bersuara, sama dengan silent. Noisy justru lawannya."},
+{id:"y02",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Rudi was very GLAD to see his grandfather.\nThe closest meaning of GLAD is ...",o:["happy","sad","tired","angry"],e:"Glad = senang, sinonimnya happy."},
+{id:"y03",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The elephant is a HUGE animal.\nThe closest meaning of HUGE is ...",o:["very big","very small","very fast","very old"],e:"Huge = sangat besar (very big, enormous)."},
+{id:"y04",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Please SHUT the door when you leave.\nThe word SHUT has the same meaning as ...",o:["close","open","paint","knock"],e:"Shut = close (menutup)."},
+{id:"y05",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"This puzzle is not DIFFICULT.\nThe closest meaning of DIFFICULT is ...",o:["hard","easy","soft","long"],e:"Difficult = hard (sulit). Easy adalah lawannya."},
+{id:"y06",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Mother gave me a PRESENT on my birthday.\nThe word PRESENT means ...",o:["gift","cake","card","party"],e:"Dalam kalimat ini present = gift (hadiah)."},
+{id:"y07",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The children SHOUTED when they saw the clown.\nThe closest meaning of SHOUTED is ...",o:["yelled","whispered","cried","slept"],e:"Shout = yell (berteriak). Whisper = berbisik, lawannya."},
+{id:"y08",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"My sister is very CLEVER. She always gets good marks.\nAll of these words have the same meaning as CLEVER, EXCEPT ...",o:["lazy","smart","bright","intelligent"],e:"Smart, bright, intelligent = pintar. Lazy (malas) tidak sama artinya."},
+{id:"y09",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The little cat was SCARED of the big dog.\nAll of these words have the same meaning as SCARED, EXCEPT ...",o:["brave","afraid","frightened","terrified"],e:"Afraid, frightened, terrified = takut. Brave = berani, jadi berbeda."},
+{id:"y10",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"We must FINISH our homework before we play.\nThe opposite of FINISH is ...",o:["start","complete","end","stop"],e:"Finish = selesai. Lawannya start (mulai). Complete dan end justru sinonimnya."},
+{id:"y11",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The water in the glass is very COLD.\nThe opposite of COLD is ...",o:["hot","cool","wet","clean"],e:"Cold (dingin) lawannya hot (panas). Cool (sejuk) masih mirip artinya."},
+{id:"y12",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The old man walks very SLOWLY.\nThe opposite of SLOWLY is ...",o:["quickly","carefully","quietly","sadly"],e:"Slowly (pelan) lawannya quickly (cepat)."},
+{id:"y13",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The room was very DARK at night.\nThe opposite of DARK is ...",o:["bright","black","quiet","small"],e:"Dark (gelap) lawannya bright (terang)."},
+{id:"y14",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"In which sentence does the word in capital letters mean the same as 'BIG'?",o:["They live in a LARGE house.","The ant is TINY.","My pencil is SHORT.","The road is NARROW."],e:"Large = besar, sama dengan big. Tiny = kecil sekali, short = pendek, narrow = sempit."},
+{id:"y15",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"In which sentence does the word in capital letters mean the same as 'BEGIN'?",o:["The show will START at seven.","Please STOP talking.","The film will END soon.","They CLOSE the shop at nine."],e:"Start = begin (mulai)."},
+{id:"y16",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"In which sentence is the word in capital letters the OPPOSITE of 'HAPPY'?",o:["Lina was SAD when her cat was lost.","Lina was CHEERFUL at the party.","Lina was GLAD to win.","Lina was JOYFUL on holiday."],e:"Sad = sedih, lawan happy. Cheerful, glad, joyful = senang."},
+{id:"y17",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Dad wants to BUY a new bicycle.\nThe opposite of BUY is ...",o:["sell","pay","get","take"],e:"Buy (membeli) lawannya sell (menjual)."},
+{id:"y18",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Can you CHOOSE one book from the shelf?\nThe closest meaning of CHOOSE is ...",o:["pick","read","throw","write"],e:"Choose = pick (memilih)."},
+{id:"y19",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Andi is a POLITE boy. He always says 'please' and 'thank you'.\nThe opposite of POLITE is ...",o:["rude","kind","friendly","nice"],e:"Polite = sopan, lawannya rude (kasar/tidak sopan)."},
+{id:"y20",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The farmer is very WEALTHY. He has many cows and a big house.\nThe closest meaning of WEALTHY is ...",o:["rich","poor","busy","strong"],e:"Wealthy = rich (kaya). Poor adalah lawannya."},
+{id:"y21",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Mother is ANGRY because I broke her vase.\nAll of these words are similar to ANGRY, EXCEPT ...",o:["calm","mad","upset","cross"],e:"Mad, upset, cross bisa berarti marah/kesal. Calm (tenang) berbeda."},
+{id:"y22",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The streets are very CROWDED during the festival.\nThe opposite of CROWDED is ...",o:["empty","full","busy","noisy"],e:"Crowded = penuh sesak. Lawannya empty (kosong)."},
+{id:"y23",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Please LOOK AFTER your little brother while I'm out.\nLOOK AFTER has the closest meaning to ...",o:["take care of","look for","look at","run after"],e:"Look after = take care of (menjaga). Look for = mencari."},
+{id:"y24",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"The story was so FUNNY that we laughed a lot.\nThe closest meaning of FUNNY is ...",o:["amusing","boring","scary","sad"],e:"Funny = amusing (lucu/menghibur)."},
+{id:"y25",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Rina ARRIVED at school at 7 o'clock.\nThe opposite of ARRIVED is ...",o:["left","came","reached","entered"],e:"Arrive (tiba) lawannya leave (pergi). Bentuk lampaunya left."},
+{id:"y26",t:"syn",s:"OM3",tr:"omnas",lv:2,q:"Be CAREFUL when you cross the road.\nThe opposite of CAREFUL is ...",o:["careless","careful","helpful","useful"],e:"Careful (hati-hati) lawannya careless (ceroboh). Akhiran -less = tanpa."},
+{id:"y27",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"'Jellyfish use their long tentacles to CATCH small fish.' The closest meaning of CATCH is ...",o:["get hold of","throw","feed","follow"],e:"Catch = menangkap/memegang (get hold of)."},
+{id:"y28",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"jelly",q:"'...stingers that can HURT people.' The closest meaning of HURT is ...",o:["injure","help","touch","scare"],e:"Hurt = melukai (injure)."},
+{id:"y29",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"places",q:"'The Merlion is a FAMOUS statue in Singapore.' The closest meaning of FAMOUS is ...",o:["well-known","tall","old","beautiful"],e:"Famous = terkenal (well-known)."},
+{id:"y30",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"places",q:"'Borobudur is the LARGEST Buddhist temple in the world.' The opposite of LARGEST is ...",o:["smallest","biggest","oldest","highest"],e:"Largest (terbesar) lawannya smallest (terkecil)."},
+{id:"y31",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"'Coco is my best FRIEND at home.' All of these words are similar to FRIEND, EXCEPT ...",o:["enemy","buddy","pal","mate"],e:"Buddy, pal, mate = teman. Enemy = musuh."},
+{id:"y32",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"pet",q:"'I give her FRESH water.' The opposite of FRESH water here is ...",o:["dirty, old water","cold water","clean water","new water"],e:"Fresh water = air bersih yang baru. Lawannya air kotor/lama."},
+{id:"y33",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"cooker",q:"'When the rice is READY, the yellow light will go on.' The closest meaning of READY is ...",o:["cooked and finished","raw","cold","washed"],e:"Ready di sini = sudah matang/selesai dimasak."},
+{id:"y34",t:"syn",s:"OM2",tr:"omnas",lv:2,p:"invite",q:"'There will be games, a magic show and chocolate cake.' Which word is NOT a synonym of 'show' in this sentence?",o:["hide","performance","act","display"],e:"Show = pertunjukan (performance, act, display). Hide = menyembunyikan, lawan dari show sebagai kata kerja."},
+{id:"y35",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The magician's trick was so BAFFLING that nobody could explain it.\nThe closest meaning of BAFFLING is ...",o:["puzzling","thrilling","annoying","boring"],e:"Baffling = membingungkan (puzzling). Format ini muncul di contoh soal OMNAS Level 3."},
+{id:"y36",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The old soldier HOBBLED slowly across the room because of his injured leg.\nThe closest meaning of HOBBLED is ...",o:["limped","ran","jumped","danced"],e:"Hobble = berjalan terpincang-pincang (limp)."},
+{id:"y37",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The princess lived in a DAZZLING white castle.\nThe opposite of DAZZLING is ...",o:["dull","bright","shining","stunning"],e:"Dazzling = berkilau menyilaukan. Lawannya dull (kusam)."},
+{id:"y38",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The teacher wanted to HIGHLIGHT the most important rule.\nThe closest meaning of HIGHLIGHT is ...",o:["emphasize","forget","hide","plan"],e:"Highlight = menekankan (emphasize)."}
+);
+
+</script>
+<script>
+{
+const KEY='eng-olymp-v1',PKEY='eng-olymp-state-v2',SKEY='eng-olymp-sound';
+const app=document.getElementById('app');
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={attempts:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.attempts))store=s}catch(e){}
+// convert results saved by the first version (arrays) to objects
+store.attempts.forEach(a=>{a.items=(a.items||[]).map(x=>Array.isArray(x)?{q:x[0],ok:x[1],a:x[2]||''}:x)});
+let saveLocal=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+let sound=true;try{sound=localStorage.getItem(SKEY)!=='0'}catch(e){}
+let db=null,uid=null;
+const setSync=t=>document.getElementById('sync').textContent=t;
+setSync('Hasil tersimpan di perangkat ini.');
+
+// ---------- pictures ----------
+const STAR=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc93c':'rgba(128,128,128,.35)'}" stroke="${on?'#c99510':'none'}" stroke-width="1.2"/></svg>`;
+const OLLY=(mood)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="74" rx="22" ry="4" fill="rgba(0,0,0,.15)"/>
+ <path d="M16 30 L12 12 L28 22 Z M64 30 L68 12 L52 22 Z" fill="#7a4e2d"/><ellipse cx="40" cy="44" rx="26" ry="28" fill="#9a6a3f"/>
+ <ellipse cx="40" cy="54" rx="16" ry="16" fill="#f3d9a8"/><path d="M30 50q10 6 20 0M30 58q10 6 20 0" stroke="#d9b97f" stroke-width="2" fill="none"/>
+ <circle cx="29" cy="34" r="11" fill="#fff"/><circle cx="51" cy="34" r="11" fill="#fff"/>
+ ${mood==='sad'?'<path d="M24 35q5-4 10 0M46 35q5-4 10 0" stroke="#173133" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   mood==='happy'?'<path d="M23 36q6-7 12 0M45 36q6-7 12 0" stroke="#173133" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   '<circle cx="30" cy="35" r="5" fill="#173133"/><circle cx="52" cy="35" r="5" fill="#173133"/><circle cx="32" cy="33" r="1.6" fill="#fff"/><circle cx="54" cy="33" r="1.6" fill="#fff"/>'}
+ <path d="M37 42 L43 42 L40 48 Z" fill="#ffc93c"/><path d="M20 22 h40 l-4 -8 h-32z" fill="#173133"/><rect x="38" y="6" width="4" height="9" fill="#173133"/><circle cx="40" cy="6" r="3" fill="#ff6f59"/></svg>`;
+const olly=(mood,text)=>`<div class="olly">${OLLY(mood)}<div class="bubble">${text}</div></div>`;
+const LOCK='<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
+const SPK=on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${on?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`;
+
+// ---------- sound & confetti ----------
+let ac=null;
+function beep(ok){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,180];
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.26)})}catch(e){}}
+function confetti(n){const cols=['#ffc93c','#ff6f59','#4fc1c6','#2a9d6f','#9b6bd6'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+const sndBtn=document.getElementById('snd');
+const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'Matikan suara':'Nyalakan suara')};drawSnd();
+sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd()};
+
+// ---------- tracks ----------
+const TRACKS={
+  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade',size:15,boss:5,bossSize:30,mins:q=>q},
+  omnas:{name:'OMNAS-16',sub:'Kompetisi Nasional EEC · 25 soal, 60 menit',size:25,boss:3,bossSize:25,mins:()=>60},
+  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · skor +5 / −1 / 0',size:20,boss:3,bossSize:25,mins:()=>60,iob:true}
+};
+let ST={track:'omnas',omnasLv:2,progress:{},upd:0};
+try{const s=JSON.parse(localStorage.getItem(PKEY)||'null');if(s&&s.progress)ST={...ST,...s}}catch(e){}
+const saveST=()=>{ST.upd=Date.now();try{localStorage.setItem(PKEY,JSON.stringify(ST))}catch(e){}idbPut(PKEY,ST);pushState()};
+let SYNC='pending'; // pending | account | local
+const trackOf=a=>a.track||'umum';
+function pool(tr){
+  if(tr==='umum')return Q.filter(q=>!q.tr);
+  return Q.filter(q=>!q.tr||(q.tr===tr&&(tr!=='omnas'||q.lv===ST.omnasLv)));
+}
+const own=(q,tr)=>q.tr===tr;
+
+// ---------- analysis ----------
+const levels=tr=>store.attempts.filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
+const nextLevel=tr=>{const l=levels(tr);return l.length?Math.max(...l.map(a=>a.level))+1:1};
+const isBoss=(tr,n)=>n%TRACKS[tr].boss===0;
+function history(){const h={};for(const a of [...store.attempts].sort((x,y)=>x.at-y.at))for(const {q:id,ok} of a.items){(h[id]=h[id]||[]).push(ok)}return h}
+function topicStats(tr,atts){
+  const st={};for(const k in TOPICS)st[k]={n:0,recent:[]};
+  for(const a of [...(atts||store.attempts)].sort((x,y)=>x.at-y.at)){if(tr&&trackOf(a)!==tr)continue;for(const {q:id,ok} of a.items){const q=byId[id];if(!q)continue;const s=st[q.t];s.n++;s.recent.push(ok);if(s.recent.length>20)s.recent.shift()}}
+  for(const k in st){const s=st[k];s.pct=s.recent.length?Math.round(100*s.recent.reduce((a,b)=>a+b,0)/s.recent.length):null;
+    s.level=s.n<3?'new':s.pct<70?'weak':s.pct>=85?'good':'ok'}
+  return st;
+}
+const stars=pct=>pct>=90?3:pct>=70?2:pct>=40?1:0;
+const pctOf=a=>Math.round(100*a.items.filter(x=>x.ok).length/a.items.length);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function passageQs(P,h,k,tr){ // reading questions from the least-mastered passage, the track's own passages first
+  const ps=[...new Set(P.filter(q=>q.p).map(q=>q.p))];
+  const sc=p=>{const qs=P.filter(q=>q.p===p);return qs.filter(q=>h[q.id]&&h[q.id].at(-1)).length/qs.length-(qs.some(q=>own(q,tr))?1:0)+Math.random()*.3};
+  ps.sort((a,b)=>sc(a)-sc(b));
+  const out=[];for(const p of ps){if(out.length>=k)break;out.push(...shuffle(P.filter(q=>q.p===p)).slice(0,6))}
+  return out;
+}
+// Build Latihan n of a track from the analysis of all earlier Latihan
+function buildLevel(tr,n){
+  const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n);
+  const size=boss?T.bossSize:T.size,readK=tr==='omnas'?(ST.omnasLv===3?8:7):tr==='iob'?5:3;
+  const nonRead=size-readK;
+  const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
+  const weight=(q,bias)=>(wrong(q)?4:fresh(q)?2:0.5)*(own(q,tr)?3:1)*(bias||1)*(0.5+Math.random());
+  const chosen=new Set();
+  let synCap=tr==='omnas'?Math.round(size*0.28):99; // plus passage-based synonym items, about 35-40% in total
+  const synN=()=>[...chosen].filter(id=>byId[id].t==='syn').length;
+  const take=(list,k)=>{let added=0;for(const q of list.filter(q=>!q.p&&!chosen.has(q.id)).sort((a,b)=>weight(b)-weight(a))){if(added>=k)break;
+    if(q.t==='syn'&&synN()>=synCap)continue;chosen.add(q.id);added++}};
+  const topics=[...new Set(P.filter(q=>!q.p).map(q=>q.t))];
+  let focus=[];
+  if(tr==='omnas'){ // OMNAS papers: about 35-40% synonym/antonym items (contoh soal Level 3: 10 of 25)
+    take(P.filter(q=>q.t==='syn'),synCap);
+  }
+  if(n===1&&!store.attempts.some(a=>a.items.length)){ // first ever diagnostic: every topic
+    const per=Math.max(1,Math.floor(nonRead/topics.length));
+    shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
+  }else{
+    const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||t==='read')).sort((a,b)=>st[a].pct-st[b].pct);
+    focus=ranked.filter(t=>st[t].level==='weak').slice(0,3);
+    if(!focus.length)focus=ranked.filter(t=>st[t].level!=='good').slice(0,2);
+    if(!focus.length)focus=ranked.slice(0,1);
+    const fNon=focus.filter(t=>t!=='read');if(fNon.includes('syn'))synCap+=3;
+    fNon.forEach(t=>take(P.filter(q=>q.t===t),Math.ceil(nonRead*0.5/Math.max(1,fNon.length))));
+    take(P.filter(wrong),Math.round(nonRead*0.2));
+    take(P.filter(q=>own(q,tr)),Math.round(nonRead*0.3));
+  }
+  let i=0;while(chosen.size<nonRead&&i<300){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
+  const pq=passageQs(P,h,focus.includes('read')?readK+2:readK,tr);
+  const list=shuffle([...chosen].slice(0,Math.max(size-pq.length,Math.round(size*0.6))).map(id=>byId[id])).concat(pq);
+  return {focus,list};
+}
+
+// ---------- quiz ----------
+let S=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function saveProgress(){if(S)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
+function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
+  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,p.list.length-1),began:p.began,exam:isBoss(tr,p.level),
+    list:p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}})}}
+function intro(){
+  const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
+  if(saved){S=saved;startTimer();renderQ();return}
+  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins(plan.list.length);
+  const first=n===1&&!plan.focus.length;
+  const msg=boss?`Ini Latihan Bos ${T.name}! ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasan keluar di akhir.`:
+    first?`Latihan 1 ${T.name} berisi soal dari semua materi, supaya kita tahu mana yang sudah kamu kuasai.`:
+    'Latihan ini aku susun dari hasil latihan sebelumnya. Kita fokus dulu ke materi ini:';
+  app.innerHTML=`<div class="card pop">${olly('normal',esc(msg))}
+   <h2>${esc(T.name)} · Latihan ${n}${boss?' (Bos)':''}</h2>
+   ${plan.focus.length?`<div class="focus">${plan.focus.map(t=>`<span>${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>
+   <p class="muted">Soal yang pernah salah juga ikut diulang. Sisanya campuran materi lain${tr!=='umum'?' dengan gaya soal '+esc(T.name):''}.</p>`:''}
+   <p class="muted">${plan.list.length} soal${boss?' · '+mins+' menit':''}${T.iob?' · skor IOB: benar +5, salah −1, kosong 0':''}</p>
+   <div class="row"><button class="btn" id="go">Ayo mulai!</button><button class="btn ghost" id="back">Kembali</button></div></div>`;
+  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
+  document.getElementById('back').onclick=home;
+}
+function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins(S.list.length)*60;
+  window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
+const PRAISE=['Benar! Hebat!','Mantap!','Keren sekali!','Tepat sekali!','Pintar!'];
+function renderQ(){
+  const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam;
+  const pas=q.p?PASSAGES[q.p]:null,done=S.list.filter(x=>x.pick!==null).length;
+  const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
+  app.innerHTML=`<div class="card pop">
+   <div class="qhead"><span class="qnum">${S.i+1}/${S.list.length}</span>
+    <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--coral))"></i></div></div>
+    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:''}</div>
+   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])}</span>
+   ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}</h3>${esc(pas.text)}</div>`:''}
+   <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>
+   <div class="opts">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
+     return `<button class="${c}" data-k="${k}" ${showFb?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>
+   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${olly(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Belum tepat, tidak apa-apa! Yuk lihat pembahasannya.')}
+     ${ok?'':`<div>Jawaban yang benar: <b>${esc(q.o[0])}</b></div>`}<div>${esc(q.e)}</div>
+     <div class="src">Format soal mengikuti: ${esc(SOURCES[q.s].name)}</div></div>`})():''}
+   <div class="row">
+    ${S.exam&&S.i>0?`<button class="btn ghost" id="prev">Sebelumnya</button>`:''}
+    ${(ans||S.exam)?`<button class="btn" id="next" ${ans||S.exam?'':'disabled'}>${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut'}</button>`:''}
+   </div>
+   <div class="row"><button class="btn ghost" id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
+    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok)confetti(14)}renderQ()});
+  const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
+  const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
+  document.getElementById('pause').onclick=()=>{clearInterval(window._tick);saveProgress();S=null;home()};
+}
+function analyse(items){const byT={};for(const {q:id,ok} of items){const q=byId[id];if(!q)continue;const t=q.t;byT[t]=byT[t]||[0,0];byT[t][0]+=ok;byT[t][1]++}return byT}
+function finish(){
+  clearInterval(window._tick);
+  const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
+  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
+  delete ST.progress[S.track];S=null;saveST();
+  showResult(a,true);
+}
+function showResult(a,fresh){
+  const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
+  const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
+  const nextPlan=fresh?buildLevel(tr,a.level+1):null;
+  if(fresh){if(sr>=2)confetti(60);beep(sr>=1)}
+  const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length;
+  const iobScore=5*c-(a.items.length-c-blank);
+  app.innerHTML=`<div class="card pop" style="text-align:center">
+    ${olly(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara!':sr===2?'Bagus sekali! Terus semangat!':sr===1?'Lumayan! Kita latih lagi bagian yang sulit, ya.':'Tidak apa-apa, belajar itu pelan-pelan. Yuk coba lagi!'))}
+    <h2>${esc(T.name)} · Latihan ${a.level} selesai</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
+    <div class="big">${c}/${a.items.length}</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.iob?` · skor IOB ${iobScore} dari ${5*a.items.length}`:''}</div></div>
+   <div class="card"><h2>Analisis Latihan ${a.level}</h2>
+    ${strong.length?`<p><b style="color:var(--ok)">Sudah kuat:</b> ${strong.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
+    ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
+    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table>
+    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
+   ${wrong.length?`<div class="card"><h2>Pembahasan soal yang salah</h2><ol class="review">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Teks: ${esc(PASSAGES[q.p].title)}</div>`:''}<div><b>${esc(q.q)}</b></div>
+    <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div><div>Jawaban benar: <span class="y">${esc(q.o[0])}</span></div><div class="muted">${esc(q.e)}</div></li>`}).join('')}</ol></div>`:''}
+   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta</button></div>`;
+  window.scrollTo(0,0);
+  const nb=document.getElementById('nx');if(nb)nb.onclick=intro;
+  document.getElementById('hm').onclick=home;
+}
+
+// ---------- backup: IndexedDB mirror and a "kode simpan" ----------
+let idb=null;
+function idbOpen(){if(idb)return idb;idb=new Promise((res)=>{try{const r=indexedDB.open('eng-olymp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});return idb}
+function idbPut(k,v){idbOpen().then(d=>{if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(JSON.stringify(v),k)}catch(e){}})}
+function idbGet(k){return idbOpen().then(d=>d?new Promise(res=>{try{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>{try{res(r.result?JSON.parse(r.result):null)}catch(e){res(null)}};r.onerror=()=>res(null)}catch(e){res(null)}}):null)}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+const _saveLocal=saveLocal;
+saveLocal=()=>{_saveLocal();idbPut(KEY,store)};
+const QI=Object.fromEntries(Q.map((q,i)=>[q.id,i])); // questions are only ever appended, so indexes stay stable
+const TC={umum:'u',omnas:'o',iob:'i'},CT={u:'umum',o:'omnas',i:'iob'};
+const b36=(n,w)=>n.toString(36).padStart(w||1,'0');
+function encode(){
+  const parts=['E1','s'+ST.omnasLv+TC[ST.track],'t'+b36(Math.floor(Math.max(ST.upd||0,...store.attempts.map(a=>a.at))/1000))];
+  for(const a of store.attempts){if(!a.level)continue;const it=a.items.filter(x=>QI[x.q]!==undefined);
+    parts.push('a'+TC[trackOf(a)]+b36(a.level)+'-'+b36(Math.floor(a.at/1000))+'-'+b36(a.secs||0)+'-'+it.map(x=>b36(QI[x.q]*2+(x.ok?1:0),2)).join(''))}
+  for(const tr in ST.progress){const p=ST.progress[tr];if(!p||!p.list||p.level!==nextLevel(tr))continue;
+    parts.push('p'+TC[tr]+b36(p.level)+'-'+b36(p.i||0)+'-'+b36(Math.floor((p.began||Date.now())/1000))+'-'+p.list.filter(x=>QI[x.id]!==undefined).map(x=>{const q=byId[x.id];
+      const k=x.pick===null||x.pick===undefined?4:q.o.indexOf(x.o[x.pick]);return b36(QI[x.id]*5+(k<0?4:k),2)}).join(''))}
+  return parts.join('.');
+}
+function decode(code){
+  code=String(code).replace(/\s+/g,'');const mm=code.match(/E1[.Z][0-9a-zA-Z.\-]+/);if(mm)code=mm[0];code=code.replace(/Z/g,'.');const parts=code.split('.');if(parts[0]!=='E1')throw 0;
+  const out={attempts:[],progress:{},lv:null,track:null,when:0};
+  for(const p of parts.slice(1)){
+    if(p[0]==='s'){out.lv=+p[1]===3?3:2;out.track=CT[p[2]]||null;continue}
+    if(p[0]==='t'){out.when=parseInt(p.slice(1),36)*1000;continue}
+    const tr=CT[p[1]];if(!tr)continue;const [h,x,y,body='']=p.slice(2).split('-');const lvl=parseInt(h,36);
+    const pairs=body.match(/.{2}/g)||[];
+    if(p[0]==='a'){const at=parseInt(x,36)*1000;
+      out.attempts.push({id:'k'+TC[tr]+h+x,at,track:tr,level:lvl,mode:'level',secs:parseInt(y,36)||0,items:pairs.map(s=>{const n=parseInt(s,36),q=Q[n>>1];return q?{q:q.id,ok:n&1,a:''}:null}).filter(Boolean)})}
+    if(p[0]==='a'||!pairs.length)continue;
+    const list=pairs.map(s=>{const n=parseInt(s,36),q=Q[Math.floor(n/5)],k=n%5;if(!q)return null;const o=shuffle(q.o);return {id:q.id,o,pick:k===4?null:o.indexOf(q.o[k])}}).filter(Boolean);
+    out.progress[tr]={level:lvl,i:parseInt(x,36)||0,began:parseInt(y,36)*1000,focus:[],list};
+  }
+  return out;
+}
+function restore(code){
+  const d=decode(code);
+  const key=a=>trackOf(a)+':'+a.level;const have=new Set(store.attempts.filter(a=>a.level).map(key));
+  let added=0;for(const a of d.attempts)if(!have.has(key(a))){store.attempts.push(a);added++}
+  store.attempts.sort((x,y)=>x.at-y.at);saveLocal();for(const a of d.attempts)pushRemote(a);
+  if(d.lv)ST.omnasLv=d.lv;if(d.track)ST.track=d.track;
+  for(const tr in d.progress){const b=d.progress[tr],a=ST.progress[tr],n=nextLevel(tr);if(b.level===n&&(!a||a.level!==n||picks(b)>picks(a)))ST.progress[tr]=b}
+  saveST();return added;
+}
+const codeBox=()=>`<textarea class="code" readonly rows="3">${esc(encode())}</textarea><div class="row" style="margin-top:8px"><button class="btn ghost cp">Salin kode simpan</button></div><div class="muted cpmsg"></div>`;
+function backupCard(){
+  const has=store.attempts.some(a=>a.level)||Object.keys(ST.progress).length;
+  return `<details class="parent" id="bk"><summary>Untuk orang tua: cadangan progres</summary>
+   <p class="muted">Progres anak sudah tersimpan otomatis di browser ini setiap kali menjawab, jadi anak tidak perlu melakukan apa pun. Bagian ini hanya cadangan: kalau data browser terhapus atau ingin pindah perangkat, salin kode di bawah (misalnya ke WhatsApp), lalu tempel di perangkat baru.</p>
+   ${has?`<p style="margin:14px 0 4px"><b>Lihat progres anak di HP orang tua</b></p>
+   <p class="muted">Ketuk tombol ini di perangkat anak, kirim ke WhatsApp Ibu/Bapak sendiri, lalu buka linknya di HP Ibu/Bapak.</p>
+   <div class="row" style="margin-top:6px"><a class="btn alt walink" href="${esc(waHref())}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">Kirim progres ke WhatsApp</a></div>`:''}
+   <p style="margin:14px 0 4px"><b>Lihat progres dari kode</b></p>
+   <textarea id="vin" rows="2" placeholder="Tempel pesan atau kode progres dari perangkat anak" class="code"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn ghost" id="vgo">Lihat progres anak</button></div><div class="muted" id="vmsg"></div>
+   ${lastView()?`<div class="row"><button class="btn ghost" id="vlast">Buka laporan terakhir</button></div>`:''}
+   ${has?`<p style="margin:14px 0 4px"><b>Kode simpan</b></p>`+codeBox():''}
+   <p style="margin:14px 0 4px"><b>Pulihkan dari kode</b></p>
+   <textarea id="rin" rows="3" placeholder="Tempel kode yang diawali E1." class="code"></textarea>
+   <div class="row" style="margin-top:8px"><button class="btn ghost" id="rgo">Pulihkan progres</button></div><div class="muted" id="rmsg"></div></details>`;
+}
+const APPURL=location.origin+location.pathname;
+const hashCode=()=>'lihat-'+encode().replace(/\./g,'Z');
+const waHref=()=>'https://wa.me/?text='+encodeURIComponent('Progres latihan bahasa Inggris anak. Ketuk link ini untuk melihat:\n'+APPURL+'#'+hashCode()+'\n\nKalau progres tidak langsung tampil, salin seluruh pesan ini lalu tempel di bagian "Untuk orang tua" > "Lihat progres dari kode".');
+const VKEY='eng-olymp-parent-view';
+const lastView=()=>{try{return localStorage.getItem(VKEY)}catch(e){return null}};
+function parentView(code){
+  const d=decode(code);try{localStorage.setItem(VKEY,code)}catch(e){}
+  const st=topicStats(null,d.attempts),weak=Object.keys(st).filter(k=>st[k].level==='weak'),good=Object.keys(st).filter(k=>st[k].level==='good');
+  const when=d.when?new Date(d.when):null;
+  const row=tr=>{const ls=d.attempts.filter(a=>a.track===tr).sort((x,y)=>x.level-y.level),p=d.progress[tr];if(!ls.length&&!p)return '';
+    const avg=ls.length?Math.round(ls.reduce((s,a)=>s+pctOf(a),0)/ls.length):null;
+    return `<div class="card"><h2>${esc(TRACKS[tr].name)}</h2>
+     <p>${ls.length} latihan selesai${avg!==null?' · rata-rata nilai <b>'+avg+'</b>':''}${p?` · sedang mengerjakan Latihan ${p.level} (${picks(p)} dari ${p.list.length} soal sudah dijawab)`:''}</p>
+     ${ls.length?`<table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>${ls.slice().reverse().slice(0,10).map(a=>`<tr><td>Latihan ${a.level}</td><td>${new Date(a.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.filter(x=>x.ok).length}/${a.items.length} (${pctOf(a)})</td></tr>`).join('')}</table>`:''}</div>`};
+  app.innerHTML=`<div class="card pop">${olly('normal','Ini laporan progres anak. Laporan ini hanya untuk dilihat, tidak mengubah apa pun.')}
+   <h2>Progres anak</h2><p class="muted">Data per ${when?when.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})+' pukul '+when.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'-'} · ${d.attempts.length} latihan selesai · ${d.attempts.reduce((s,a)=>s+a.items.length,0)} soal dijawab</p>
+   ${weak.length?`<p><b style="color:var(--bad)">Masih lemah:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:''}
+   ${good.length?`<p><b style="color:var(--ok)">Sudah dikuasai:</b> ${good.map(k=>esc(TOPICS[k])).join(', ')}</p>`:''}</div>
+   ${Object.keys(TRACKS).map(row).join('')}
+   <div class="card"><h2>Peta kemampuan</h2><div class="stamps">${Object.keys(TOPICS).filter(k=>st[k].n).map(k=>{const s=st[k];const col=s.level==='weak'?'var(--coral)':s.level==='good'?'var(--ok)':'var(--sun)';
+    return `<div class="stamp ${s.level}"><span class="nm">${esc(TOPICS[k])}</span><span class="pc">${s.pct}%</span><div class="bar"><i style="width:${s.pct}%;background:${col}"></i></div><span class="muted">${s.n} soal</span></div>`}).join('')||'<p class="muted">Belum ada soal yang dijawab.</p>'}</div></div>
+   <div class="row"><button class="btn" id="pvclose">Tutup laporan</button></div>`;
+  window.scrollTo(0,0);
+  document.getElementById('pvclose').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){location.hash=''}home()};
+}
+function checkHash(){const h=decodeURIComponent(location.hash||'');if(h.startsWith('#lihat-')){try{parentView(h.slice(7));return true}catch(e){}}return false}
+addEventListener('hashchange',()=>{if(!S)checkHash()});
+function wireBackup(){
+  const vg=document.getElementById('vgo');if(vg)vg.onclick=()=>{try{parentView(document.getElementById('vin').value)}catch(e){document.getElementById('vmsg').textContent='Kode tidak dikenali. Pastikan seluruh pesan atau kode tersalin.'}};
+  const vl=document.getElementById('vlast');if(vl)vl.onclick=()=>{try{parentView(lastView())}catch(e){}};
+  app.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{const box=b.closest('#bk');const ta=box.querySelector('textarea.code');const msg=box.querySelector('.cpmsg');
+    try{await navigator.clipboard.writeText(ta.value);msg.textContent='Kode sudah disalin. Tempel di WhatsApp atau catatan.'}catch(e){ta.focus();ta.select();msg.textContent='Kode sudah dipilih. Tekan lama lalu pilih Salin.'}});
+  const rg=document.getElementById('rgo');if(rg)rg.onclick=()=>{const m=document.getElementById('rmsg');
+    try{const n=restore(document.getElementById('rin').value);m.textContent='Berhasil! '+n+' latihan dikembalikan.';setTimeout(home,900)}catch(e){m.textContent='Kode tidak dikenali. Pastikan seluruh kode tersalin, diawali E1.'}};
+}
+
+// ---------- home / map ----------
+function home(){
+  S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
+  const best={};for(const a of ls)best[a.level]=a;
+  const totalStars=store.attempts.filter(a=>a.level).reduce((s,a)=>s+stars(pctOf(a)),0);
+  document.getElementById('starchip').innerHTML=STAR(true)+' '+totalStars;
+  const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
+  const xs=[50,22,50,78];
+  const weak=Object.keys(st).filter(k=>st[k].level==='weak');
+  const greet=n===1&&!inprog?`Halo! Aku Olly. Ketuk Latihan 1 ${T.name} untuk memulai!`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Aku sudah menyiapkannya dari hasil latihanmu!`;
+  app.innerHTML=`<div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  <div class="card">${olly('normal',esc(greet))}
+   <p class="muted" style="margin:0 0 6px">${esc(T.sub)}</p>
+   ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
+   <div class="map" id="map"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
+     return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
+      <span class="disc">${locked?LOCK:i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
+      ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
+   <div class="row"><button class="btn" id="go" ${SYNC==='pending'?'disabled':''}>${SYNC==='pending'?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  <div class="card"><h2>Peta kemampuan</h2>
+   ${weak.length?`<p><b style="color:var(--bad)">Masih perlu dilatih:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:store.attempts.length?'<p class="muted">Belum ada materi yang lemah. Mantap!</p>':'<p class="muted">Selesaikan Latihan 1 untuk melihat kemampuanmu di tiap materi.</p>'}
+   <div class="stamps">${Object.keys(TOPICS).map(k=>{const s=st[k];const col=s.level==='weak'?'var(--coral)':s.level==='good'?'var(--ok)':'var(--sun)';
+    return `<div class="stamp ${s.level}"><span class="nm">${esc(TOPICS[k])}</span><span class="pc">${s.pct===null?'–':s.pct+'%'}</span>
+     <div class="bar"><i style="width:${s.pct||0}%;background:${col}"></i></div>
+     ${s.level==='new'?`<span class="tag n">${s.n?'perlu lebih banyak soal':'belum dicoba'}</span>`:s.level==='weak'?'<span class="tag w">lemah</span>':s.level==='good'?'<span class="tag g">dikuasai</span>':'<span class="tag n">cukup</span>'}</div>`}).join('')}</div>
+   <p class="muted">Gabungan semua jalur latihan. Persen dihitung dari 20 jawaban terakhir di tiap materi.</p></div>
+  ${store.attempts.some(a=>a.level)?`<div class="card"><h2>Riwayat latihan</h2><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
+   ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${c}/${a.items.length}</td></tr>`}).join('')}</table>
+   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></div>`:''}
+  ${backupCard()}`;
+  document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};
+  wireBackup();
+  app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
+  app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ST.omnasLv=+b.dataset.lv;saveST();home()});
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===n)intro();else if(best[l])showResult(best[l],false)});
+  const map=document.getElementById('map'),trail=document.getElementById('trail');
+  const draw=()=>{const r=map.getBoundingClientRect();const pts=[...map.querySelectorAll('.disc')].map(d=>{const b=d.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2]});
+    let d='';pts.forEach((p,i)=>{if(!i){d=`M${p[0]},${p[1]}`;return}const q=pts[i-1],my=(q[1]+p[1])/2;d+=` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`});
+    trail.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>`};
+  draw();window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(map);
+}
+document.getElementById('foot').innerHTML=`<p>Soal disusun mengikuti format, materi dan tingkat kesulitan olimpiade bahasa Inggris berikut (bukan salinan kata per kata). Contoh soal dan info lombanya bisa dibuka di:</p>
+ <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>`;
+if(!checkHash())home();
+
+// ---------- account sync: every answer, every finished Latihan ----------
+let lsOK=false;try{localStorage.setItem('eng-olymp-test','1');lsOK=localStorage.getItem('eng-olymp-test')==='1'}catch(e){}
+let wq=Promise.resolve(),stDirty=false;
+const queue=f=>{wq=wq.then(f).catch(()=>{})};
+function pushRemote(a){if(!db||!uid)return;queue(()=>db.collection('data/users/'+uid).doc(a.id).set(a))}
+function pushState(){if(!db||!uid)return;if(stDirty)return;stDirty=true;
+  queue(()=>{stDirty=false;return db.collection('data/users/'+uid).doc('_state').set({kind:'state',state:JSON.stringify(ST)})})}
+addEventListener('pagehide',()=>{if(S)saveProgress()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)saveProgress()});
+function picks(p){return p&&p.list?p.list.filter(x=>x.pick!==null&&x.pick!==undefined).length:-1}
+function mergeState(r){ // keep the furthest progress of each track from this device and the account
+  if(!r)return;
+  if((r.upd||0)>(ST.upd||0)){ST.track=r.track||ST.track;ST.omnasLv=r.omnasLv||ST.omnasLv}
+  for(const tr in TRACKS){const a=ST.progress[tr],b=(r.progress||{})[tr],n=nextLevel(tr);
+    const ok=p=>p&&p.level===n;
+    if(ok(b)&&(!ok(a)||picks(b)>picks(a)||(picks(b)===picks(a)&&(b.i||0)>(a.i||0))))ST.progress[tr]=b}
+}
+const timeout=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+function syncDone(state){SYNC=state;
+  setSync(state==='account'?'Tersimpan otomatis di akun Claude setiap kali menjawab. Buka lagi kapan saja, dari HP atau iPad.':
+    'Progres tersimpan otomatis di browser ini setiap kali menjawab.');
+  if(!S&&document.getElementById('map'))home();}
+(async()=>{
+  try{
+    const [ia,is]=await Promise.all([idbGet(KEY),idbGet(PKEY)]);
+    if(ia&&Array.isArray(ia.attempts)){const have=new Set(store.attempts.map(a=>a.id));for(const a of ia.attempts)if(!have.has(a.id))store.attempts.push(a);store.attempts.sort((x,y)=>x.at-y.at)}
+    if(is&&is.progress&&!S)mergeState(is);
+    for(let k=0;k<30&&!window.claude;k++)await new Promise(r=>setTimeout(r,100));
+    if(!window.claude)return syncDone('local');
+    const d=await timeout(claude.use('db'),12000);if(!d)return syncDone('local');
+    const u=await timeout(claude.use('user'),8000);if(!u)return syncDone('local');
+    const id=await timeout(u.id(),8000);if(!id)return syncDone('local');
+    const col=d.collection('data/users/'+id);
+    const snap=await timeout(col.get(),12000);if(!snap)return syncDone('local');
+    db=d;uid=id;
+    const have=new Set(store.attempts.map(a=>a.id)),remote=new Set();let rState=null;
+    for(const doc of snap.docs){const a=doc.data();if(!a)continue;
+      if(a.kind==='state'){try{rState=JSON.parse(a.state)}catch(e){}continue}
+      if(!a.id)continue;remote.add(a.id);if(!have.has(a.id)&&Array.isArray(a.items))store.attempts.push({...a,items:a.items.map(x=>({...x}))})}
+    store.attempts.sort((x,y)=>x.at-y.at);saveLocal();
+    if(!S)mergeState(rState);
+    try{localStorage.setItem(PKEY,JSON.stringify(ST))}catch(e){}
+    pushState();
+    for(const a of store.attempts)if(!remote.has(a.id))pushRemote(a);
+    syncDone('account');
+  }catch(e){syncDone('local')}
+})();
+}
+</script>
+</body>
+</html>

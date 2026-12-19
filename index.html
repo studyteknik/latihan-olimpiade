@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Latihan Olimpiade">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Latihan Olimpiade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(160deg,#fff7e0,#e3f4ff);color:#24324a;display:flex;align-items:center;justify-content:center;padding:24px}
+main{width:100%;max-width:520px;text-align:center}
+h1{font-family:'Baloo 2',sans-serif;font-size:2.2rem;margin:0 0 4px}
+p.sub{margin:0 0 28px;font-size:1.1rem}
+a.card{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;background:#fff;border-radius:24px;padding:22px 24px;margin:0 0 18px;box-shadow:0 6px 0 rgba(36,50,74,.12),0 10px 24px rgba(36,50,74,.08);transition:transform .1s}
+a.card:active{transform:translateY(3px)}
+.ic{font-size:2.6rem;width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.m .ic{background:#ffe08a}.e .ic{background:#bfe6ff}
+.t{text-align:left}.t b{font-family:'Baloo 2',sans-serif;font-size:1.45rem;display:block;line-height:1.1}.t span{font-size:.98rem;opacity:.75}
+.tip{margin-top:26px;font-size:.88rem;opacity:.7;line-height:1.45}
+</style>
+</head>
+<body>
+<main>
+<h1>Halo, juara! 👋</h1>
+<p class="sub">Mau latihan apa hari ini?</p>
+<a class="card m" href="matematika/"><div class="ic">🔢</div><div class="t"><b>Matematika</b><span>OMNAS · IOB · OSN</span></div></a>
+<a class="card e" href="inggris/"><div class="ic">🔤</div><div class="t"><b>Bahasa Inggris</b><span>OMNAS · IOB</span></div></a>
+<p class="tip" id="tip">Untuk orang tua: progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
+</main>
+<script>
+if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab.';
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+</script>
+</body>
+</html>

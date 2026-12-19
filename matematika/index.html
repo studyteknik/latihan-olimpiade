@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Latihan Olimpiade">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script src="../notify.js"></script>
+
+<title>Latihan Olimpiade Matematika</title>
+<meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, OMNAS-16 Level 2, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cheerful robot coach (Robi) talking to a 9-year-old in short Indonesian.
+   IDEA: a math notebook adventure: graph-paper sea, each Latihan an island stop that unlocks in order.
+   PICTURE: the winding level path; in a level, the question card, and when wrong a step-by-step board with drawings.
+   COLOUR and TYPE: cobalt blue graph paper, tangerine and lemon accents, mint for correct; Baloo 2 + Nunito.
+   LAYOUT: one column; header with stars and sound, track tabs, map, skill stamps, history, sources. */
+:root{color-scheme:light dark;
+--bg:light-dark(#2346c8,#111d52);--paper:light-dark(#ffffff,#1b2658);--ink:light-dark(#18204a,#eef1ff);
+--soft:light-dark(#5a6390,#aab3e0);--line:light-dark(#dfe3f5,#33407a);--sun:#ffd84d;--org:#ff8a3d;--ok:#1fa774;--bad:#e5484d;
+--okbg:light-dark(#e2f7ee,#173f3a);--badbg:light-dark(#fde7e8,#4a2230);--tile:light-dark(#f6f7ff,#222e66);--grid:light-dark(rgba(255,255,255,.09),rgba(255,255,255,.05))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(14px,3vw,30px) max(4vw,14px) 60px}
+.top{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
+.top h1{font-size:clamp(24px,4.8vw,34px)}.top p{margin:0;color:#d6ddff;font-size:14px}.top .grow{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.chip svg{width:20px;height:20px}
+.icon-btn{background:rgba(255,255,255,.14);color:#fff;min-height:44px;min-width:44px;padding:8px;border-radius:14px}
+.card{background:var(--paper);border-radius:24px;padding:clamp(18px,3.5vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.22);margin-bottom:18px}
+.card h2{font-size:26px;margin-bottom:10px}
+.muted{color:var(--soft);font-size:15px}
+button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{background:var(--sun);color:#3d2f00;font-weight:800;box-shadow:0 5px 0 #c9a514;font-size:18px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a514}
+.btn.alt{background:var(--org);color:#fff;box-shadow:0 5px 0 #c4621f}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;font-weight:700;font-size:16px}
+.robi{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.robi svg{flex:none;width:76px;height:76px}
+.bubble{position:relative;background:var(--tile);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px}
+.bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--tile);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
+.map{position:relative;padding:10px 0}.map svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:relative;height:118px}
+.node{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:0;min-height:0}
+.disc{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:32px;background:var(--line);color:var(--soft);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.node.done .disc{background:var(--ok);color:#fff;box-shadow:0 6px 0 #137552}
+.node.cur .disc{background:var(--sun);color:#3d2f00;box-shadow:0 6px 0 #c9a514;width:92px;height:92px;font-size:38px}
+.node.boss .disc{border-radius:26px}
+.node.cur.boss .disc,.node.done.boss .disc{background:var(--org);color:#fff;box-shadow:0 6px 0 #c4621f}
+.node .lab{font-weight:800;font-size:14px;white-space:nowrap;background:var(--paper);padding:0 8px;border-radius:10px}
+.stars{display:flex;gap:2px}.stars svg{width:18px;height:18px}
+@media(prefers-reduced-motion:no-preference){.node.cur .disc{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.stamp{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.stamp .nm{font-weight:800;font-size:14px;line-height:1.25}.stamp .pc{font-family:"Baloo 2";font-size:26px;font-weight:800}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
+.stamp.weak{border:2px solid var(--org)}.stamp.good{border:2px solid var(--ok)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:20px;align-self:flex-start}
+.tag.w{background:var(--org);color:#fff}.tag.g{background:var(--ok);color:#fff}.tag.n{background:var(--line);color:var(--soft)}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.focus span{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:12px;padding:4px 10px;font-size:15px}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.qnum{font-family:"Baloo 2";font-weight:700;font-size:19px;white-space:nowrap}.prog{flex:1}.prog .bar{height:14px}
+.timer{font-family:"Baloo 2";font-weight:800;background:var(--line);padding:4px 10px;border-radius:10px;white-space:nowrap}
+.passage{background:var(--tile);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:6px;font-size:16px;white-space:pre-line}
+.passage h3{font-size:19px;margin-bottom:6px;white-space:normal}
+.passage table{max-width:320px}
+.qtext{font-size:clamp(20px,3.8vw,25px);font-weight:800;white-space:pre-line;margin:4px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--line);font-weight:800;font-size:20px;padding:10px 14px;min-height:62px;box-shadow:0 4px 0 var(--line)}
+.opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800}
+.opt:nth-child(1) .k{background:#3d6ff0}.opt:nth-child(2) .k{background:#9b5de5}.opt:nth-child(3) .k{background:#ff8a3d}.opt:nth-child(4) .k{background:#16a3a3}
+.opt.sel{border-color:var(--sun);box-shadow:0 4px 0 #c9a514}
+.opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}.opt.right .k{background:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}.opt.wrong .k{background:var(--bad)}
+@media(prefers-reduced-motion:no-preference){.opt.wrong{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.3}}}
+.fb{border-radius:18px;padding:12px 16px;margin-top:14px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.src{font-size:13px;color:var(--soft);margin-top:8px}
+/* step-by-step board */
+.board{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.board h3{font-size:20px;margin-bottom:8px}
+.viz{display:flex;justify-content:center;margin:4px 0 10px}.viz svg{width:100%;max-width:420px;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800}
+.steps li.hide{display:none}
+.steps li.last .n{background:var(--ok)}
+@media(prefers-reduced-motion:no-preference){.steps li.in{animation:slide .4s ease-out}@keyframes slide{from{transform:translateX(-14px);opacity:0}}
+ .pp{animation:pp .35s ease-out backwards}@keyframes pp{from{transform:scale(0);opacity:0}}.pp{transform-box:fill-box;transform-origin:center}
+ .grow{animation:grow .7s ease-out backwards}@keyframes grow{from{transform:scaleX(0)}}.grow{transform-box:fill-box;transform-origin:left}
+ .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .8s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+.stepbtn{margin-top:12px;width:100%}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1 1 160px}
+.big{font-family:"Baloo 2";font-weight:800;font-size:clamp(56px,13vw,88px);line-height:1}
+.bigstars{display:flex;justify-content:center;gap:8px;margin:8px 0}.bigstars svg{width:54px;height:54px}
+.review>li{margin-bottom:16px}.review .y{color:var(--ok);font-weight:800}.review .x{color:var(--bad);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.sync{font-size:13px;color:#d6ddff;text-align:center;margin-top:10px}
+.foot{font-size:13px;color:#d6ddff}.foot a{color:var(--sun)}.foot ul{padding-left:18px}
+.confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9}
+@media(prefers-reduced-motion:no-preference){.confetti{animation:fall 1.6s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none}}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.trk{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.22);padding:10px 12px;text-align:left}
+.trk b{font-family:"Baloo 2";font-size:19px;font-weight:700;line-height:1.1}.trk span{font-size:13px;color:#d6ddff}
+.trk.on{background:var(--sun);color:#3d2f00;border-color:#c9a514;box-shadow:0 4px 0 #c9a514}.trk.on span{color:#5b4600}
+@media(max-width:520px){.robi svg{width:60px;height:60px}.top p{display:none}.opt{font-size:18px}}
+@media(max-width:600px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.trk b{font-size:16px}.trk{padding:8px}}
+.warn{background:light-dark(#fff1e6,#4a2b18);border:3px solid var(--org);font-size:16px}
+.parent{margin-top:6px;color:#d6ddff;font-size:15px}.parent summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.parent[open]{background:var(--paper);color:var(--ink);border-radius:18px;padding:4px 16px 16px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--tile);border:2px dashed var(--line);border-radius:12px;padding:10px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+textarea{width:100%;font:16px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--tile);color:var(--ink)}
+.story{font-size:18px;font-weight:600;line-height:1.6}
+.lesson h3{font-size:22px;margin:10px 0 8px}
+.dots{display:flex;gap:6px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}.dots i.on{background:var(--org)}
+.btn.wa{border-radius:16px;min-height:52px;padding:10px 18px;flex:1 1 160px;background:#25d366;color:#fff;box-shadow:0 5px 0 #179447;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.rtrack{border-top:2px solid var(--line);padding-top:10px;margin-top:10px}.rtrack h3{font-size:21px}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:800;font-size:14px;background:var(--line);margin:2px 0}.pill.g{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}
+.kenal{background:light-dark(#fff6cf,#3a3417);border:2px dashed #c9a514;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffd84d"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c9a514" stroke-width="2" stroke-dasharray="4 3"/><path d="M16 25h16M24 17v16M35 35l12 12M47 35L35 47" stroke="#ff8a3d" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="grow"><h1>Petualangan Matematika</h1><p>Latihan olimpiade matematika SD kelas 3–4</p></div>
+    <span class="chip" id="starchip"></span>
+    <button class="icon-btn" id="snd" aria-label="Suara"></button>
+  </header>
+  <main id="app"><div class="card">Memuat…</div></main>
+  <div class="sync" id="sync"></div>
+  <footer class="foot" id="foot"></footer>
+</div>
+<script>
+// Bank soal matematika. o[0] = jawaban benar (diacak saat tampil).
+// st = langkah pembahasan (ditampilkan satu per satu kalau salah). v = gambar bantu.
+const SOURCES = {
+  KANG22:{name:"Math Kangaroo (Känguru der Mathematik) 2022, Kelas 3–4",url:"https://www.mentalup.co/img/blog/kangaroo-questions/2022_Grade-3-4.pdf"},
+  KANG:{name:"Math Kangaroo Kelas 3–4, kumpulan soal tahun-tahun sebelumnya (2014–2022)",url:"https://www.mentalup.co/blog/math-kangaroo-past-papers"},
+  OMN:{name:"Try Out OMNAS-14 Level 2 tingkat kota, Matematika",url:"https://www.wayground.com/admin/quiz/674966b2a55feb2d41386c2d/to-level-2-omnas-14-kota"},
+  OSN:{name:"60 Contoh Soal OSN Matematika SD 2026 dan Pembahasannya (HaiBunda)",url:"https://www.haibunda.com/parenting/20260507143606-61-391410/60-contoh-soal-osn-matematika-sd-2026-dan-pembahasannya-untuk-persiapan-kompetisi-sains-nasional"},
+  DTK:{name:"10 Contoh Soal Olimpiade Matematika SD beserta Pembahasan (detikEdu)",url:"https://www.detik.com/edu/detikpedia/d-7154536/10-contoh-soal-olimpiade-matematika-sd-beserta-jawaban-dan-pembahasan"},
+  IOB:{name:"Indonesian Olympiad Battle (IOB): soal logika, ketelitian dan penalaran, skor +5/−1/0",url:"https://iob.co.id"}
+};
+const TOPICS = {
+  hit:"Operasi hitung", nilai:"Bilangan & nilai tempat", pola:"Pola bilangan", frac:"Pecahan",
+  kpk:"KPK, FPB & faktor", ukur:"Pengukuran & uang", waktu:"Waktu & kalender", geo:"Bangun datar & sudut",
+  cerita:"Soal cerita", logika:"Logika & teka-teki", data:"Membaca tabel & diagram"
+};
+const PASSAGES = {
+  kue:{title:"Penjualan Kue di Kantin",text:"Hari      | Kue terjual\nSenin     | 25\nSelasa    | 30\nRabu      | 20\nKamis     | 35\nJumat     | 40"},
+  hobi:{title:"Hobi Siswa Kelas 4 (diagram gambar)",text:"Setiap ★ = 4 anak\n\nSepak bola : ★★★★★\nMenggambar : ★★★\nMenari     : ★★\nRenang     : ★★★★"},
+  bus:{title:"Jadwal Bus Sekolah dari Halte Merdeka",text:"Bus 1 : 06.15\nBus 2 : 07.40\nBus 3 : 09.05\nBus 4 : 10.30\n\nBus berangkat dengan jarak waktu yang sama."}
+};
+const Q = [
+// ---------- Operasi hitung ----------
+{id:"h01",t:"hit",s:"KANG22",q:"2022 + □ = 2020 + □\nPasangan angka mana yang cocok untuk kotak pertama dan kotak kedua?",o:["3 dan 5","4 dan 1","3 dan 4","9 dan 8"],st:["2022 lebih besar 2 daripada 2020.","Supaya hasilnya sama, kotak kedua harus 2 lebih besar daripada kotak pertama.","Cek 3 dan 5: 2022 + 3 = 2025 dan 2020 + 5 = 2025. Sama!"]},
+{id:"h02",t:"hit",s:"KANG",q:"25 × 7 × 4 = ...",o:["700","175","725","1.000"],st:["Perkalian boleh ditukar urutannya. Cari pasangan yang mudah: 25 × 4.","25 × 4 = 100.","100 × 7 = 700."]},
+{id:"h03",t:"hit",s:"OMN",q:"48 + 37 − 18 = ...",o:["67","57","77","103"],st:["Kerjakan dari kiri: 48 + 37 = 85.","85 − 18 = 67."],v:{k:"line",pts:[48,85,67],lab:["+37","−18"]}},
+{id:"h04",t:"hit",s:"OSN",q:"6 + 4 × 5 = ...",o:["26","50","30","24"],st:["Aturan: kali dan bagi dikerjakan lebih dulu daripada tambah dan kurang.","4 × 5 = 20.","6 + 20 = 26. (Kalau 6 + 4 dulu hasilnya 50, itu salah!)"]},
+{id:"h05",t:"hit",s:"OSN",q:"(12 + 8) : 4 × 3 = ...",o:["15","60","5","18"],st:["Kurung dikerjakan paling dulu: 12 + 8 = 20.","Kali dan bagi sama kuat, kerjakan dari kiri: 20 : 4 = 5.","5 × 3 = 15."]},
+{id:"h06",t:"hit",s:"KANG",q:"999 + 99 + 9 = ...",o:["1.107","1.097","1.117","1.007"],st:["Trik: 999 = 1.000 − 1, 99 = 100 − 1, 9 = 10 − 1.","1.000 + 100 + 10 = 1.110.","Kurangi 3 (karena tiga kali dikurangi 1): 1.110 − 3 = 1.107."]},
+{id:"h07",t:"hit",s:"OSN",q:"125 × 8 = ...",o:["1.000","800","1.250","960"],st:["125 × 2 = 250.","250 × 2 = 500.","500 × 2 = 1.000. Jadi 125 × 8 = 1.000 (karena 8 = 2 × 2 × 2)."]},
+{id:"h08",t:"hit",s:"KANG",q:"1 + 2 + 3 + 4 + 5 + 6 + 7 + 8 + 9 + 10 = ...",o:["55","50","45","60"],st:["Pasangkan yang pertama dan terakhir: 1 + 10 = 11, 2 + 9 = 11, 3 + 8 = 11 ...","Ada 5 pasangan yang masing-masing berjumlah 11.","5 × 11 = 55."]},
+{id:"h09",t:"hit",s:"OSN",q:"Jika 37 × 3 = 111, maka 37 × 6 = ...",o:["222","211","232","111"],st:["6 adalah 2 kali 3.","Jadi 37 × 6 = 2 × (37 × 3) = 2 × 111.","2 × 111 = 222."]},
+{id:"h10",t:"hit",s:"KANG",q:"100 − 99 + 98 − 97 + 96 − 95 = ...",o:["3","0","6","1"],st:["Kelompokkan berpasangan: (100 − 99) + (98 − 97) + (96 − 95).","Setiap pasangan hasilnya 1.","1 + 1 + 1 = 3."]},
+{id:"h11",t:"hit",s:"DTK",q:"Sebuah bilangan dikali 6, lalu ditambah 4, hasilnya 40. Bilangan itu adalah ...",o:["6","7","5","8"],st:["Kerjakan mundur dan balik operasinya.","40 − 4 = 36 (kebalikan dari tambah 4).","36 : 6 = 6 (kebalikan dari kali 6)."]},
+{id:"h12",t:"hit",s:"OMN",q:"84 : 7 = ...",o:["12","14","11","13"],st:["Pecah 84 menjadi 70 + 14.","70 : 7 = 10 dan 14 : 7 = 2.","10 + 2 = 12."]},
+{id:"h13",t:"hit",s:"KANG",q:"1.000 − 1 − 10 − 100 = ...",o:["889","899","989","890"],st:["Jumlahkan dulu yang dikurangkan: 1 + 10 + 100 = 111.","1.000 − 111 = 889."]},
+{id:"h14",t:"hit",s:"OMN",q:"Kelereng disusun 4 baris, setiap baris 7 kelereng. Berapa banyak kelereng?",o:["28","24","32","11"],st:["Ada 4 baris yang sama, jadi kita pakai perkalian.","4 × 7 = 28."],v:{k:"dots",r:4,c:7}},
+{id:"h15",t:"hit",s:"OMN",q:"□ × 8 = 72. Bilangan di kotak adalah ...",o:["9","8","7","64"],st:["Kebalikan kali adalah bagi: □ = 72 : 8.","Ingat perkalian 8: 8 × 9 = 72.","Jadi □ = 9."]},
+// ---------- Bilangan & nilai tempat ----------
+{id:"n01",t:"nilai",s:"OMN",q:"Bilangan romawi XIV adalah ...",o:["14","16","12","10"],st:["X = 10.","IV: I di depan V berarti 5 − 1 = 4.","10 + 4 = 14."]},
+{id:"n02",t:"nilai",s:"OMN",q:"Bilangan romawi untuk 29 adalah ...",o:["XXIX","XXVIIII","XIXX","XXXI"],st:["29 = 20 + 9.","20 = XX.","9 = IX (1 sebelum 10). Huruf yang sama tidak boleh ditulis lebih dari 3 kali, jadi bukan VIIII.","Gabungkan: XXIX."]},
+{id:"n03",t:"nilai",s:"OMN",q:"Nilai angka 7 pada bilangan 4.725 adalah ...",o:["700","7","70","7.000"],st:["Tulis nilai tempatnya: 4 ribuan, 7 ratusan, 2 puluhan, 5 satuan.","Angka 7 berada di tempat ratusan.","Jadi nilainya 7 × 100 = 700."]},
+{id:"n04",t:"nilai",s:"OMN",q:"3.468 dibulatkan ke ratusan terdekat menjadi ...",o:["3.500","3.400","3.470","4.000"],st:["Lihat angka ratusan: 4. Lalu lihat angka di kanannya (puluhan): 6.","6 lebih dari atau sama dengan 5, jadi ratusan naik satu: 4 → 5.","Angka di kanannya jadi 0: 3.500."]},
+{id:"n05",t:"nilai",s:"OMN",q:"7,65 dibulatkan ke bilangan bulat terdekat menjadi ...",o:["8","7","6","9"],st:["Lihat angka pertama di belakang koma: 6.","6 ≥ 5, jadi dibulatkan ke atas.","7 naik menjadi 8."]},
+{id:"n06",t:"nilai",s:"OSN",q:"Bilangan 4 angka terbesar yang bisa disusun dari 3, 0, 8, 5 (setiap angka dipakai sekali) adalah ...",o:["8.530","8.503","5.830","8.350"],st:["Supaya terbesar, angka terbesar ditaruh paling depan.","Urutkan dari besar ke kecil: 8, 5, 3, 0.","Hasilnya 8.530."]},
+{id:"n07",t:"nilai",s:"OSN",q:"Bilangan 3 angka terkecil yang bisa disusun dari 0, 4, 7 (setiap angka dipakai sekali) adalah ...",o:["407","047","470","704"],st:["Supaya terkecil, angka kecil ditaruh di depan. Tapi 0 tidak boleh paling depan (047 itu hanya 47, bukan bilangan 3 angka).","Jadi depannya angka terkecil selain 0, yaitu 4.","Lalu 0, lalu 7: 407."]},
+{id:"n08",t:"nilai",s:"KANG",q:"Ada berapa bilangan genap di antara 10 dan 20? (10 dan 20 tidak dihitung)",o:["4","5","6","3"],st:["Tulis bilangan genap setelah 10 sampai sebelum 20.","12, 14, 16, 18.","Ada 4 bilangan."]},
+{id:"n09",t:"nilai",s:"OMN",q:"Lambang bilangan dari \"lima ribu tiga puluh delapan\" adalah ...",o:["5.038","5.380","50.038","5.308"],st:["Lima ribu = 5.000.","Tiga puluh delapan = 38.","5.000 + 38 = 5.038. Ingat: tempat ratusan kosong, jadi diisi 0."]},
+{id:"n10",t:"nilai",s:"KANG",q:"Jumlah angka-angka penyusun bilangan 2026 adalah ...",o:["10","8","12","28"],st:["Angka penyusunnya: 2, 0, 2, 6.","2 + 0 + 2 + 6 = 10."]},
+{id:"n11",t:"nilai",s:"OMN",q:"Bilangan yang 100 lebih besar daripada 3.950 adalah ...",o:["4.050","3.960","4.950","3.050"],st:["3.950 + 100.","Ratusannya 9 + 1 = 10 ratusan = 1 ribu, jadi ribuannya naik.","Hasilnya 4.050."],v:{k:"line",pts:[3950,4050],lab:["+100"]}},
+// ---------- Pola bilangan ----------
+{id:"p01",t:"pola",s:"OSN",q:"2, 5, 8, 11, ... Bilangan berikutnya adalah ...",o:["14","13","15","16"],st:["Cari selisihnya: 5 − 2 = 3, 8 − 5 = 3, 11 − 8 = 3.","Polanya selalu +3.","11 + 3 = 14."],v:{k:"line",pts:[2,5,8,11,14],lab:["+3","+3","+3","+3"]}},
+{id:"p02",t:"pola",s:"KANG",q:"1, 4, 9, 16, ... Bilangan berikutnya adalah ...",o:["25","20","23","36"],st:["Perhatikan: 1 = 1 × 1, 4 = 2 × 2, 9 = 3 × 3, 16 = 4 × 4.","Ini bilangan persegi (kuadrat).","Berikutnya 5 × 5 = 25."]},
+{id:"p03",t:"pola",s:"OSN",q:"3, 6, 12, 24, ... Bilangan berikutnya adalah ...",o:["48","36","30","27"],st:["6 = 3 × 2, 12 = 6 × 2, 24 = 12 × 2.","Polanya selalu dikali 2.","24 × 2 = 48."]},
+{id:"p04",t:"pola",s:"KANG",q:"1, 1, 2, 3, 5, 8, ... Bilangan berikutnya adalah ...",o:["13","11","12","16"],st:["Lihat: 1 + 1 = 2, 1 + 2 = 3, 2 + 3 = 5, 3 + 5 = 8.","Setiap bilangan = jumlah dua bilangan sebelumnya.","5 + 8 = 13."]},
+{id:"p05",t:"pola",s:"OMN",q:"100, 91, 82, 73, ... Bilangan berikutnya adalah ...",o:["64","63","65","62"],st:["Selisihnya: 100 − 91 = 9. Polanya −9.","73 − 9 = 64."]},
+{id:"p06",t:"pola",s:"KANG",q:"Huruf disusun berulang: A B C A B C A B C ... Huruf ke-20 adalah ...",o:["B","A","C","D"],st:["Polanya berulang setiap 3 huruf: A B C.","20 : 3 = 6 sisa 2. Artinya 6 putaran penuh, lalu maju 2 huruf lagi.","Huruf ke-2 dalam pola adalah B."]},
+{id:"p07",t:"pola",s:"OSN",q:"4, 7, 10, 13, ... Bilangan ke-10 adalah ...",o:["31","34","30","28"],st:["Polanya +3, mulai dari 4.","Dari bilangan ke-1 sampai ke-10 ada 9 kali lompatan.","4 + 9 × 3 = 4 + 27 = 31."]},
+{id:"p08",t:"pola",s:"OSN",q:"2, 3, 5, 8, 12, 17, ... Bilangan berikutnya adalah ...",o:["23","22","24","21"],st:["Selisihnya: +1, +2, +3, +4, +5.","Selisih berikutnya +6.","17 + 6 = 23."]},
+{id:"p10",t:"pola",s:"OSN",q:"Banyak segi enam pada pola 1, 2, 3, 4 adalah 1, 7, 19, 37. Banyak segi enam pada pola ke-5 adalah ...",o:["61","55","49","67"],st:["Selisihnya: 7 − 1 = 6, 19 − 7 = 12, 37 − 19 = 18.","Selisihnya bertambah 6 terus: 6, 12, 18, lalu 24.","37 + 24 = 61."]},
+{id:"p11",t:"pola",s:"KANG",q:"Segitiga dibuat berjajar dari batang korek. 1 segitiga butuh 3 korek, 2 segitiga 5 korek, 3 segitiga 7 korek. Berapa korek untuk 10 segitiga?",o:["21","30","20","23"],st:["Setiap segitiga baru menambah 2 korek (satu sisinya dipakai bersama).","Segitiga pertama 3 korek, lalu 9 segitiga berikutnya masing-masing +2.","3 + 9 × 2 = 3 + 18 = 21."]},
+{id:"p12",t:"pola",s:"OSN",q:"1, 3, 6, 10, 15, ... Bilangan berikutnya adalah ...",o:["21","20","25","18"],st:["Selisihnya: +2, +3, +4, +5.","Berikutnya +6.","15 + 6 = 21."]},
+// ---------- Pecahan ----------
+{id:"f01",t:"frac",s:"OMN",q:"3/4 + 1/2 = ...",o:["5/4","4/6","2/4","1/4"],st:["Penyebutnya harus disamakan dulu. 1/2 sama dengan 2/4.","3/4 + 2/4 = 5/4.","Jangan menjumlahkan penyebut! 3/4 + 1/2 bukan 4/6."],v:{k:"fbar",f:[[3,4],[2,4]]}},
+{id:"f02",t:"frac",s:"OMN",q:"1/2 dari 18 adalah ...",o:["9","6","36","12"],st:["1/2 dari 18 artinya 18 dibagi menjadi 2 bagian sama besar, ambil 1 bagian.","18 : 2 = 9."],v:{k:"dots",r:2,c:9,hl:9}},
+{id:"f03",t:"frac",s:"OMN",q:"3/4 dari 20 kelereng adalah ...",o:["15","5","12","16"],st:["Bagi 20 menjadi 4 bagian sama: 20 : 4 = 5 kelereng per bagian.","Ambil 3 bagian: 3 × 5 = 15."],v:{k:"dots",r:4,c:5,hl:15}},
+{id:"f04",t:"frac",s:"KANG",q:"Mana yang paling besar?",o:["1/2","1/3","1/4","1/5"],st:["Pembilangnya sama-sama 1.","Makin besar penyebut, kue dibagi makin banyak, jadi potongannya makin kecil.","Penyebut terkecil adalah 2, jadi 1/2 paling besar."],v:{k:"fbar",f:[[1,2],[1,3],[1,4],[1,5]]}},
+{id:"f05",t:"frac",s:"OMN",q:"2/5 + 1/5 = ...",o:["3/5","3/10","2/5","1/5"],st:["Penyebutnya sudah sama (5), jadi cukup jumlahkan pembilang.","2 + 1 = 3, penyebut tetap 5: 3/5."],v:{k:"fbar",f:[[2,5],[1,5],[3,5]]}},
+{id:"f06",t:"frac",s:"OMN",q:"1 − 3/8 = ...",o:["5/8","3/8","2/8","1/8"],st:["1 utuh = 8/8.","8/8 − 3/8 = 5/8."],v:{k:"fbar",f:[[8,8],[5,8]]}},
+{id:"f07",t:"frac",s:"OMN",q:"Pecahan yang senilai dengan 2/3 adalah ...",o:["4/6","3/4","2/6","4/3"],st:["Pecahan senilai didapat dengan mengalikan pembilang dan penyebut dengan bilangan yang sama.","2/3 → kalikan atas dan bawah dengan 2: 4/6."],v:{k:"fbar",f:[[2,3],[4,6]]}},
+{id:"f08",t:"frac",s:"OSN",q:"Pizza dipotong menjadi 8 bagian sama. Ani makan 3 potong dan Budi 2 potong. Berapa bagian pizza yang tersisa?",o:["3/8","5/8","1/2","2/8"],st:["Yang dimakan: 3 + 2 = 5 potong.","Sisa: 8 − 5 = 3 potong.","3 potong dari 8 = 3/8."],v:{k:"fbar",f:[[3,8]]}},
+{id:"f09",t:"frac",s:"OMN",q:"0,5 sama dengan pecahan ...",o:["1/2","1/5","5/1","1/50"],st:["0,5 artinya 5 per sepuluh = 5/10.","Sederhanakan: 5/10 = 1/2 (atas dan bawah dibagi 5)."]},
+{id:"f10",t:"frac",s:"OMN",q:"1/4 jam = ... menit",o:["15","25","40","4"],st:["1 jam = 60 menit.","1/4 dari 60 = 60 : 4 = 15 menit."],v:{k:"clock",h:12,m:15}},
+{id:"f11",t:"frac",s:"KANG",q:"Urutan dari yang terkecil: 3/4, 1/2, 2/3 adalah ...",o:["1/2, 2/3, 3/4","3/4, 2/3, 1/2","2/3, 1/2, 3/4","1/2, 3/4, 2/3"],st:["Samakan penyebut menjadi 12.","1/2 = 6/12, 2/3 = 8/12, 3/4 = 9/12.","Urutkan: 6/12, 8/12, 9/12 → 1/2, 2/3, 3/4."],v:{k:"fbar",f:[[1,2],[2,3],[3,4]]}},
+// ---------- KPK, FPB & faktor ----------
+{id:"k01",t:"kpk",s:"OMN",q:"FPB dari 12 dan 16 adalah ...",o:["4","2","8","6"],st:["Faktor 12: 1, 2, 3, 4, 6, 12.","Faktor 16: 1, 2, 4, 8, 16.","Faktor yang sama dan paling besar: 4."]},
+{id:"k02",t:"kpk",s:"OMN",q:"KPK dari 5 dan 10 adalah ...",o:["10","5","15","20"],st:["Kelipatan 5: 5, 10, 15, 20 ...","Kelipatan 10: 10, 20, 30 ...","Kelipatan sama yang paling kecil: 10."]},
+{id:"k03",t:"kpk",s:"OMN",q:"KPK dari 4 dan 6 adalah ...",o:["12","24","2","10"],st:["Kelipatan 4: 4, 8, 12, 16, 20, 24 ...","Kelipatan 6: 6, 12, 18, 24 ...","Yang sama dan paling kecil: 12. (24 juga sama, tapi bukan yang terkecil.)"]},
+{id:"k04",t:"kpk",s:"OSN",q:"Lampu merah berkedip setiap 3 detik dan lampu hijau setiap 4 detik. Keduanya baru saja berkedip bersama. Setelah berapa detik keduanya berkedip bersama lagi?",o:["12","7","24","1"],st:["Kata 'bersama lagi' adalah tanda soal KPK.","Kelipatan 3: 3, 6, 9, 12. Kelipatan 4: 4, 8, 12.","KPK = 12 detik."]},
+{id:"k05",t:"kpk",s:"OMN",q:"Banyak faktor dari 12 adalah ...",o:["6","5","4","12"],st:["Cari pasangan perkalian yang hasilnya 12: 1 × 12, 2 × 6, 3 × 4.","Faktornya: 1, 2, 3, 4, 6, 12.","Ada 6 faktor."]},
+{id:"k06",t:"kpk",s:"OSN",q:"Ada berapa bilangan prima di antara 10 dan 20?",o:["4","3","5","6"],st:["Bilangan prima hanya punya 2 faktor: 1 dan dirinya sendiri.","Cek 11 sampai 19: 11, 13, 17, 19 prima. 15 = 3 × 5 bukan prima.","Ada 4 bilangan prima."]},
+{id:"k07",t:"kpk",s:"OSN",q:"Ibu punya 18 apel dan 24 jeruk. Buah dimasukkan ke kantong sehingga setiap kantong isinya sama. Paling banyak berapa kantong?",o:["6","3","12","72"],st:["Kata 'dibagi sama rata, sebanyak-banyaknya' adalah tanda soal FPB.","Faktor 18: 1, 2, 3, 6, 9, 18. Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24.","FPB = 6 kantong (tiap kantong 3 apel dan 4 jeruk)."]},
+{id:"k08",t:"kpk",s:"OMN",q:"Ada berapa kelipatan 7 di antara 20 dan 50?",o:["5","4","6","7"],st:["Tulis kelipatan 7: 7, 14, 21, 28, 35, 42, 49, 56.","Yang di antara 20 dan 50: 21, 28, 35, 42, 49.","Ada 5."]},
+{id:"k09",t:"kpk",s:"OSN",q:"Bilangan mana yang habis dibagi 3?",o:["123","124","125","128"],st:["Cara cepat: bilangan habis dibagi 3 jika jumlah angkanya habis dibagi 3.","1 + 2 + 3 = 6, dan 6 habis dibagi 3.","Jadi 123 habis dibagi 3 (123 : 3 = 41)."]},
+{id:"k10",t:"kpk",s:"OSN",q:"Andi berenang setiap 4 hari, Budi setiap 6 hari. Mereka berenang bersama pada 1 Mei. Kapan mereka berenang bersama lagi?",o:["13 Mei","10 Mei","24 Mei","12 Mei"],st:["Bersama lagi → KPK dari 4 dan 6 = 12.","12 hari setelah 1 Mei.","1 + 12 = 13 Mei."]},
+// ---------- Pengukuran & uang ----------
+{id:"u01",t:"ukur",s:"OMN",q:"Jika 1 jam = 60 menit, berapa menit dalam 3 jam?",o:["180 menit","240 menit","120 menit","90 menit"],st:["3 jam = 3 × 60 menit.","3 × 60 = 180 menit."]},
+{id:"u02",t:"ukur",s:"OMN",q:"Sebuah benda beratnya 250 gram. Berapa beratnya dalam kilogram?",o:["0,25 kg","0,025 kg","2,5 kg","25 kg"],st:["1 kg = 1.000 gram.","250 gram = 250/1.000 kg = 1/4 kg.","1/4 = 0,25. Jadi 0,25 kg."]},
+{id:"u03",t:"ukur",s:"OMN",q:"2 m 35 cm = ... cm",o:["235 cm","2.035 cm","253 cm","25 cm"],st:["1 m = 100 cm, jadi 2 m = 200 cm.","200 cm + 35 cm = 235 cm."]},
+{id:"u04",t:"ukur",s:"OMN",q:"1,5 km = ... m",o:["1.500 m","150 m","15 m","15.000 m"],st:["1 km = 1.000 m.","1,5 km = 1 km + setengah km = 1.000 m + 500 m = 1.500 m."]},
+{id:"u05",t:"ukur",s:"OMN",q:"3 liter − 750 ml = ... ml",o:["2.250 ml","2.750 ml","2.350 ml","725 ml"],st:["1 liter = 1.000 ml, jadi 3 liter = 3.000 ml.","3.000 − 750 = 2.250 ml."],v:{k:"line",pts:[3000,2250],lab:["−750"]}},
+{id:"u06",t:"ukur",s:"OSN",q:"Ibu belanja Rp37.500 dan membayar dengan uang Rp50.000. Berapa kembaliannya?",o:["Rp12.500","Rp13.500","Rp22.500","Rp87.500"],st:["Kembalian = uang yang dibayar − harga belanja.","Rp50.000 − Rp37.500.","Hitung naik dari 37.500: +2.500 jadi 40.000, +10.000 jadi 50.000. Total Rp12.500."],v:{k:"line",pts:[37500,40000,50000],lab:["+2.500","+10.000"]}},
+{id:"u07",t:"ukur",s:"OMN",q:"2 kg − 350 g = ... g",o:["1.650 g","1.750 g","1.550 g","1.850 g"],st:["2 kg = 2.000 g.","2.000 − 350 = 1.650 g."]},
+{id:"u08",t:"ukur",s:"OMN",q:"Pita sepanjang 3 m dipotong menjadi 6 bagian sama panjang. Panjang setiap potong adalah ...",o:["50 cm","30 cm","60 cm","2 cm"],st:["Ubah ke cm dulu: 3 m = 300 cm.","300 : 6 = 50 cm."]},
+{id:"u10",t:"ukur",s:"OSN",q:"Berat 3 buku yang sama adalah 1.200 gram. Berapa berat 5 buku itu?",o:["2 kg","1,5 kg","2,4 kg","6 kg"],st:["Cari berat 1 buku dulu: 1.200 : 3 = 400 gram.","5 buku: 5 × 400 = 2.000 gram.","2.000 gram = 2 kg."]},
+// ---------- Waktu & kalender ----------
+{id:"w01",t:"waktu",s:"KANG",q:"Hari ini Senin. 100 hari lagi adalah hari ...",o:["Rabu","Senin","Selasa","Kamis"],st:["Setiap 7 hari, harinya kembali sama.","100 : 7 = 14 sisa 2. Setelah 98 hari, hari kembali Senin.","Maju 2 hari lagi dari Senin: Selasa, Rabu."]},
+{id:"w02",t:"waktu",s:"OMN",q:"Lomba matematika mulai pukul 08.00 dan berlangsung 60 menit. Lomba selesai pukul ...",o:["09.00","08.60","10.00","08.30"],st:["60 menit = 1 jam.","08.00 + 1 jam = 09.00. (Tidak ada jam 08.60!)"],v:{k:"clock",h:9,m:0}},
+{id:"w03",t:"waktu",s:"OSN",q:"Film mulai pukul 14.45 dan lamanya 1 jam 35 menit. Film selesai pukul ...",o:["16.20","16.10","15.20","16.30"],st:["Tambah 1 jam dulu: 14.45 → 15.45.","Tambah 15 menit supaya genap: 15.45 → 16.00. Sisa 35 − 15 = 20 menit.","16.00 + 20 menit = 16.20."],v:{k:"clock",h:4,m:20}},
+{id:"w05",t:"waktu",s:"OMN",q:"Tahun 2024 adalah tahun kabisat. Ada berapa hari pada bulan Februari 2024?",o:["29","28","30","31"],st:["Pada tahun biasa, Februari punya 28 hari.","Pada tahun kabisat, Februari bertambah 1 hari.","Jadi 29 hari."]},
+{id:"w06",t:"waktu",s:"KANG",q:"Tanggal 1 Januari 2027 adalah hari Jumat. Tanggal 1 Februari 2027 adalah hari ...",o:["Senin","Minggu","Selasa","Jumat"],st:["Januari punya 31 hari, jadi 1 Februari adalah 31 hari setelah 1 Januari.","31 : 7 = 4 sisa 3. Setelah 28 hari kembali Jumat.","Maju 3 hari dari Jumat: Sabtu, Minggu, Senin."]},
+{id:"w07",t:"waktu",s:"OSN",q:"Berapa menit dari pukul 07.40 sampai pukul 09.15?",o:["95 menit","75 menit","105 menit","85 menit"],st:["07.40 ke 08.00 = 20 menit.","08.00 ke 09.00 = 60 menit.","09.00 ke 09.15 = 15 menit. Total 20 + 60 + 15 = 95 menit."]},
+{id:"w08",t:"waktu",s:"OSN",q:"2 jam 45 menit sebelum pukul 13.10 adalah pukul ...",o:["10.25","10.35","11.25","10.65"],st:["Mundur 2 jam: 13.10 → 11.10.","Mundur 45 menit: 11.10 → mundur 10 menit jadi 11.00, lalu mundur 35 menit lagi.","11.00 − 35 menit = 10.25."]},
+{id:"w09",t:"waktu",s:"OMN",q:"1 windu = 8 tahun. 3 windu = ... tahun",o:["24","30","36","12"],st:["3 windu = 3 × 8 tahun.","3 × 8 = 24 tahun."]},
+{id:"w10",t:"waktu",s:"OMN",q:"Jam di gambar menunjukkan pukul ...",o:["07.30","06.30","06.35","07.06"],st:["Jarum panjang (menit) menunjuk angka 6 = 30 menit.","Jarum pendek (jam) ada di antara 7 dan 8, artinya sudah lewat jam 7.","Jadi pukul 07.30."],v:{k:"clock",h:7,m:30},vq:1},
+// ---------- Bangun datar & sudut ----------
+{id:"g01",t:"geo",s:"OMN",q:"Luas persegi dengan sisi 4 cm adalah ...",o:["16 cm²","8 cm²","20 cm²","12 cm²"],st:["Luas persegi = sisi × sisi.","4 × 4 = 16 cm². Lihat gambar: ada 16 kotak kecil."],v:{k:"rect",w:4,h:4}},
+{id:"g02",t:"geo",s:"OMN",q:"Keliling persegi panjang dengan panjang 8 cm dan lebar 5 cm adalah ...",o:["26 cm","40 cm","13 cm","21 cm"],st:["Keliling = jumlah semua sisi di pinggir.","8 + 5 + 8 + 5 = 26 cm.","Ingat: 40 cm²  adalah luasnya, bukan kelilingnya."],v:{k:"rect",w:8,h:5}},
+{id:"g03",t:"geo",s:"OSN",q:"Pada pukul 03.00, besar sudut terkecil antara jarum jam dan jarum menit adalah ...",o:["90°","60°","30°","180°"],st:["Satu putaran penuh = 360°, dibagi 12 angka. Jadi tiap angka = 30°.","Pukul 3: jarum menit di 12, jarum jam di 3. Jaraknya 3 angka.","3 × 30° = 90° (sudut siku-siku)."],v:{k:"clock",h:3,m:0}},
+{id:"g04",t:"geo",s:"OMN",q:"Jika sudut A = 90° dan A + B = 180°, maka sudut B = ...",o:["90°","60°","120°","45°"],st:["B = 180° − A.","B = 180° − 90° = 90°."]},
+{id:"g05",t:"geo",s:"OMN",q:"Banyak rusuk pada kubus adalah ...",o:["12","8","6","24"],st:["Rusuk = garis tempat dua sisi bertemu.","Kubus punya 4 rusuk di atas, 4 di bawah, dan 4 tegak.","4 + 4 + 4 = 12. (8 itu banyak titik sudut, 6 banyak sisi.)"]},
+{id:"g06",t:"geo",s:"OSN",q:"Keliling sebuah persegi 36 cm. Luas persegi itu adalah ...",o:["81 cm²","36 cm²","9 cm²","144 cm²"],st:["Persegi punya 4 sisi sama panjang. Sisi = 36 : 4 = 9 cm.","Luas = 9 × 9 = 81 cm²."],v:{k:"rect",w:9,h:9}},
+{id:"g07",t:"geo",s:"OMN",q:"Dua sudut sebuah segitiga besarnya 50° dan 60°. Besar sudut ketiga adalah ...",o:["70°","80°","110°","90°"],st:["Jumlah ketiga sudut segitiga selalu 180°.","50° + 60° = 110°.","180° − 110° = 70°."]},
+{id:"g08",t:"geo",s:"KANG",q:"Ada berapa persegi pada papan 2 × 2 kotak? (Hitung semua ukuran)",o:["5","4","6","8"],st:["Persegi kecil (1 kotak): ada 4.","Persegi besar (2 × 2): ada 1, yaitu seluruh papan.","4 + 1 = 5."],v:{k:"rect",w:2,h:2}},
+{id:"g09",t:"geo",s:"OSN",q:"Sebuah persegi panjang luasnya 24 cm² dan panjangnya 6 cm. Kelilingnya adalah ...",o:["20 cm","24 cm","10 cm","48 cm"],st:["Cari lebar dulu: lebar = luas : panjang = 24 : 6 = 4 cm.","Keliling = 6 + 4 + 6 + 4 = 20 cm."],v:{k:"rect",w:6,h:4}},
+{id:"g11",t:"geo",s:"OMN",q:"Kawat sepanjang 48 cm dibentuk menjadi sebuah persegi. Panjang sisinya adalah ...",o:["12 cm","24 cm","16 cm","8 cm"],st:["Panjang kawat = keliling persegi = 48 cm.","Persegi punya 4 sisi sama panjang: 48 : 4 = 12 cm."]},
+// ---------- Soal cerita ----------
+{id:"c01",t:"cerita",s:"KANG22",q:"Setiap ulang tahun, Maria mendapat boneka sebanyak umurnya (umur 1 dapat 1, umur 2 dapat 2, dan seterusnya). Berapa boneka yang ia punya sehari setelah ulang tahunnya yang ke-6?",o:["21","20","19","22"],st:["Maria mendapat 1 + 2 + 3 + 4 + 5 + 6 boneka.","Pasangkan: (1 + 6) + (2 + 5) + (3 + 4) = 7 + 7 + 7.","7 × 3 = 21."]},
+{id:"c02",t:"cerita",s:"KANG22",q:"Keluarga kanguru berumur 2, 4, 5, 6, 8 dan 10 tahun. Jumlah umur empat di antaranya 22 tahun. Berapa umur dua yang lain?",o:["5 dan 8","2 dan 8","4 dan 5","6 dan 8"],st:["Jumlah semua umur: 2 + 4 + 5 + 6 + 8 + 10 = 35.","Dua sisanya berjumlah 35 − 22 = 13.","Pasangan yang jumlahnya 13: 5 dan 8."]},
+{id:"c03",t:"cerita",s:"KANG22",q:"Murid duduk berbaris rapi, setiap baris sama banyak. Robert punya 2 teman di kirinya, 3 di kanannya, 2 baris di depannya dan 1 baris di belakangnya. Berapa murid di kelas?",o:["24","18","20","15"],st:["Satu baris: 2 + Robert + 3 = 6 murid.","Banyak baris: 2 di depan + baris Robert + 1 di belakang = 4 baris.","4 × 6 = 24 murid."],v:{k:"dots",r:4,c:6,mark:[2,2]}},
+{id:"c04",t:"cerita",s:"KANG22",q:"Laura makan 2 plum lebih banyak dari Sofi. Bela makan 3 lebih sedikit dari Laura. Clara makan 1 lebih banyak dari Bela dan 3 lebih sedikit dari Alisa. Siapa dua anak yang makan sama banyak?",o:["Clara dan Sofi","Alisa dan Laura","Clara dan Laura","Alisa dan Bela"],st:["Misalkan Sofi makan 5 plum (boleh angka apa saja).","Laura = 5 + 2 = 7. Bela = 7 − 3 = 4. Clara = 4 + 1 = 5. Alisa = 5 + 3 = 8.","Sofi 5 dan Clara 5: sama banyak!"]},
+{id:"c05",t:"cerita",s:"OSN",q:"Harga 1 ekor ayam Rp48.000. Harga 2 ekor ayam sama dengan harga 3 ekor bebek. Pak Hamid membeli 6 ayam dan 2 bebek. Berapa yang harus dibayar?",o:["Rp352.000","Rp384.000","Rp320.000","Rp288.000"],st:["2 ayam = 2 × 48.000 = Rp96.000 = harga 3 bebek.","1 bebek = 96.000 : 3 = Rp32.000.","6 ayam = Rp288.000, 2 bebek = Rp64.000. Total Rp352.000."]},
+{id:"c06",t:"cerita",s:"DTK",q:"Umur Cipto 22 tahun. Budi 4 tahun lebih muda dari Cipto. Amir 3 tahun lebih tua dari Budi. Berapa umur Amir?",o:["21 tahun","25 tahun","19 tahun","18 tahun"],st:["Budi = 22 − 4 = 18 tahun.","Amir = 18 + 3 = 21 tahun."]},
+{id:"c07",t:"cerita",s:"OSN",q:"Juliana punya uang Rp73.000 yang terdiri dari 41 lembar uang Rp2.000-an dan Rp1.000-an. Ada berapa lembar Rp2.000-an?",o:["32","9","41","30"],st:["Bayangkan semua 41 lembar adalah Rp1.000: totalnya Rp41.000.","Masih kurang 73.000 − 41.000 = Rp32.000.","Setiap lembar Rp1.000 yang ditukar jadi Rp2.000 menambah Rp1.000. Jadi perlu 32 lembar Rp2.000."]},
+{id:"c08",t:"cerita",s:"DTK",q:"A + B = 12, B + C = 10, C + D = 16. Berapa A + D?",o:["18","38","22","14"],st:["Perhatikan: (A + B) − (B + C) + (C + D) = A + D. B dan C saling hilang.","12 − 10 + 16 = 18."]},
+{id:"c09",t:"cerita",s:"OSN",q:"Kelereng kakak 3 kali kelereng adik. Jumlah kelereng mereka 48. Berapa kelereng kakak?",o:["36","12","24","45"],st:["Gambarkan: adik 1 kotak, kakak 3 kotak. Totalnya 4 kotak.","4 kotak = 48, jadi 1 kotak = 48 : 4 = 12 (kelereng adik).","Kakak = 3 × 12 = 36."],v:{k:"bars",rows:[["Adik",1],["Kakak",3]],unit:"12"}},
+{id:"c10",t:"cerita",s:"KANG",q:"5 anak saling berjabat tangan. Setiap dua anak berjabat tangan tepat satu kali. Berapa kali jabat tangan terjadi?",o:["10","20","25","5"],st:["Anak 1 berjabat dengan 4 anak lain. Anak 2 dengan 3 anak baru. Anak 3 dengan 2. Anak 4 dengan 1.","4 + 3 + 2 + 1 = 10."]},
+{id:"c11",t:"cerita",s:"OSN",q:"Di kelas 30 siswa, 18 suka matematika, 15 suka IPA, dan 5 tidak suka keduanya. Berapa siswa yang suka keduanya?",o:["8","3","13","10"],st:["Yang suka paling sedikit satu pelajaran: 30 − 5 = 25 siswa.","18 + 15 = 33, lebih dari 25. Kelebihannya karena ada siswa yang terhitung dua kali.","33 − 25 = 8 siswa suka keduanya."]},
+{id:"c12",t:"cerita",s:"OSN",q:"Di kandang ada ayam dan kambing. Jumlah kepala 10 dan jumlah kaki 28. Berapa kambing?",o:["4","6","5","3"],st:["Bayangkan semua 10 hewan adalah ayam: kakinya 10 × 2 = 20.","Kurang 28 − 20 = 8 kaki. Setiap kambing punya 2 kaki lebih banyak dari ayam.","8 : 2 = 4 kambing (dan 6 ayam)."]},
+{id:"c14",t:"cerita",s:"KANG",q:"Siput memanjat dinding setinggi 10 m. Siang hari naik 3 m, malam hari turun 2 m. Pada hari ke berapa siput sampai di atas?",o:["8","10","7","9"],st:["Setiap hari-malam siput naik 3 − 2 = 1 m.","Setelah 7 hari-malam, siput ada di 7 m.","Hari ke-8 siang ia naik 3 m: 7 + 3 = 10 m. Sampai! (Ia tidak turun lagi.)"]},
+{id:"c15",t:"cerita",s:"OMN",q:"Harga 3 pensil Rp6.000. Berapa harga 7 pensil?",o:["Rp14.000","Rp12.000","Rp42.000","Rp21.000"],st:["Harga 1 pensil = 6.000 : 3 = Rp2.000.","7 pensil = 7 × 2.000 = Rp14.000."]},
+// ---------- Logika & teka-teki ----------
+{id:"l01",t:"logika",s:"KANG22",q:"Tiga tim sepak bola masing-masing bertanding satu kali melawan setiap tim lain. Menang 3 poin, seri 1 poin, kalah 0. Berapa total poin yang TIDAK MUNGKIN didapat satu tim?",o:["5","4","2","6"],st:["Setiap tim main 2 kali. Satu pertandingan bisa memberi 0, 1, atau 3 poin.","Gabungan dua pertandingan: 0+0=0, 0+1=1, 1+1=2, 0+3=3, 1+3=4, 3+3=6.","Tidak ada cara mendapat 5 poin."]},
+{id:"l02",t:"logika",s:"KANG",q:"Di laci gelap ada 5 kaus kaki merah dan 5 biru. Paling sedikit berapa kaus kaki harus diambil supaya pasti dapat sepasang yang warnanya sama?",o:["3","2","6","10"],st:["Kemungkinan terburuk: 2 kaus kaki pertama berbeda warna (1 merah, 1 biru).","Kaus kaki ke-3 pasti merah atau biru, jadi pasti cocok dengan salah satunya.","Jawabannya 3."]},
+{id:"l03",t:"logika",s:"IOB",q:"Aku bilangan 2 angka. Jumlah angkaku 9, selisih angkaku 1, dan angka puluhanku lebih besar. Siapa aku?",o:["54","45","63","36"],st:["Dua angka yang jumlahnya 9 dan selisihnya 1: 5 dan 4.","Angka puluhan lebih besar, jadi 5 di depan.","Bilangannya 54."]},
+{id:"l04",t:"logika",s:"KANG",q:"Dalam antrean, Dodi berada di urutan ke-5 dari depan dan ke-8 dari belakang. Ada berapa orang dalam antrean?",o:["12","13","11","14"],st:["Di depan Dodi ada 4 orang, di belakangnya ada 7 orang.","4 + 1 (Dodi) + 7 = 12 orang.","Hati-hati: 5 + 8 = 13 salah karena Dodi terhitung dua kali."],v:{k:"queue",n:12,at:5}},
+{id:"l05",t:"logika",s:"KANG",q:"Halaman buku diberi nomor 1 sampai 20. Berapa kali angka 1 ditulis?",o:["12","11","10","2"],st:["Angka 1 di tempat satuan: 1, 11 → 2 kali.","Angka 1 di tempat puluhan: 10, 11, 12, ..., 19 → 10 kali.","Total 2 + 10 = 12 kali (11 punya dua angka 1)."]},
+{id:"l06",t:"logika",s:"IOB",q:"2 apel sama berat dengan 1 melon. 1 melon sama berat dengan 4 jeruk. 1 apel sama berat dengan berapa jeruk?",o:["2","4","8","1"],st:["2 apel = 1 melon = 4 jeruk.","Jadi 2 apel = 4 jeruk.","Bagi dua: 1 apel = 2 jeruk."]},
+{id:"l07",t:"logika",s:"KANG",q:"Ada berapa bilangan 2 angka yang kedua angkanya sama (seperti 11, 22)?",o:["9","10","11","8"],st:["Daftar: 11, 22, 33, 44, 55, 66, 77, 88, 99.","00 bukan bilangan 2 angka.","Ada 9."]},
+{id:"l08",t:"logika",s:"IOB",q:"Andi, Beni dan Coki memakai baju merah, biru dan hijau (warna berbeda). Beni memakai biru. Andi tidak memakai merah. Coki memakai baju warna ...",o:["merah","biru","hijau","tidak bisa ditentukan"],st:["Beni = biru.","Andi bukan merah dan bukan biru (sudah dipakai Beni), jadi Andi = hijau.","Sisanya untuk Coki: merah."]},
+{id:"l09",t:"logika",s:"KANG",q:"Ada 5 kartu bernomor 1, 2, 3, 4, 5. Ambil dua kartu. Jumlah terbesar yang hasilnya genap adalah ...",o:["8","9","10","7"],st:["Jumlah terbesar 5 + 4 = 9, tapi ganjil.","Ganjil + ganjil = genap. Dua kartu ganjil terbesar: 5 dan 3.","5 + 3 = 8. (10 butuh 5 + 5, padahal kartu 5 hanya satu.)"]},
+{id:"l10",t:"logika",s:"IOB",q:"◯ + ◯ = 10 dan ◯ + △ = 12. Berapa △?",o:["7","5","2","6"],st:["◯ + ◯ = 10, jadi ◯ = 5.","5 + △ = 12.","△ = 12 − 5 = 7."]},
+// ---------- Membaca tabel & diagram ----------
+{id:"d01",t:"data",s:"OMN",p:"kue",q:"Pada hari apa kue paling banyak terjual?",o:["Jumat","Kamis","Selasa","Senin"],st:["Cari angka terbesar di tabel: 40.","40 ada di baris Jumat."],v:{k:"bars",rows:[["Sen",25],["Sel",30],["Rab",20],["Kam",35],["Jum",40]]}},
+{id:"d02",t:"data",s:"OMN",p:"kue",q:"Berapa jumlah kue yang terjual dari Senin sampai Jumat?",o:["150","140","160","40"],st:["25 + 30 + 20 + 35 + 40.","Kelompokkan yang mudah: (25 + 35) + (30 + 20) + 40 = 60 + 50 + 40.","= 150."]},
+{id:"d03",t:"data",s:"OMN",p:"kue",q:"Berapa selisih kue yang terjual hari Kamis dan hari Rabu?",o:["15","10","55","5"],st:["Kamis 35, Rabu 20.","35 − 20 = 15."]},
+{id:"d04",t:"data",s:"OSN",p:"kue",q:"Rata-rata kue terjual per hari adalah ...",o:["30","25","35","150"],st:["Rata-rata = jumlah : banyak hari.","Jumlah = 150, banyak hari = 5.","150 : 5 = 30."]},
+{id:"d05",t:"data",s:"OMN",p:"hobi",q:"Berapa anak yang hobinya renang?",o:["16","4","12","20"],st:["Renang ada 4 bintang.","Setiap bintang = 4 anak, jadi 4 × 4 = 16 anak."]},
+{id:"d06",t:"data",s:"OMN",p:"hobi",q:"Berapa jumlah seluruh anak dalam diagram?",o:["56","14","48","60"],st:["Hitung semua bintang: 5 + 3 + 2 + 4 = 14 bintang.","14 × 4 = 56 anak."]},
+{id:"d07",t:"data",s:"OSN",p:"hobi",q:"Berapa lebih banyak anak yang suka sepak bola daripada menari?",o:["12","3","8","20"],st:["Sepak bola 5 bintang, menari 2 bintang. Selisih 3 bintang.","3 × 4 = 12 anak."]},
+];
+// ================= OMNAS-16 Level 2 =================
+Q.push(
+{id:"o01",t:"hit",s:"OMN",tr:"omnas",q:"2.345 + 1.678 = ...",o:["4.023","3.923","4.013","4.123"],st:["Satuan: 5 + 8 = 13, tulis 3 simpan 1.","Puluhan: 4 + 7 + 1 = 12, tulis 2 simpan 1. Ratusan: 3 + 6 + 1 = 10, tulis 0 simpan 1.","Ribuan: 2 + 1 + 1 = 4. Hasil 4.023."]},
+{id:"o02",t:"hit",s:"OMN",tr:"omnas",q:"1.000 − 456 = ...",o:["544","654","556","644"],st:["Trik: 1.000 − 456 = 999 − 456 + 1.","999 − 456 = 543 (tidak perlu meminjam).","543 + 1 = 544."]},
+{id:"o03",t:"hit",s:"OMN",tr:"omnas",q:"24 × 15 = ...",o:["360","340","350","390"],st:["Pecah 15 menjadi 10 + 5.","24 × 10 = 240 dan 24 × 5 = 120.","240 + 120 = 360."]},
+{id:"o04",t:"hit",s:"OMN",tr:"omnas",q:"432 : 6 = ...",o:["72","62","82","71"],st:["Pecah 432 menjadi 420 + 12.","420 : 6 = 70 dan 12 : 6 = 2.","70 + 2 = 72."]},
+{id:"o05",t:"kpk",s:"OMN",tr:"omnas",q:"KPK dari 6 dan 8 adalah ...",o:["24","48","2","14"],st:["Kelipatan 8: 8, 16, 24, 32 ...","Cek mana yang juga kelipatan 6: 8 tidak, 16 tidak, 24 ya (6 × 4).","KPK = 24."]},
+{id:"o06",t:"kpk",s:"OMN",tr:"omnas",q:"FPB dari 24 dan 36 adalah ...",o:["12","6","4","72"],st:["Faktor 24: 1, 2, 3, 4, 6, 8, 12, 24.","Faktor 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.","Faktor sama yang terbesar: 12."]},
+{id:"o07",t:"nilai",s:"OMN",tr:"omnas",q:"Bilangan romawi XLIV adalah ...",o:["44","46","64","54"],st:["XL: X sebelum L berarti 50 − 10 = 40.","IV = 5 − 1 = 4.","40 + 4 = 44."]},
+{id:"o08",t:"frac",s:"OMN",tr:"omnas",q:"2/3 + 1/6 = ...",o:["5/6","3/9","3/6","1/2"],st:["Samakan penyebut jadi 6: 2/3 = 4/6.","4/6 + 1/6 = 5/6."],v:{k:"fbar",f:[[4,6],[1,6],[5,6]]}},
+{id:"o09",t:"ukur",s:"OMN",tr:"omnas",q:"2 km 300 m + 1 km 900 m = ...",o:["4.200 m","3.200 m","4.100 m","3.120 m"],st:["Ubah ke meter: 2.300 m + 1.900 m.","2.300 + 1.900 = 4.200 m."]},
+{id:"o10",t:"geo",s:"OMN",tr:"omnas",q:"Keliling segitiga sama sisi dengan sisi 7 cm adalah ...",o:["21 cm","14 cm","49 cm","28 cm"],st:["Segitiga sama sisi punya 3 sisi yang sama panjang.","3 × 7 = 21 cm."]},
+{id:"o11",t:"geo",s:"OMN",tr:"omnas",q:"Sudut mana yang termasuk sudut lancip?",o:["45°","90°","120°","180°"],st:["Sudut lancip lebih kecil dari 90°.","90° = siku-siku, lebih dari 90° = tumpul, 180° = lurus.","Jadi 45° adalah sudut lancip."]},
+{id:"o12",t:"nilai",s:"OMN",tr:"omnas",q:"4.567 dibulatkan ke ribuan terdekat menjadi ...",o:["5.000","4.000","4.600","4.500"],st:["Lihat angka ratusan: 5.","5 ≥ 5, jadi ribuan naik: 4 → 5.","Hasilnya 5.000."]},
+{id:"o13",t:"cerita",s:"OMN",tr:"omnas",q:"Pedagang punya 12 kotak telur, setiap kotak berisi 24 telur. Sebanyak 18 telur pecah. Berapa telur yang masih utuh?",o:["270","288","306","258"],st:["Jumlah telur: 12 × 24 = 288.","Kurangi yang pecah: 288 − 18 = 270."]},
+{id:"o14",t:"waktu",s:"OMN",tr:"omnas",q:"Pukul 09.45 ditambah 2 jam 30 menit adalah pukul ...",o:["12.15","11.75","12.45","11.15"],st:["Tambah 2 jam: 09.45 → 11.45.","Tambah 30 menit: 11.45 + 15 menit = 12.00, lalu + 15 menit = 12.15."],v:{k:"clock",h:12,m:15}},
+{id:"o15",t:"frac",s:"OMN",tr:"omnas",q:"0,25 sama dengan pecahan ...",o:["1/4","1/25","2/5","25/10"],st:["0,25 = 25/100.","Sederhanakan (bagi 25): 25/100 = 1/4."]},
+{id:"o16",t:"geo",s:"OMN",tr:"omnas",q:"Berapa banyak sumbu simetri lipat pada persegi?",o:["4","2","1","8"],st:["Persegi bisa dilipat tegak, mendatar, dan di kedua diagonalnya.","Tegak 1 + mendatar 1 + diagonal 2 = 4."]},
+{id:"o17",t:"kpk",s:"OMN",tr:"omnas",q:"Ada berapa bilangan kurang dari 30 yang merupakan kelipatan 4 dan juga kelipatan 6?",o:["2","3","1","4"],st:["Kelipatan 4 dan 6 sekaligus = kelipatan KPK-nya, yaitu 12.","Kelipatan 12 yang kurang dari 30: 12 dan 24.","Ada 2."]},
+{id:"o18",t:"kpk",s:"OMN",tr:"omnas",q:"Faktor prima dari 30 adalah ...",o:["2, 3, 5","1, 2, 3, 5","2, 15","3, 10"],st:["Pohon faktor: 30 = 2 × 15, lalu 15 = 3 × 5.","Faktor primanya 2, 3, 5. (1 bukan bilangan prima.)"]},
+{id:"o19",t:"ukur",s:"OMN",tr:"omnas",q:"1 lusin = 12 buah. 3 lusin ditambah 5 buah = ... buah",o:["41","35","36","17"],st:["3 lusin = 3 × 12 = 36 buah.","36 + 5 = 41 buah."]},
+{id:"o20",t:"pola",s:"OMN",tr:"omnas",q:"5, 10, 20, 35, 55, ... Bilangan berikutnya adalah ...",o:["80","75","70","85"],st:["Selisihnya: +5, +10, +15, +20.","Selisih berikutnya +25.","55 + 25 = 80."]}
+);
+// ================= IOB =================
+Q.push(
+{id:"b01",t:"hit",s:"IOB",tr:"iob",q:"99 × 7 = ...",o:["693","697","703","683"],st:["99 = 100 − 1.","100 × 7 = 700, lalu kurangi 1 × 7 = 7.","700 − 7 = 693."]},
+{id:"b02",t:"hit",s:"IOB",tr:"iob",q:"45 + 46 + 47 + 48 + 49 = ...",o:["235","225","245","230"],st:["Ada 5 bilangan berurutan. Bilangan tengahnya 47.","Jumlahnya = 5 × bilangan tengah = 5 × 47.","5 × 47 = 235."]},
+{id:"b03",t:"pola",s:"IOB",tr:"iob",q:"A B B C C C D D D D ... (setiap huruf ditulis sebanyak urutannya). Huruf ke-25 adalah ...",o:["G","F","H","E"],st:["Hitung posisi terakhir tiap huruf: A di 1, B sampai 3, C sampai 6, D sampai 10, E sampai 15, F sampai 21.","G ditulis 7 kali, dari posisi 22 sampai 28.","Posisi 25 ada di dalam G."]},
+{id:"b04",t:"cerita",s:"IOB",tr:"iob",q:"Umur ibu 30 tahun dan umur anaknya 6 tahun. Berapa tahun lagi umur ibu tepat 3 kali umur anak?",o:["6","4","8","12"],st:["Selisih umur selalu 30 − 6 = 24 tahun.","Kalau ibu = 3 kali anak, selisihnya = 2 kali umur anak. Jadi umur anak saat itu 24 : 2 = 12.","Anak 12 tahun berarti 12 − 6 = 6 tahun lagi. (Cek: ibu 36 = 3 × 12.)"]},
+{id:"b05",t:"logika",s:"IOB",tr:"iob",q:"Ada berapa bilangan dari 1 sampai 50 yang memuat angka 3?",o:["14","15","5","13"],st:["Angka 3 di satuan: 3, 13, 23, 33, 43 → 5 bilangan.","Angka 3 di puluhan: 30 sampai 39 → 10 bilangan.","33 terhitung dua kali, jadi 5 + 10 − 1 = 14."]},
+{id:"b06",t:"logika",s:"IOB",tr:"iob",q:"Memotong sebatang kayu butuh 3 menit setiap potongan. Berapa menit untuk memotong kayu menjadi 5 bagian?",o:["12","15","9","18"],st:["Untuk 5 bagian hanya perlu 4 kali potong (bayangkan garis di antara bagian).","4 × 3 = 12 menit."]},
+{id:"b07",t:"waktu",s:"IOB",tr:"iob",q:"Tanggal 3 bulan ini hari Selasa. Tanggal 24 bulan yang sama adalah hari ...",o:["Selasa","Rabu","Senin","Kamis"],st:["Selisih tanggal: 24 − 3 = 21 hari.","21 = 3 × 7, tepat 3 minggu.","Jadi harinya sama: Selasa."]},
+{id:"b08",t:"logika",s:"IOB",tr:"iob",q:"Angka 1 sampai 9 diisi ke kotak 3 × 3 sehingga setiap baris, kolom dan diagonal berjumlah 15. Angka di kotak tengah adalah ...",o:["5","9","1","3"],st:["Kotak tengah dilewati baris tengah, kolom tengah dan kedua diagonal.","Angka tengah dari 1 sampai 9 adalah 5, dan 15 : 3 = 5.","Contoh: 4 9 2 / 3 5 7 / 8 1 6. Tengahnya 5."]},
+{id:"b09",t:"cerita",s:"IOB",tr:"iob",q:"Ada kelinci dan ayam. Jumlah kepala 20 dan jumlah kaki 56. Berapa kelinci?",o:["8","12","10","6"],st:["Anggap semua ayam: 20 × 2 = 40 kaki.","Kurang 56 − 40 = 16 kaki. Setiap kelinci punya 2 kaki lebih banyak.","16 : 2 = 8 kelinci."]},
+{id:"b10",t:"geo",s:"IOB",tr:"iob",q:"Sebuah kubus dicat seluruh permukaannya, lalu dipotong menjadi 27 kubus kecil (3 × 3 × 3). Berapa kubus kecil yang 3 sisinya bercat?",o:["8","12","6","1"],st:["Kubus kecil yang 3 sisinya bercat ada di pojok kubus besar.","Kubus punya 8 titik sudut (pojok).","Jadi ada 8."]},
+{id:"b11",t:"waktu",s:"IOB",tr:"iob",q:"Jika kemarin hari Minggu, maka lusa adalah hari ...",o:["Rabu","Selasa","Senin","Kamis"],st:["Kemarin Minggu, jadi hari ini Senin.","Lusa = 2 hari setelah hari ini.","Senin → Selasa → Rabu."]},
+{id:"b12",t:"hit",s:"IOB",tr:"iob",q:"1.001 − 999 = ...",o:["2","12","102","1"],st:["999 + 1 = 1.000, lalu + 1 lagi = 1.001.","Jadi selisihnya 2."],v:{k:"line",pts:[999,1000,1001],lab:["+1","+1"]}},
+{id:"b13",t:"logika",s:"IOB",tr:"iob",q:"4 sahabat masing-masing mengirim satu kartu ke setiap sahabat lainnya. Berapa kartu yang dikirim?",o:["12","6","16","8"],st:["Setiap anak mengirim ke 3 anak lain.","4 anak × 3 kartu = 12 kartu. (Beda dengan jabat tangan: kartu A ke B dan B ke A dihitung dua.)"]},
+{id:"b14",t:"pola",s:"IOB",tr:"iob",q:"1, 2, 4, 7, 11, 16, ... Bilangan berikutnya adalah ...",o:["22","21","23","32"],st:["Selisihnya +1, +2, +3, +4, +5.","Berikutnya +6: 16 + 6 = 22."]},
+{id:"b15",t:"hit",s:"IOB",tr:"iob",q:"1 + 3 + 5 + 7 + 9 + 11 = ...",o:["36","30","35","42"],st:["Pasangkan: 1 + 11 = 12, 3 + 9 = 12, 5 + 7 = 12.","3 × 12 = 36.","Fakta keren: jumlah 6 bilangan ganjil pertama = 6 × 6 = 36."]},
+{id:"b16",t:"hit",s:"IOB",tr:"iob",q:"Angka satuan dari 2 × 2 × 2 × 2 × 2 × 2 adalah ...",o:["4","2","6","8"],st:["Kalikan bertahap: 2, 4, 8, 16, 32, 64.","Angka satuan dari 64 adalah 4."]},
+{id:"b17",t:"logika",s:"IOB",tr:"iob",q:"Ada 3 jalan dari rumah ke taman dan 2 jalan dari taman ke sekolah. Ada berapa rute dari rumah ke sekolah lewat taman?",o:["6","5","3","9"],st:["Setiap jalan pertama bisa dipasangkan dengan 2 jalan berikutnya.","3 × 2 = 6 rute."]},
+{id:"b18",t:"logika",s:"IOB",tr:"iob",q:"Berapa banyak huruf A pada kata MATEMATIKA?",o:["3","2","4","5"],st:["Eja satu per satu: M-A-T-E-M-A-T-I-K-A.","A ada di huruf ke-2, ke-6 dan ke-10.","Ada 3 huruf A. Teliti itu penting di IOB!"]},
+{id:"b19",t:"cerita",s:"IOB",tr:"iob",q:"Dua bilangan jumlahnya 20 dan selisihnya 4. Bilangan yang lebih besar adalah ...",o:["12","8","16","10"],st:["Kurangi selisih dulu: 20 − 4 = 16, lalu bagi dua: 8 (bilangan kecil).","Bilangan besar = 8 + 4 = 12. Cek: 12 + 8 = 20, 12 − 8 = 4."]},
+{id:"b20",t:"hit",s:"IOB",tr:"iob",q:"3 × □ − 5 = 16. Nilai □ adalah ...",o:["7","6","8","21"],st:["Mundur: 16 + 5 = 21.","21 : 3 = 7."]},
+{id:"b21",t:"pola",s:"IOB",tr:"iob",q:"Jumlah tiga bilangan berurutan adalah 48. Bilangan terbesar adalah ...",o:["17","16","15","18"],st:["Bilangan tengah = 48 : 3 = 16.","Tiga bilangannya 15, 16, 17.","Terbesar 17."]},
+{id:"b22",t:"logika",s:"IOB",tr:"iob",q:"10 anak duduk melingkar dengan jarak sama, bernomor 1 sampai 10 berurutan. Anak nomor 3 berhadapan dengan anak nomor ...",o:["8","7","9","13"],st:["Yang berhadapan berjarak setengah lingkaran: 10 : 2 = 5 kursi.","3 + 5 = 8."]},
+{id:"b23",t:"frac",s:"IOB",tr:"iob",q:"Setengah dari setengah dari 100 adalah ...",o:["25","50","75","200"],st:["Setengah dari 100 = 50.","Setengah dari 50 = 25."],v:{k:"fbar",f:[[1,2],[1,4]]}},
+{id:"b24",t:"geo",s:"IOB",tr:"iob",q:"Seekor semut berjalan mengelilingi kebun persegi bersisi 5 m sebanyak 3 putaran. Berapa jauh ia berjalan?",o:["60 m","15 m","20 m","75 m"],st:["Satu putaran = keliling = 4 × 5 = 20 m.","3 putaran = 3 × 20 = 60 m."]},
+{id:"b25",t:"geo",s:"IOB",tr:"iob",q:"Ada berapa persegi (semua ukuran) pada papan 3 × 3 kotak?",o:["14","9","10","13"],st:["Ukuran 1 × 1: 9 persegi.","Ukuran 2 × 2: 4 persegi. Ukuran 3 × 3: 1 persegi.","9 + 4 + 1 = 14."],v:{k:"rect",w:3,h:3}},
+{id:"b26",t:"data",s:"IOB",tr:"iob",p:"bus",q:"Berapa menit jarak waktu antara dua bus?",o:["85 menit","75 menit","60 menit","90 menit"],st:["06.15 ke 07.15 = 60 menit, lalu ke 07.40 = 25 menit.","60 + 25 = 85 menit."]},
+{id:"b27",t:"data",s:"IOB",tr:"iob",p:"bus",q:"Jika polanya berlanjut, Bus 5 berangkat pukul ...",o:["11.55","11.45","12.05","11.30"],st:["Jarak antarbus 85 menit = 1 jam 25 menit.","10.30 + 1 jam = 11.30, + 25 menit = 11.55."]},
+{id:"b28",t:"data",s:"IOB",tr:"iob",p:"bus",q:"Rina tiba di halte pukul 08.00. Berapa menit ia menunggu bus berikutnya?",o:["65 menit","20 menit","40 menit","85 menit"],st:["Bus 2 (07.40) sudah lewat. Bus berikutnya Bus 3 pukul 09.05.","08.00 ke 09.00 = 60 menit, + 5 menit = 65 menit."]}
+);
+// ================= OSN SD Matematika (lv 1 = dasar kelas 4, 2 = kelas 5, 3 = kelas 6 / OSN-K & OSN-P) =================
+Object.assign(SOURCES,{
+  SIL:{name:"Silabus Matematika OSN SD (Puspresnas): bilangan, aritmetika, geometri, statistika & pengukuran, kombinatorika",url:"https://pusatprestasinasional.kemdikbud.go.id/uploads/lampiran/SILABUS%20OSN%20SD.pdf"},
+  PED:{name:"Pedoman OSN SD/MI 2024 (Puspresnas): OSN-K 30 soal pilihan ganda, 60 menit, +4/−1/0",url:"https://pusatprestasinasional.kemdikbud.go.id/uploads/lampiran/Pedoman%20OSN%20SD_MI%202024.pdf"},
+  OSNP:{name:"Soal OSN Matematika SD tingkat provinsi dan pembahasannya (tirto.id)",url:"https://tirto.id/soal-osn-matematika-sd-tingkat-provinsi-dan-pembahasannya-gG99"}
+});
+Object.assign(TOPICS,{bulat:"Bilangan bulat (negatif)",rasio:"Perbandingan, persen & kecepatan",stat:"Rata-rata, modus & median",ruang:"Bangun ruang",komb:"Kombinatorika (cara mencacah)",pers:"Persamaan sederhana"});
+Q.push(
+// ---- Dasar (lv1) ----
+{id:"s101",t:"kpk",s:"OSN",tr:"osn",lv:1,q:"Bilangan asli terkecil yang jika dibagi 2, 3 atau 4 selalu bersisa 1 adalah ...",o:["13","12","25","7"],st:["Bilangan yang habis dibagi 2, 3 dan 4 adalah kelipatan KPK-nya. KPK(2, 3, 4) = 12.","Supaya bersisa 1, tambahkan 1: 12 + 1 = 13.","Cek: 13 : 2 = 6 sisa 1, 13 : 3 = 4 sisa 1, 13 : 4 = 3 sisa 1."]},
+{id:"s102",t:"pola",s:"OSN",tr:"osn",lv:1,q:"1 + 2 + 3 + ... + 20 = ...",o:["210","200","220","420"],st:["Pasangkan 1 + 20, 2 + 19, 3 + 18, ... semuanya 21.","Ada 20 bilangan, jadi 10 pasangan.","10 × 21 = 210."]},
+{id:"s103",t:"waktu",s:"OSNP",tr:"osn",lv:1,q:"Hari ini Minggu. Hari apakah 125 hari lagi?",o:["Sabtu","Jumat","Minggu","Senin"],st:["Setiap 7 hari kembali ke hari yang sama.","125 : 7 = 17 sisa 6. Setelah 119 hari kembali Minggu.","Maju 6 hari dari Minggu: Senin, Selasa, Rabu, Kamis, Jumat, Sabtu."]},
+{id:"s104",t:"frac",s:"OSN",tr:"osn",lv:1,q:"3/5 dari 2/3 dari 45 adalah ...",o:["18","30","27","12"],st:["Kerjakan dari belakang: 2/3 dari 45 = 45 : 3 × 2 = 30.","3/5 dari 30 = 30 : 5 × 3 = 18."]},
+{id:"s105",t:"geo",s:"OSN",tr:"osn",lv:1,q:"Keliling persegi panjang 30 cm, panjangnya 2 kali lebarnya. Luasnya adalah ...",o:["50 cm²","30 cm²","200 cm²","45 cm²"],st:["Keliling = 2 × (panjang + lebar), jadi panjang + lebar = 15.","Panjang = 2 lebar, jadi lebar + 2 lebar = 3 lebar = 15. Lebar = 5, panjang = 10.","Luas = 10 × 5 = 50 cm²."],v:{k:"rect",w:10,h:5}},
+{id:"s106",t:"hit",s:"OSN",tr:"osn",lv:1,q:"Angka satuan dari 7 × 7 × 7 × 7 adalah ...",o:["1","7","9","3"],st:["Cukup perhatikan angka satuan saja.","7 × 7 = 49 → satuan 9. 9 × 7 = 63 → satuan 3. 3 × 7 = 21 → satuan 1.","Jadi angka satuannya 1 (7 × 7 × 7 × 7 = 2.401)."]},
+{id:"s107",t:"cerita",s:"OSN",tr:"osn",lv:1,q:"Uang Ani dan Budi jumlahnya Rp50.000. Uang Ani Rp10.000 lebih banyak dari uang Budi. Berapa uang Ani?",o:["Rp30.000","Rp20.000","Rp25.000","Rp40.000"],st:["Kurangi kelebihannya dulu: 50.000 − 10.000 = 40.000. Ini dua bagian yang sama.","Uang Budi = 40.000 : 2 = Rp20.000.","Uang Ani = 20.000 + 10.000 = Rp30.000."],v:{k:"bars",rows:[["Budi",1],["Ani",1]],unit:"20rb"}},
+{id:"s108",t:"komb",s:"SIL",tr:"osn",lv:1,q:"Berapa banyak bilangan 2 angka yang angkanya berbeda dan disusun dari angka 1, 2, 3?",o:["6","9","3","5"],st:["Angka puluhan bisa dipilih 3 cara.","Angka satuan harus berbeda, tinggal 2 cara.","3 × 2 = 6: 12, 13, 21, 23, 31, 32."]},
+{id:"s109",t:"hit",s:"OSN",tr:"osn",lv:1,q:"2.026 − 2.025 + 2.024 − 2.023 + ... + 2 − 1 = ...",o:["1.013","1.012","2.026","1"],st:["Kelompokkan berpasangan: (2.026 − 2.025) + (2.024 − 2.023) + ... + (2 − 1).","Setiap pasangan hasilnya 1.","Ada 2.026 bilangan, jadi 2.026 : 2 = 1.013 pasangan. Hasilnya 1.013."]},
+{id:"s110",t:"nilai",s:"OSN",tr:"osn",lv:1,q:"Bilangan 3 angka terbesar yang habis dibagi 7 adalah ...",o:["994","999","997","987"],st:["Mulai dari bilangan 3 angka terbesar: 999.","999 : 7 = 142 sisa 5.","999 − 5 = 994 (= 7 × 142). 987 juga habis dibagi 7, tapi lebih kecil."]},
+{id:"s111",t:"frac",s:"OSN",tr:"osn",lv:1,q:"Tangki berisi air 3/4 penuh, yaitu 30 liter. Berapa liter isi tangki jika penuh?",o:["40 liter","120 liter","22,5 liter","34 liter"],st:["3/4 bagian = 30 liter, jadi 1/4 bagian = 30 : 3 = 10 liter.","Penuh = 4/4 = 4 × 10 = 40 liter."],v:{k:"fbar",f:[[3,4]]}},
+{id:"s112",t:"geo",s:"SIL",tr:"osn",lv:1,q:"Pada pukul 02.00, besar sudut terkecil antara kedua jarum jam adalah ...",o:["60°","30°","90°","120°"],st:["Jarak antar angka di jam = 360° : 12 = 30°.","Pukul 2: jarum menit di 12, jarum jam di 2. Jaraknya 2 angka.","2 × 30° = 60°."],v:{k:"clock",h:2,m:0}},
+// ---- Menengah, materi kelas 5 (lv2) ----
+{id:"s201",t:"bulat",s:"SIL",tr:"osn",lv:2,kenal:"Bilangan negatif adalah bilangan di bawah nol, misalnya suhu −3°C. Di garis bilangan, letaknya di sebelah kiri 0. Menambah berarti bergerak ke kanan.",q:"−3 + 8 = ...",o:["5","−11","11","−5"],st:["Mulai dari −3 di garis bilangan.","Tambah 8 artinya melompat 8 langkah ke kanan: 3 langkah sampai 0, lalu 5 langkah lagi.","Sampai di 5."],v:{k:"line",pts:[-3,0,5],lab:["+3","+5"]}},
+{id:"s202",t:"bulat",s:"SIL",tr:"osn",lv:2,kenal:"Suhu di bawah nol ditulis dengan tanda minus. −4°C artinya 4 derajat di bawah nol.",q:"Suhu pagi di puncak gunung −4°C. Siang harinya suhu naik 9 derajat. Suhu siang itu adalah ...",o:["5°C","13°C","−13°C","−5°C"],st:["Naik 4 derajat dulu: dari −4 sampai 0.","Masih tersisa 9 − 4 = 5 derajat. Dari 0 naik 5 → 5°C."],v:{k:"line",pts:[-4,0,5],lab:["+4","+5"]}},
+{id:"s203",t:"bulat",s:"SIL",tr:"osn",lv:2,kenal:"Mengurangi berarti bergerak ke kiri di garis bilangan. Kalau melewati 0, hasilnya negatif.",q:"5 − 12 = ...",o:["−7","7","−17","17"],st:["Mulai dari 5, mundur 12 langkah.","5 langkah pertama sampai di 0.","Masih 7 langkah lagi ke kiri: −7."],v:{k:"line",pts:[5,0,-7],lab:["−5","−7"]}},
+{id:"s204",t:"rasio",s:"SIL",tr:"osn",lv:2,kenal:"Perbandingan 2 : 3 artinya setiap Ali punya 2 bagian, Budi punya 3 bagian. Semua bagian sama besar.",q:"Perbandingan kelereng Ali dan Budi 2 : 3. Jumlah kelereng mereka 40. Berapa kelereng Budi?",o:["24","16","15","27"],st:["Jumlah bagian: 2 + 3 = 5 bagian.","1 bagian = 40 : 5 = 8 kelereng.","Budi = 3 bagian = 3 × 8 = 24."],v:{k:"bars",rows:[["Ali",2],["Budi",3]],unit:"8"}},
+{id:"s205",t:"rasio",s:"SIL",tr:"osn",lv:2,kenal:"Kecepatan 60 km/jam artinya dalam 1 jam menempuh 60 km. Jarak = kecepatan × waktu.",q:"Mobil melaju 60 km/jam selama 2,5 jam. Jarak yang ditempuh adalah ...",o:["150 km","120 km","62,5 km","180 km"],st:["2,5 jam = 2 jam + setengah jam.","2 jam: 2 × 60 = 120 km. Setengah jam: 30 km.","120 + 30 = 150 km."]},
+{id:"s206",t:"rasio",s:"SIL",tr:"osn",lv:2,kenal:"Skala 1 : 100.000 artinya 1 cm di peta = 100.000 cm di kenyataan = 1 km.",q:"Pada peta berskala 1 : 100.000, jarak dua kota 5 cm. Jarak sebenarnya adalah ...",o:["5 km","50 km","500 m","0,5 km"],st:["1 cm di peta = 100.000 cm sebenarnya.","100.000 cm = 1.000 m = 1 km.","5 cm di peta = 5 × 1 km = 5 km."]},
+{id:"s207",t:"rasio",s:"SIL",tr:"osn",lv:2,kenal:"Persen artinya per seratus. 25% = 25/100 = 1/4.",q:"25% dari 80 adalah ...",o:["20","25","4","32"],st:["25% = 1/4.","1/4 dari 80 = 80 : 4 = 20."],v:{k:"fbar",f:[[1,4]]}},
+{id:"s208",t:"rasio",s:"SIL",tr:"osn",lv:2,kenal:"Diskon 20% artinya harga dipotong 20 per seratus dari harga awal.",q:"Harga tas Rp50.000 mendapat diskon 20%. Berapa yang harus dibayar?",o:["Rp40.000","Rp10.000","Rp30.000","Rp48.000"],st:["20% dari 50.000 = 20/100 × 50.000 = 10.000 (potongannya).","Bayar = 50.000 − 10.000 = Rp40.000."]},
+{id:"s209",t:"stat",s:"SIL",tr:"osn",lv:2,kenal:"Rata-rata (mean) = jumlah semua data dibagi banyak data.",q:"Rata-rata dari 6, 7, 8, 9, 10 adalah ...",o:["8","7","9","40"],st:["Jumlah: 6 + 7 + 8 + 9 + 10 = 40.","Banyak data: 5.","40 : 5 = 8."]},
+{id:"s210",t:"stat",s:"SIL",tr:"osn",lv:2,kenal:"Modus adalah data yang paling sering muncul.",q:"Modus dari data 3, 5, 5, 6, 7, 5, 8 adalah ...",o:["5","6","8","3"],st:["Hitung kemunculan: 3 (1 kali), 5 (3 kali), 6, 7, 8 (masing-masing 1 kali).","Paling sering: 5."]},
+{id:"s211",t:"stat",s:"SIL",tr:"osn",lv:2,kenal:"Median adalah data yang di tengah setelah data diurutkan dari kecil ke besar.",q:"Median dari data 4, 9, 2, 7, 5 adalah ...",o:["5","7","5,4","2"],st:["Urutkan dulu: 2, 4, 5, 7, 9.","Data di tengah (ke-3 dari 5): 5.","Hati-hati: 5,4 itu rata-ratanya, bukan mediannya."]},
+{id:"s212",t:"ruang",s:"SIL",tr:"osn",lv:2,kenal:"Volume = banyak kubus satuan yang mengisi bangun. Volume kubus = rusuk × rusuk × rusuk.",q:"Volume kubus dengan rusuk 5 cm adalah ...",o:["125 cm³","25 cm³","15 cm³","150 cm³"],st:["Volume kubus = rusuk × rusuk × rusuk.","5 × 5 = 25 (satu lapis), lalu × 5 lapis = 125 cm³."],v:{k:"rect",w:5,h:5}},
+{id:"s213",t:"ruang",s:"SIL",tr:"osn",lv:2,kenal:"Volume balok = panjang × lebar × tinggi.",q:"Volume balok berukuran panjang 6 cm, lebar 4 cm dan tinggi 3 cm adalah ...",o:["72 cm³","13 cm³","24 cm³","48 cm³"],st:["Satu lapis alas: 6 × 4 = 24 kubus kecil.","Ada 3 lapis: 24 × 3 = 72 cm³."],v:{k:"rect",w:6,h:4}},
+{id:"s214",t:"ruang",s:"SIL",tr:"osn",lv:2,kenal:"Jaring-jaring adalah bentuk bangun ruang yang dibuka dan dibentangkan menjadi datar.",q:"Jaring-jaring kubus terdiri dari berapa persegi?",o:["6","4","8","12"],st:["Kubus punya 6 sisi: atas, bawah, depan, belakang, kiri, kanan.","Saat dibuka, setiap sisi menjadi satu persegi. Jadi 6 persegi."]},
+{id:"s215",t:"komb",s:"SIL",tr:"osn",lv:2,kenal:"Aturan perkalian: jika langkah pertama ada a cara dan langkah kedua ada b cara, semuanya ada a × b cara.",q:"Dari 4 anak akan dipilih seorang ketua dan seorang wakil. Ada berapa cara memilih?",o:["12","6","8","16"],st:["Ketua bisa dipilih dari 4 anak.","Wakil dipilih dari 3 anak sisanya.","4 × 3 = 12 cara."]},
+{id:"s216",t:"komb",s:"SIL",tr:"osn",lv:2,q:"Berapa banyak bilangan dari 1 sampai 100 yang habis dibagi 3 atau habis dibagi 5?",o:["47","53","33","20"],st:["Kelipatan 3: 100 : 3 = 33 bilangan. Kelipatan 5: 100 : 5 = 20 bilangan.","Kelipatan 15 (habis dibagi 3 dan 5) terhitung dua kali: 100 : 15 = 6 bilangan.","33 + 20 − 6 = 47."]},
+{id:"s217",t:"pers",s:"SIL",tr:"osn",lv:2,kenal:"Huruf seperti x hanyalah pengganti kotak kosong □. 2x artinya 2 × x.",q:"Jika 2x + 5 = 17, maka x = ...",o:["6","11","8","5"],st:["Mundur: kurangi 5 dari kedua sisi. 2x = 12.","Bagi 2: x = 6.","Cek: 2 × 6 + 5 = 17. Benar!"]},
+{id:"s218",t:"frac",s:"SIL",tr:"osn",lv:2,kenal:"Desimal juga pecahan: 0,25 = 1/4, 0,5 = 1/2, 0,75 = 3/4.",q:"1,25 + 3/4 = ...",o:["2","1,95","2,5","1,5"],st:["Ubah 3/4 ke desimal: 0,75.","1,25 + 0,75 = 2,00 = 2."]},
+{id:"s219",t:"geo",s:"SIL",tr:"osn",lv:2,kenal:"Luas segitiga = alas × tinggi : 2, karena segitiga adalah setengah dari persegi panjang.",q:"Luas segitiga dengan alas 10 cm dan tinggi 6 cm adalah ...",o:["30 cm²","60 cm²","16 cm²","32 cm²"],st:["Persegi panjang 10 × 6 = 60 cm².","Segitiga adalah setengahnya: 60 : 2 = 30 cm²."],v:{k:"rect",w:10,h:6}},
+// ---- Lanjut, materi kelas 6 / OSN-K & OSN-P (lv3) ----
+{id:"s301",t:"geo",s:"SIL",tr:"osn",lv:3,kenal:"Keliling lingkaran = π × diameter. Untuk OSN SD biasanya π = 22/7 (cocok kalau ada angka 7) atau 3,14.",q:"Keliling lingkaran dengan diameter 14 cm adalah ... (π = 22/7)",o:["44 cm","22 cm","88 cm","154 cm"],st:["Keliling = π × d = 22/7 × 14.","14 : 7 = 2, lalu 22 × 2 = 44 cm."]},
+{id:"s302",t:"geo",s:"SIL",tr:"osn",lv:3,kenal:"Luas lingkaran = π × jari-jari × jari-jari. Jari-jari = setengah diameter.",q:"Luas lingkaran dengan jari-jari 7 cm adalah ... (π = 22/7)",o:["154 cm²","44 cm²","22 cm²","308 cm²"],st:["Luas = 22/7 × 7 × 7.","22/7 × 7 = 22, lalu 22 × 7 = 154 cm²."]},
+{id:"s303",t:"geo",s:"OSNP",tr:"osn",lv:3,kenal:"Saat roda berputar satu kali, roda maju sejauh kelilingnya.",q:"Roda sepeda berjari-jari 70 cm menempuh jarak 1,76 km. Berapa kali roda itu berputar? (π = 22/7)",o:["400","500","250","800"],st:["Keliling roda = 2 × 22/7 × 70 = 440 cm.","1,76 km = 176.000 cm.","176.000 : 440 = 400 putaran."]},
+{id:"s304",t:"kpk",s:"OSNP",tr:"osn",lv:3,q:"Bilangan asli terkecil yang harus ditambahkan pada 888 supaya hasilnya habis dibagi 12, 14 dan 18 adalah ...",o:["120","252","36","12"],st:["Habis dibagi 12, 14 dan 18 berarti kelipatan KPK-nya. 12 = 2×2×3, 14 = 2×7, 18 = 2×3×3. KPK = 2×2×3×3×7 = 252.","Kelipatan 252: 252, 504, 756, 1.008. Yang pertama lebih dari 888 adalah 1.008.","1.008 − 888 = 120."]},
+{id:"s305",t:"rasio",s:"OSNP",tr:"osn",lv:3,q:"60% dari 1/3 tabungan Andi adalah Rp1.500.000. Berapa seluruh tabungan Andi?",o:["Rp7.500.000","Rp2.500.000","Rp4.500.000","Rp9.000.000"],st:["60% = 3/5. Jadi 3/5 dari (1/3 tabungan) = 1.500.000.","1/5 dari (1/3 tabungan) = 500.000, jadi 1/3 tabungan = 2.500.000.","Seluruh tabungan = 3 × 2.500.000 = Rp7.500.000."]},
+{id:"s306",t:"komb",s:"SIL",tr:"osn",lv:3,kenal:"Jika ada huruf yang sama, susunan yang hanya menukar huruf kembar itu dianggap sama, jadi harus dibagi.",q:"Berapa banyak susunan huruf berbeda dari kata KATA?",o:["12","24","6","4"],st:["Kalau keempat huruf berbeda, ada 4 × 3 × 2 × 1 = 24 susunan.","Huruf A ada 2. Menukar kedua A tidak menghasilkan susunan baru, jadi setiap susunan terhitung 2 kali.","24 : 2 = 12."]},
+{id:"s307",t:"komb",s:"SIL",tr:"osn",lv:3,q:"10 orang saling berjabat tangan, setiap dua orang tepat satu kali. Banyak jabat tangan adalah ...",o:["45","90","100","50"],st:["Setiap orang berjabat dengan 9 orang lain: 10 × 9 = 90.","Tapi jabat tangan A–B sama dengan B–A, jadi terhitung dua kali.","90 : 2 = 45."]},
+{id:"s308",t:"pola",s:"OSN",tr:"osn",lv:3,q:"3, 7, 11, 15, ... Suku ke-50 adalah ...",o:["199","203","200","197"],st:["Beda tiap suku 4, suku pertama 3.","Dari suku ke-1 ke suku ke-50 ada 49 lompatan.","3 + 49 × 4 = 3 + 196 = 199."]},
+{id:"s309",t:"hit",s:"OSNP",tr:"osn",lv:3,q:"Angka satuan dari 2 pangkat 2026 (2 dikali dirinya sendiri sebanyak 2026 kali) adalah ...",o:["4","2","8","6"],st:["Angka satuan perpangkatan 2 berulang: 2, 4, 8, 6, 2, 4, 8, 6, ... (setiap 4 kali).","2026 : 4 = 506 sisa 2.","Sisa 2 → angka kedua dalam pola: 4."]},
+{id:"s310",t:"stat",s:"OSNP",tr:"osn",lv:3,q:"Rata-rata nilai 5 siswa adalah 80. Seorang siswa baru bernilai 92 bergabung. Rata-rata sekarang adalah ...",o:["82","86","81","84"],st:["Jumlah nilai 5 siswa = 5 × 80 = 400.","Tambah siswa baru: 400 + 92 = 492, banyak siswa 6.","492 : 6 = 82."]},
+{id:"s311",t:"rasio",s:"SIL",tr:"osn",lv:3,kenal:"Perbandingan berbalik nilai: makin banyak pekerja, makin sedikit waktu. Hasil kali pekerja × hari tetap sama.",q:"6 orang dapat menyelesaikan pekerjaan dalam 10 hari. Jika dikerjakan 4 orang, berapa hari selesai?",o:["15 hari","6 hari","12 hari","20 hari"],st:["Total pekerjaan = 6 orang × 10 hari = 60 hari-orang.","Dengan 4 orang: 60 : 4 = 15 hari."]},
+{id:"s312",t:"pers",s:"SIL",tr:"osn",lv:3,q:"Jumlah dua bilangan 50. Bilangan yang satu 4 kali bilangan yang lain. Bilangan yang lebih besar adalah ...",o:["40","10","46","12,5"],st:["Kecil = 1 bagian, besar = 4 bagian. Total 5 bagian = 50.","1 bagian = 10.","Besar = 4 × 10 = 40."],v:{k:"bars",rows:[["Kecil",1],["Besar",4]],unit:"10"}},
+{id:"s313",t:"ruang",s:"SIL",tr:"osn",lv:3,kenal:"Luas permukaan kubus = 6 × luas satu sisi, karena kubus punya 6 sisi persegi.",q:"Volume sebuah kubus 216 cm³. Luas permukaannya adalah ...",o:["216 cm²","36 cm²","144 cm²","256 cm²"],st:["Cari rusuk: bilangan yang dikali 3 kali hasilnya 216. 6 × 6 × 6 = 216, jadi rusuk 6 cm.","Luas satu sisi = 6 × 6 = 36 cm².","Luas permukaan = 6 × 36 = 216 cm²."]},
+{id:"s314",t:"geo",s:"SIL",tr:"osn",lv:3,kenal:"Segi banyak beraturan: semua sisi dan semua sudutnya sama besar. Jumlah sudut dalam segi-n = (n − 2) × 180°.",q:"Besar satu sudut dalam segi enam beraturan adalah ...",o:["120°","60°","108°","135°"],st:["Segi enam bisa dibagi menjadi 6 − 2 = 4 segitiga. Jumlah sudutnya 4 × 180° = 720°.","Ada 6 sudut sama besar: 720° : 6 = 120°."]},
+{id:"s315",t:"cerita",s:"PED",tr:"osn",lv:3,q:"Di OSN-K, jawaban benar +4, salah −1, kosong 0. Dari 30 soal, Dita menjawab 24 soal dan skornya 76. Berapa soal yang dijawab benar?",o:["20","19","24","21"],st:["Misalkan semua 24 jawaban benar: skor 96. Kenyataannya 76, kurang 20.","Setiap jawaban yang berubah dari benar menjadi salah mengurangi skor 4 + 1 = 5.","20 : 5 = 4 salah, jadi benar 24 − 4 = 20. Cek: 20 × 4 − 4 = 76."]},
+{id:"s316",t:"waktu",s:"OSN",tr:"osn",lv:3,q:"17 Agustus 2026 jatuh pada hari Senin. 17 Agustus 2027 jatuh pada hari ...",o:["Selasa","Senin","Rabu","Minggu"],st:["Dari 17 Agustus 2026 ke 17 Agustus 2027 ada 365 hari (Februari 2027 punya 28 hari).","365 : 7 = 52 sisa 1.","Maju 1 hari dari Senin: Selasa."]},
+{id:"s317",t:"frac",s:"OSN",tr:"osn",lv:3,q:"1/2 + 1/6 + 1/12 + 1/20 = ...",o:["4/5","4/40","1/5","5/6"],st:["Trik: 1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4, 1/20 = 1/4 − 1/5.","Jumlahkan: banyak yang saling menghapus, tersisa 1 − 1/5.","1 − 1/5 = 4/5."]}
+);
+// ================= Urutan materi (unit) dan pelajaran lengkap =================
+// Unit 0 = materi kelas 1 sampai kelas 4 semester 1. Setiap latihan menambah satu unit berikutnya.
+const UNITS = [
+ {name:"Materi kelas 1 sampai kelas 4 semester 1",kelas:"Dasar"},
+ {name:"Keliling & luas bangun datar",kelas:"Kelas 4 semester 2"},
+ {name:"Sudut, simetri & segi banyak",kelas:"Kelas 4 semester 2"},
+ {name:"Desimal & persen",kelas:"Kelas 5 semester 1"},
+ {name:"Perbandingan, kecepatan & skala",kelas:"Kelas 5 semester 1"},
+ {name:"Volume & jaring-jaring bangun ruang",kelas:"Kelas 5 semester 2"},
+ {name:"Kombinatorika (cara mencacah)",kelas:"Materi olimpiade"},
+ {name:"Bilangan bulat negatif & KPK tiga bilangan",kelas:"Kelas 6 semester 1"},
+ {name:"Lingkaran",kelas:"Kelas 6 semester 1"},
+ {name:"Rata-rata, modus & median",kelas:"Kelas 6 semester 2"},
+ {name:"Luas permukaan bangun ruang",kelas:"Kelas 6 semester 2"},
+ {name:"Persamaan sederhana & pangkat",kelas:"Materi olimpiade kelas 6"}
+];
+const UNIT_OF = {};
+[[1,"g01 g02 g06 g08 g09 g11 o10 b24 b25 s105 s219"],[2,"g03 g04 g07 o11 o16 s112"],[3,"s218 s207 s208 s305 s317"],[4,"s204 s205 s206 s311"],
+ [5,"g05 b10 s212 s213 s214"],[6,"s108 s215 s216 s306 s307"],[7,"s201 s202 s203 s304"],[8,"s301 s302 s303 s314"],[9,"s209 s210 s211 s310 d04"],[10,"s313"],[11,"s217 s312 s309"]]
+ .forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u));
+// Pelajaran lengkap: konsep, gambar, contoh yang dikerjakan, tips.
+const LESSONS = {
+1:{intro:"Keliling adalah panjang pinggiran sebuah bangun, seperti pagar yang mengelilingi kebun. Luas adalah banyaknya kotak satuan yang menutupi bagian dalamnya, seperti ubin di lantai.",
+ v:{k:"rect",w:5,h:3},cap:"Persegi panjang 5 cm × 3 cm: pinggirannya 16 cm, isinya 15 kotak.",
+ rules:["Keliling persegi = 4 × sisi","Luas persegi = sisi × sisi","Keliling persegi panjang = 2 × (panjang + lebar)","Luas persegi panjang = panjang × lebar","Luas segitiga = alas × tinggi : 2 (setengah persegi panjang)"],
+ ex:[{q:"Persegi panjang 5 cm × 3 cm. Berapa keliling dan luasnya?",s:["Keliling: jalan mengelilingi pinggir. 5 + 3 + 5 + 3 = 16 cm.","Luas: hitung kotaknya. 3 baris × 5 kotak = 15 cm²."]},
+     {q:"Keliling persegi 20 cm. Berapa luasnya?",s:["Persegi punya 4 sisi sama. Sisi = 20 : 4 = 5 cm.","Luas = 5 × 5 = 25 cm²."]}],
+ tip:"Keliling satuannya cm, luas satuannya cm² (kotak). Jangan tertukar!"},
+2:{intro:"Sudut adalah bukaan antara dua garis. Satuannya derajat (°). Satu putaran penuh = 360°.",
+ v:{k:"clock",h:3,m:0},cap:"Pukul 3: jarum membentuk sudut siku-siku 90°.",
+ rules:["Sudut lancip: kurang dari 90°","Sudut siku-siku: tepat 90°","Sudut tumpul: lebih dari 90° tapi kurang dari 180°","Sudut lurus: 180°","Jumlah sudut segitiga = 180°, segi empat = 360°","Simetri lipat: garis lipat yang membuat dua bagian sama persis"],
+ ex:[{q:"Dua sudut segitiga 40° dan 75°. Berapa sudut ketiga?",s:["Jumlah sudut segitiga selalu 180°.","40 + 75 = 115.","180 − 115 = 65°."]},
+     {q:"Berapa sudut jarum jam pukul 4.00?",s:["Antara dua angka di jam = 360° : 12 = 30°.","Pukul 4: jarum jam di 4, jarum menit di 12. Jaraknya 4 angka.","4 × 30° = 120° (sudut tumpul)."]}],
+ tip:"Di jam, setiap angka berjarak 30°. Ini sering keluar di olimpiade!"},
+3:{intro:"Desimal dan persen adalah cara lain menulis pecahan. Desimal memakai koma (0,5), persen artinya per seratus (50%).",
+ v:{k:"fbar",f:[[1,2],[1,4],[3,4]]},cap:"1/2 = 0,5 = 50%. 1/4 = 0,25 = 25%. 3/4 = 0,75 = 75%.",
+ rules:["0,1 = 1/10 dan 0,01 = 1/100","Persen: 25% = 25/100 = 1/4","Mencari a% dari b: a/100 × b","Diskon 20%: bayar 100% − 20% = 80% dari harga"],
+ ex:[{q:"Berapa 30% dari 200?",s:["30% = 30/100.","30/100 × 200 = 30 × 2 = 60."]},
+     {q:"0,75 + 1/4 = ?",s:["Ubah ke bentuk yang sama: 1/4 = 0,25.","0,75 + 0,25 = 1,00 = 1."]}],
+ tip:"Hafalkan pasangan ini: 1/2 = 50%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%, 1/10 = 10%."},
+4:{intro:"Perbandingan menunjukkan berapa bagian yang dimiliki masing-masing. Kecepatan menunjukkan jarak yang ditempuh setiap jam. Skala membandingkan ukuran di peta dengan ukuran sebenarnya.",
+ v:{k:"bars",rows:[["Ani",2],["Budi",3]],unit:"?"},cap:"Perbandingan 2 : 3: Ani 2 kotak, Budi 3 kotak, semua kotak sama besar.",
+ rules:["Perbandingan: cari nilai 1 bagian dulu = jumlah : banyak bagian","Jarak = kecepatan × waktu","Kecepatan = jarak : waktu","Skala 1 : 100.000 artinya 1 cm di peta = 1 km sebenarnya","Berbalik nilai: pekerja × hari selalu tetap"],
+ ex:[{q:"Uang Ani : Budi = 2 : 3, jumlahnya Rp50.000. Uang Budi?",s:["Banyak bagian 2 + 3 = 5.","1 bagian = 50.000 : 5 = 10.000.","Budi = 3 × 10.000 = Rp30.000."]},
+     {q:"Sepeda melaju 12 km/jam selama 3 jam. Jaraknya?",s:["Setiap jam 12 km.","3 jam: 3 × 12 = 36 km."]}],
+ tip:"Untuk perbandingan, selalu gambar kotak-kotak dulu. Soalnya jadi mudah!"},
+5:{intro:"Bangun ruang punya panjang, lebar dan tinggi. Volume adalah banyaknya kubus kecil yang bisa mengisinya. Jaring-jaring adalah bangun ruang yang dibuka menjadi datar.",
+ v:{k:"rect",w:4,h:3},cap:"Alas balok 4 × 3 = 12 kubus. Kalau tingginya 2 lapis, volumenya 24.",
+ rules:["Volume kubus = rusuk × rusuk × rusuk","Volume balok = panjang × lebar × tinggi","Kubus: 6 sisi, 12 rusuk, 8 titik sudut","Jaring-jaring kubus terdiri dari 6 persegi"],
+ ex:[{q:"Balok 5 cm × 4 cm × 2 cm. Volumenya?",s:["Satu lapis alas: 5 × 4 = 20 kubus.","Ada 2 lapis: 20 × 2 = 40 cm³."]},
+     {q:"Kubus rusuk 3 cm. Volumenya?",s:["3 × 3 = 9 kubus dalam satu lapis.","3 lapis: 9 × 3 = 27 cm³."]}],
+ tip:"Volume satuannya cm³ (kubus kecil). Bayangkan menyusun lapisan demi lapisan."},
+6:{intro:"Kombinatorika adalah cara pintar menghitung banyaknya kemungkinan tanpa harus menulis semuanya satu per satu.",
+ v:{k:"dots",r:3,c:2},cap:"3 baju × 2 celana = 6 pasangan pakaian.",
+ rules:["Aturan perkalian: langkah 1 ada a cara, langkah 2 ada b cara → a × b cara","Jabat tangan n orang = n × (n − 1) : 2","Kalau urutan tidak penting, bagi dengan banyak urutan yang sama"],
+ ex:[{q:"3 baju dan 2 celana. Berapa pasangan pakaian?",s:["Pilih baju: 3 cara. Untuk setiap baju, pilih celana: 2 cara.","3 × 2 = 6 pasangan."]},
+     {q:"6 anak saling berjabat tangan sekali. Berapa jabat tangan?",s:["Setiap anak berjabat dengan 5 anak lain: 6 × 5 = 30.","Setiap jabat tangan terhitung 2 kali (A–B dan B–A), jadi 30 : 2 = 15."]}],
+ tip:"Kalau bingung, coba dengan angka kecil dulu dan daftar semuanya. Lalu cari polanya."},
+7:{intro:"Bilangan negatif adalah bilangan di bawah nol, misalnya suhu −5°C di kutub atau kedalaman −10 m di bawah laut. Di garis bilangan letaknya di kiri nol.",
+ v:{k:"line",pts:[-4,0,3],lab:["+4","+3"]},cap:"Dari −4, maju 7 langkah: 4 langkah sampai 0, lalu 3 langkah lagi. Hasilnya 3.",
+ rules:["Menambah = bergerak ke kanan","Mengurangi = bergerak ke kiri","Makin ke kiri makin kecil: −10 lebih kecil dari −2","KPK tiga bilangan: kalikan faktor prima dengan pangkat tertinggi"],
+ ex:[{q:"−6 + 10 = ?",s:["Mulai di −6. Maju 6 langkah sampai 0.","Sisa 4 langkah: hasilnya 4."]},
+     {q:"3 − 8 = ?",s:["Mulai di 3, mundur 3 langkah sampai 0.","Masih mundur 5 langkah lagi: −5."]}],
+ tip:"Selalu gambar garis bilangan dengan 0 di tengah. Lalu melompat!"},
+8:{intro:"Lingkaran adalah bangun yang semua titik pinggirnya berjarak sama dari titik pusat. Jarak itu disebut jari-jari (r). Diameter (d) = 2 × jari-jari.",
+ v:{k:"clock",h:12,m:15},cap:"Jarum jam berputar membentuk lingkaran. Panjang jarumnya seperti jari-jari.",
+ rules:["Diameter = 2 × jari-jari","Keliling = π × d","Luas = π × r × r","π = 22/7 (pakai kalau ada angka 7) atau 3,14","Satu putaran roda = maju sejauh kelilingnya"],
+ ex:[{q:"Keliling lingkaran berdiameter 21 cm? (π = 22/7)",s:["Keliling = 22/7 × 21.","21 : 7 = 3, lalu 22 × 3 = 66 cm."]},
+     {q:"Luas lingkaran berjari-jari 14 cm? (π = 22/7)",s:["Luas = 22/7 × 14 × 14.","14 : 7 = 2, jadi 22 × 2 × 14 = 616 cm²."]}],
+ tip:"Coret angka 7 dengan pembagi 7 dulu, baru kalikan. Hitungan jadi ringan."},
+9:{intro:"Rata-rata, modus dan median adalah cara meringkas sekumpulan data, misalnya nilai ulangan satu kelas.",
+ v:{k:"bars",rows:[["Ani",8],["Budi",6],["Cici",7]]},cap:"Nilai 8, 6, 7. Rata-ratanya (8 + 6 + 7) : 3 = 7.",
+ rules:["Rata-rata = jumlah data : banyak data","Modus = data yang paling sering muncul","Median = data di tengah setelah diurutkan","Kalau banyak data genap, median = rata-rata dua data tengah"],
+ ex:[{q:"Data: 5, 8, 5, 9, 3. Cari rata-rata, modus dan median.",s:["Rata-rata: 5 + 8 + 5 + 9 + 3 = 30, lalu 30 : 5 = 6.","Modus: 5 muncul dua kali, jadi modusnya 5.","Median: urutkan 3, 5, 5, 8, 9. Data tengah: 5."]},
+     {q:"Rata-rata 4 anak 70. Satu anak baru bernilai 80 masuk. Rata-rata baru?",s:["Jumlah lama = 4 × 70 = 280.","Jumlah baru = 280 + 80 = 360, banyak anak 5.","360 : 5 = 72."]}],
+ tip:"Untuk median, jangan lupa mengurutkan data dulu!"},
+10:{intro:"Luas permukaan adalah jumlah luas semua sisi bangun ruang, seperti banyaknya kertas kado untuk membungkus kotak.",
+ v:{k:"rect",w:3,h:3},cap:"Satu sisi kubus rusuk 3 cm luasnya 9 cm². Kubus punya 6 sisi.",
+ rules:["Luas permukaan kubus = 6 × sisi × sisi","Luas permukaan balok = 2 × (p×l + p×t + l×t)","Dari volume kubus, cari rusuknya dulu: bilangan yang dikali tiga kali"],
+ ex:[{q:"Kubus rusuk 4 cm. Luas permukaannya?",s:["Satu sisi: 4 × 4 = 16 cm².","6 sisi: 6 × 16 = 96 cm²."]},
+     {q:"Balok 5 × 3 × 2 cm. Luas permukaannya?",s:["Atas-bawah: 2 × (5 × 3) = 30. Depan-belakang: 2 × (5 × 2) = 20. Kiri-kanan: 2 × (3 × 2) = 12.","30 + 20 + 12 = 62 cm²."]}],
+ tip:"Bayangkan membuka kotaknya menjadi jaring-jaring, lalu jumlahkan semua persegi panjangnya."},
+11:{intro:"Persamaan adalah kalimat matematika dengan tanda sama dengan, dan ada bilangan yang belum diketahui. Bilangan itu ditulis dengan huruf seperti x, sama saja seperti kotak □.",
+ v:{k:"line",pts:[17,12,6],lab:["−5",": 2"]},cap:"2x + 5 = 17: kerjakan mundur. 17 − 5 = 12, lalu 12 : 2 = 6.",
+ rules:["Kerjakan mundur dan balik operasinya: tambah ↔ kurang, kali ↔ bagi","Selalu cek jawaban dengan memasukkannya kembali","Pangkat: 2³ = 2 × 2 × 2 = 8","Angka satuan perpangkatan selalu berulang (pola)"],
+ ex:[{q:"3x − 4 = 11. Berapa x?",s:["Balik −4 menjadi +4: 3x = 15.","Balik ×3 menjadi :3: x = 5.","Cek: 3 × 5 − 4 = 11. Benar!"]},
+     {q:"Angka satuan 3 pangkat 10?",s:["Satuan 3, 9, 7, 1, lalu berulang (setiap 4).","10 : 4 = 2 sisa 2. Sisa 2 → angka kedua: 9."]}],
+ tip:"Huruf x tidak menakutkan. Anggap saja kotak kosong yang harus diisi!"}
+};
+// Cerita pembuka dan soal "Coba kamu!" untuk setiap pelajaran
+[[1,"Pak Tani punya kebun sayur berbentuk persegi panjang. Ia ingin memasang pagar di pinggirnya supaya ayam tidak masuk, dan ingin tahu berapa banyak bibit yang bisa ditanam di dalamnya. Pagar di pinggir itu disebut KELILING, dan petak tanah di dalamnya disebut LUAS. Yuk kita bantu Pak Tani!",{q:"Kebun 6 m × 2 m. Berapa luasnya?",o:["12 m²","16 m²","8 m²","14 m²"],e:"Luas = 6 × 2 = 12 m². (16 m itu kelilingnya.)"}],
+ [2,"Coba buka pintu kamarmu pelan-pelan. Makin lebar pintunya terbuka, makin besar SUDUT yang terbentuk antara pintu dan dinding. Pintu yang terbuka tegak lurus membentuk sudut siku-siku, seperti pojok buku.",{q:"Sudut 120° termasuk sudut ...",o:["tumpul","lancip","siku-siku","lurus"],e:"120° lebih dari 90° dan kurang dari 180°, jadi tumpul."}],
+ [3,"Di supermarket ada tulisan DISKON 50%! Artinya harga dipotong setengah. Dan di timbangan, berat apel tertulis 0,5 kg, artinya setengah kilogram. Ternyata 50%, 0,5 dan 1/2 itu sama-sama 'setengah'. Mereka seperti satu anak dengan tiga nama panggilan!",{q:"50% dari 60 adalah ...",o:["30","50","10","120"],e:"50% = setengah. Setengah dari 60 = 30."}],
+ [4,"Ibu membuat sirup: 1 gelas sirup dicampur 4 gelas air. Kalau mau membuat lebih banyak, sirup dan airnya harus naik bersama-sama supaya rasanya tetap sama. Itulah PERBANDINGAN 1 : 4. Hal yang sama dipakai untuk menghitung kecepatan mobil dan jarak di peta.",{q:"Mobil melaju 50 km/jam selama 2 jam. Jaraknya ...",o:["100 km","52 km","25 km","150 km"],e:"Jarak = 50 × 2 = 100 km."}],
+ [5,"Kamu punya kotak sepatu dan banyak dadu kecil. Berapa dadu yang muat di dalam kotak? Itulah VOLUME! Kita tidak perlu memasukkan satu per satu: cukup hitung satu lapis di dasar, lalu kalikan dengan banyak lapisnya.",{q:"Kotak 3 × 2 × 2 kubus. Berapa kubus yang muat?",o:["12","7","6","10"],e:"Satu lapis 3 × 2 = 6, ada 2 lapis: 12."}],
+ [6,"Kamu mau beli es krim. Ada 3 rasa (cokelat, stroberi, vanila) dan 2 jenis wadah (cone dan cup). Ada berapa pilihan es krim berbeda? Daripada menghitung satu per satu, ada trik cepat: KALIKAN!",{q:"4 rasa jus dan 2 ukuran gelas. Berapa pilihan?",o:["8","6","4","16"],e:"4 × 2 = 8 pilihan."}],
+ [7,"Di kulkas ada freezer. Suhunya sangat dingin, di bawah nol derajat, misalnya −5°C. Tanda minus artinya 'di bawah nol'. Seperti lift gedung: lantai 3 di atas tanah, lantai −2 adalah basement di bawah tanah.",{q:"Lift di lantai −2 naik 5 lantai. Sekarang di lantai ...",o:["3","−7","7","−3"],e:"Dari −2 naik 2 sampai 0, lalu 3 lagi: lantai 3."}],
+ [8,"Lihat roda sepedamu. Kalau roda berputar satu kali penuh, sepedamu maju sejauh pinggiran roda itu. Pinggiran lingkaran disebut KELILING, dan ada bilangan ajaib π (pi) yang membantu menghitungnya.",{q:"Diameter roda 7 cm. Kelilingnya? (π = 22/7)",o:["22 cm","44 cm","14 cm","154 cm"],e:"22/7 × 7 = 22 cm."}],
+ [9,"Tiga sahabat menabung: Ani Rp4.000, Budi Rp6.000, Cici Rp5.000. Kalau tabungan mereka dikumpulkan lalu dibagi sama rata, setiap anak dapat berapa? Itulah RATA-RATA: menyamaratakan supaya adil.",{q:"Rata-rata dari 4, 6 dan 5 adalah ...",o:["5","15","6","4"],e:"(4 + 6 + 5) : 3 = 15 : 3 = 5."}],
+ [10,"Kamu ingin membungkus kado berbentuk kotak dengan kertas kado. Berapa banyak kertas yang dibutuhkan? Kertas harus menutupi SEMUA sisi kotak. Jumlah luas semua sisi itu disebut LUAS PERMUKAAN.",{q:"Kubus rusuk 2 cm. Luas permukaannya ...",o:["24 cm²","8 cm²","4 cm²","12 cm²"],e:"Satu sisi 2 × 2 = 4, enam sisi: 6 × 4 = 24 cm²."}],
+ [11,"Ada permainan tebak angka: 'Aku memikirkan sebuah bilangan. Aku kalikan 2, lalu tambah 3, hasilnya 11. Bilangan berapa?' Cara memecahkannya: berjalan MUNDUR seperti detektif yang menelusuri jejak!",{q:"x + 7 = 12. Berapa x?",o:["5","19","7","12"],e:"Mundur: 12 − 7 = 5."}]
+].forEach(([u,story,cek])=>{LESSONS[u].story=story;LESSONS[u].cek=cek});
+
+</script>
+<script>
+{
+const KEY='mat-olymp-v1',PKEY='mat-olymp-state-v1',SKEY='mat-olymp-sound';
+const app=document.getElementById('app');
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let store={attempts:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.attempts))store=s}catch(e){}
+// IndexedDB mirror: a second copy in the browser, used if localStorage is empty or blocked
+let idb=null;const idbP=new Promise(res=>{try{const r=indexedDB.open('mat-olymp',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>{idb=r.result;res(idb)};r.onerror=()=>res(null)}catch(e){res(null)}});
+const idbPut=(k,v)=>{idbP.then(d=>{if(!d)return;try{d.transaction('kv','readwrite').objectStore('kv').put(v,k)}catch(e){}})};
+const idbGet=k=>idbP.then(d=>d?new Promise(res=>{try{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)}catch(e){res(null)}}):null);
+const saveLocal=()=>{const v=JSON.stringify(store);try{localStorage.setItem(KEY,v)}catch(e){}idbPut(KEY,v)};
+let askedPersist=false;const askPersist=()=>{if(askedPersist)return;askedPersist=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}};
+let loading=!!window.claude,acct='wait';
+const storageOK=(()=>{try{localStorage.setItem('mat-t','1');const ok=localStorage.getItem('mat-t')==='1';localStorage.removeItem('mat-t');return ok}catch(e){return false}})();
+let sound=true;try{sound=localStorage.getItem(SKEY)!=='0'}catch(e){}
+let db=null,uid=null;
+const setSync=t=>document.getElementById('sync').textContent=t;
+setSync('Hasil tersimpan di perangkat ini.');
+
+// ---------- pictures ----------
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffd84d':'rgba(128,128,128,.35)'}" stroke="${on?'#c9a514':'none'}" stroke-width="1.2"/></svg>`;
+const ROBI=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="22" ry="4" fill="rgba(0,0,0,.15)"/>
+ <line x1="40" y1="14" x2="40" y2="5" stroke="#5a6390" stroke-width="3"/><circle cx="40" cy="5" r="4" fill="#ff8a3d"/>
+ <rect x="10" y="14" width="60" height="46" rx="16" fill="#ffd84d" stroke="#c9a514" stroke-width="3"/>
+ <rect x="4" y="30" width="8" height="16" rx="4" fill="#ff8a3d"/><rect x="68" y="30" width="8" height="16" rx="4" fill="#ff8a3d"/>
+ <rect x="18" y="22" width="44" height="30" rx="10" fill="#18204a"/>
+ ${mood==='sad'?'<path d="M24 34q5-4 10 0M46 34q5-4 10 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M33 46q7-4 14 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   mood==='happy'?'<path d="M24 36q5-7 10 0M46 36q5-7 10 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31 42q9 8 18 0" stroke="#7ef0c5" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   '<rect x="25" y="30" width="8" height="10" rx="3" fill="#7ef0c5"/><rect x="47" y="30" width="8" height="10" rx="3" fill="#7ef0c5"/><path d="M34 45h12" stroke="#7ef0c5" stroke-width="3" stroke-linecap="round"/>'}
+ <rect x="26" y="60" width="28" height="10" rx="4" fill="#3d6ff0"/><text x="40" y="68.5" font-size="9" text-anchor="middle" fill="#fff" font-family="Baloo 2,sans-serif" font-weight="800">+−×÷</text></svg>`;
+const robi=(mood,text)=>`<div class="robi">${ROBI(mood)}<div class="bubble">${text}</div></div>`;
+const LOCK='<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
+const SPK=on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${on?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`;
+
+// ---------- drawings for the explanations ----------
+const C={ink:'currentColor',o:'#ff8a3d',b:'#3d6ff0',g:'#1fa774',y:'#ffd84d',l:'rgba(128,140,190,.35)'};
+const num=n=>Number(n).toLocaleString('id-ID');
+const VIZ={
+ dots({r,c,hl,mark}){const s=Math.min(30,380/c),W=c*s+10,H=r*s+10;let o='',i=0;
+  for(let y=0;y<r;y++)for(let x=0;x<c;x++){const k=y*c+x,isM=mark&&mark[0]===y&&mark[1]===x;
+   const f=isM?C.o:hl!=null?(k<hl?C.o:C.l):C.b;o+=`<circle class="pp" style="animation-delay:${(i++)*25}ms" cx="${5+x*s+s/2}" cy="${5+y*s+s/2}" r="${s*.36}" fill="${f}"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" style="max-width:${W*1.2}px">${o}</svg>`},
+ fbar({f}){const W=360,h=30,g=14;let o='';f.forEach(([n,d],i)=>{const y=i*(h+g),w=280/d;
+  for(let k=0;k<d;k++)o+=`<rect x="${k*w}" y="${y}" width="${w}" height="${h}" fill="${k<n?(i%2?C.b:C.o):'transparent'}" stroke="${C.ink}" stroke-opacity=".5" class="${k<n?'grow':''}" style="animation-delay:${i*250}ms"/>`;
+  o+=`<text x="${292}" y="${y+21}" font-size="20" font-weight="800" fill="currentColor">${n}/${d}</text>`});
+  return `<svg viewBox="-2 -2 ${W} ${f.length*(h+g)}">${o}</svg>`},
+ clock({h,m}){const a=t=>t*Math.PI/180,R=70;let o=`<circle cx="80" cy="80" r="${R}" fill="#fff" stroke="${C.b}" stroke-width="5"/>`;
+  for(let i=1;i<=12;i++)o+=`<text x="${80+56*Math.sin(a(i*30))}" y="${86-56*Math.cos(a(i*30))}" font-size="15" font-weight="800" text-anchor="middle" fill="#18204a">${i}</text>`;
+  const ha=a((h%12)*30+m/2),ma=a(m*6);
+  o+=`<line class="draw" x1="80" y1="80" x2="${80+36*Math.sin(ha)}" y2="${80-36*Math.cos(ha)}" stroke="${C.o}" stroke-width="7" stroke-linecap="round"/>
+   <line class="draw" x1="80" y1="80" x2="${80+54*Math.sin(ma)}" y2="${80-54*Math.cos(ma)}" stroke="${C.b}" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="#18204a"/>`;
+  return `<svg viewBox="0 0 160 160" style="max-width:200px">${o}</svg>`},
+ rect({w,h}){const s=Math.min(32,300/w,220/h),W=w*s,H=h*s;let o='',i=0;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++)o+=`<rect class="pp" style="animation-delay:${(i++)*20}ms" x="${50+x*s}" y="${6+y*s}" width="${s-2}" height="${s-2}" rx="3" fill="${(x+y)%2?C.y:'#ffe9a0'}"/>`;
+  o+=`<text x="${50+W/2}" y="${H+28}" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${w} cm</text>
+   <text x="44" y="${6+H/2}" text-anchor="end" font-size="16" font-weight="800" fill="currentColor" dominant-baseline="middle">${h} cm</text>`;
+  return `<svg viewBox="0 0 ${W+70} ${H+38}" style="max-width:${Math.max(220,W+80)}px">${o}</svg>`},
+ line({pts,lab}){const lo=Math.min(...pts),hi=Math.max(...pts),W=380,L=100,X=v=>30+(hi===lo?160:(v-lo)/(hi-lo)*320);let o=`<line x1="10" y1="${L}" x2="${W-10}" y2="${L}" stroke="currentColor" stroke-width="3"/>`;
+  pts.forEach((v,i)=>{o+=`<circle class="pp" style="animation-delay:${i*400}ms" cx="${X(v)}" cy="${L}" r="7" fill="${i?C.o:C.b}"/><text x="${X(v)}" y="${L+(i%2?42:24)}" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${num(v)}</text>`;
+   if(i){const a=X(pts[i-1]),b=X(v),m=(a+b)/2,up=v<pts[i-1]?72:52;o+=`<path class="draw" style="animation-delay:${i*400}ms" d="M${a},${L-6} Q${m},${L-6-up*2} ${b},${L-6}" fill="none" stroke="${i%2?C.o:C.b}" stroke-width="3"/>
+    <text x="${m}" y="${L-12-up}" text-anchor="middle" font-size="15" font-weight="800" fill="${i%2?C.o:C.b}">${esc(lab[i-1]||'')}</text>`}});
+  return `<svg viewBox="0 0 ${W} 148">${o}</svg>`},
+ bars({rows,unit}){let o='';const max=Math.max(...rows.map(r=>r[1]));
+  rows.forEach(([l,v],i)=>{const y=i*40;o+=`<text x="0" y="${y+24}" font-size="15" font-weight="800" fill="currentColor">${esc(l)}</text>`;
+   if(unit){for(let k=0;k<v;k++)o+=`<rect class="grow" style="animation-delay:${(i*3+k)*200}ms" x="${60+k*72}" y="${y+4}" width="68" height="28" rx="6" fill="${i?C.o:C.b}"/><text x="${94+k*72}" y="${y+24}" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">${esc(unit)}</text>`}
+   else{const w=v/max*250;o+=`<rect class="grow" style="animation-delay:${i*120}ms" x="60" y="${y+4}" width="${w}" height="28" rx="6" fill="${v===max?C.o:C.b}"/><text x="${66+w}" y="${y+24}" font-size="15" font-weight="800" fill="currentColor">${v}</text>`}});
+  return `<svg viewBox="0 0 ${unit?60+72*Math.max(...rows.map(r=>r[1])):360} ${rows.length*40}">${o}</svg>`},
+ queue({n,at}){const s=30;let o=`<text x="0" y="14" font-size="13" font-weight="800" fill="currentColor">depan</text><text x="${n*s}" y="14" font-size="13" font-weight="800" fill="currentColor" text-anchor="end">belakang</text>`;
+  for(let i=0;i<n;i++)o+=`<circle class="pp" style="animation-delay:${i*60}ms" cx="${i*s+s/2}" cy="40" r="11" fill="${i===at-1?C.o:C.b}"/>`;
+  o+=`<text x="${(at-1)*s+s/2}" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="${C.o}">Dodi</text>
+   <text x="${(at-1)*s/2}" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${at-1} orang</text>
+   <text x="${(at*s+n*s)/2}" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${n-at} orang</text>`;
+  return `<svg viewBox="0 0 ${n*s} 80">${o}</svg>`}
+};
+const viz=v=>v&&VIZ[v.k]?`<div class="viz">${VIZ[v.k](v)}</div>`:'';
+function passageHTML(p){const P=PASSAGES[p];if(!P)return '';
+  const lines=P.text.split('\n'),isTab=lines.every(l=>l.includes('|'));
+  const body=isTab?`<table>${lines.map((l,i)=>{const c=l.split('|').map(x=>x.trim());return `<tr>${c.map((x,j)=>i?`<td class="${j?'r':''}">${esc(x)}</td>`:`<th class="${j?'r':''}">${esc(x)}</th>`).join('')}</tr>`}).join('')}</table>`:esc(P.text);
+  return `<div class="passage" style="margin-top:10px"><h3>${esc(P.title)}</h3>${body}</div>`}
+function stepsHTML(q,reveal){const st=q.st||[];const shown=reveal?1:st.length;
+  return `<div class="board">${q.vq?'':viz(q.v)}<ol class="steps">${st.map((s,i)=>`<li class="${i>=shown?'hide':''} ${i===st.length-1?'last':''}"><span class="n">${i+1}</span><span>${esc(s)}</span></li>`).join('')}</ol>
+   ${reveal&&st.length>1?`<button class="btn alt stepbtn">Langkah berikutnya (2 dari ${st.length})</button>`:''}</div>`}
+function wireSteps(root){root.querySelectorAll('.board').forEach(b=>{const btn=b.querySelector('.stepbtn');if(!btn)return;
+  btn.onclick=()=>{const hid=[...b.querySelectorAll('li.hide')];if(!hid.length)return;hid[0].classList.remove('hide');hid[0].classList.add('in');beep('step');
+   const left=hid.length-1,tot=b.querySelectorAll('li').length;if(!left){btn.remove();const d=document.createElement('p');d.className='muted';d.style.margin='10px 0 0';d.textContent='Sekarang kamu sudah tahu caranya. Hebat!';b.appendChild(d)}else btn.textContent=`Langkah berikutnya (${tot-left+1} dari ${tot})`}})}
+
+// ---------- sound & confetti ----------
+let ac=null;
+function beep(kind){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=kind==='step'?[520]:kind?[660,880]:[220,180];
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=kind?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.22);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.24)})}catch(e){}}
+function confetti(n){const cols=['#ffd84d','#ff8a3d','#3d6ff0','#1fa774','#9b5de5'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+const sndBtn=document.getElementById('snd');
+const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'Matikan suara':'Nyalakan suara')};drawSnd();
+sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd()};
+
+// ---------- tracks ----------
+const TRACKS={
+  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:15,boss:5,bossSize:25,read:2,mins:()=>60},
+  omnas:{name:'OMNAS-16',sub:'Matematika Level 2 (kelas 3–4) · 25 soal, 60 menit (08.00–09.00)',size:25,boss:3,bossSize:25,read:3,mins:()=>60},
+  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:20,boss:3,bossSize:25,read:3,mins:()=>60,score:[5,1]},
+  osn:{name:'OSN SD',sub:'Matematika OSN SD · Latihan Bos seperti OSN-K: 30 soal, 60 menit, skor +4 / −1 / 0',size:20,boss:3,bossSize:30,read:2,mins:()=>60,score:[4,1]}
+};
+const unitOf=q=>UNIT_OF[q.id]||0;
+const rawPool=tr=>Q.filter(q=>!q.tr||q.tr===tr);
+const availUnits=tr=>[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b);
+function ladder(tr){ // one new unit per Latihan finished with nilai >= 60
+  const done=store.attempts.filter(a=>trackOf(a)===tr&&a.level).sort((x,y)=>x.at-y.at);
+  const good=done.filter(a=>pctOf(a)>=60).length,av=availUnits(tr),on=av.slice(0,1+good);
+  const seen=new Set();for(const a of done)for(const it of a.items){const q=byId[it.q];if(q)seen.add(unitOf(q))}
+  const last=on[on.length-1],fresh=last>0&&!seen.has(last)?last:null;
+  const held=done.length&&pctOf(done[done.length-1])<60&&on.length<av.length;
+  return {on,fresh,held,next:av[on.length],count:on.length,total:av.length}}
+let ST={track:'omnas',progress:{},upd:0};
+try{const s=JSON.parse(localStorage.getItem(PKEY)||'null');if(s&&s.progress)ST={...ST,...s}}catch(e){}
+const saveST=()=>{ST.upd=Date.now();const v=JSON.stringify(ST);try{localStorage.setItem(PKEY,v)}catch(e){}idbPut(PKEY,v);askPersist();pushState()};
+const trackOf=a=>a.track||'umum';
+const pool=tr=>{const L=ladder(tr),on=new Set(L.on);return rawPool(tr).filter(q=>on.has(unitOf(q))&&!(unitOf(q)===0&&q.lv>1&&L.count<(q.lv===2?4:8)))};
+const own=(q,tr)=>q.tr===tr;
+
+// ---------- analysis ----------
+const levels=tr=>store.attempts.filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
+const nextLevel=tr=>{const l=levels(tr);return l.length?Math.max(...l.map(a=>a.level))+1:1};
+const isBoss=(tr,n)=>n%TRACKS[tr].boss===0;
+function history(){const h={};for(const a of [...store.attempts].sort((x,y)=>x.at-y.at))for(const {q:id,ok} of a.items){(h[id]=h[id]||[]).push(ok)}return h}
+function topicStats(){
+  const st={};for(const k in TOPICS){const b=(store.base||{})[k];st[k]={n:b?b.length:0,recent:b?b.slice():[]}}
+  for(const a of [...store.attempts].sort((x,y)=>x.at-y.at))for(const {q:id,ok} of a.items){const q=byId[id];if(!q)continue;const s=st[q.t];s.n++;s.recent.push(ok);if(s.recent.length>20)s.recent.shift()}
+  for(const k in st){const s=st[k];s.pct=s.recent.length?Math.round(100*s.recent.reduce((a,b)=>a+b,0)/s.recent.length):null;s.level=s.n<3?'new':s.pct<70?'weak':s.pct>=85?'good':'ok'}
+  return st;
+}
+const stars=pct=>pct>=90?3:pct>=70?2:pct>=40?1:0;
+const pctOf=a=>a.items.length?Math.round(100*a.items.filter(x=>x.ok).length/a.items.length):(a.pct||0);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function passageQs(P,h,k,tr){
+  const ps=[...new Set(P.filter(q=>q.p).map(q=>q.p))];
+  const sc=p=>{const qs=P.filter(q=>q.p===p);return qs.filter(q=>h[q.id]&&h[q.id].at(-1)).length/qs.length-(qs.some(q=>own(q,tr))?1:0)+Math.random()*.3};
+  ps.sort((a,b)=>sc(a)-sc(b));
+  const out=[];for(const p of ps){if(out.length>=k)break;out.push(...shuffle(P.filter(q=>q.p===p)).slice(0,k-out.length))}
+  return out;
+}
+function buildLevel(tr,n){
+  const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n);
+  const size=boss?T.bossSize:T.size,readK=T.read,nonRead=size-readK;
+  const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
+  const weight=q=>(wrong(q)?4:fresh(q)?2:0.5)*(own(q,tr)?3:1)*(0.5+Math.random());
+  const chosen=new Set();
+  const take=(list,k)=>{for(const q of list.filter(q=>!q.p&&!chosen.has(q.id)).sort((a,b)=>weight(b)-weight(a)).slice(0,k))chosen.add(q.id)};
+  const topics=[...new Set(P.filter(q=>!q.p).map(q=>q.t))];
+  let focus=[];
+  if(n===1&&!store.attempts.some(a=>a.items.length)){
+    const per=Math.max(1,Math.floor(nonRead/topics.length));shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
+  }else{
+    const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||t==='data')).sort((a,b)=>st[a].pct-st[b].pct);
+    focus=ranked.filter(t=>st[t].level==='weak').slice(0,3);
+    if(!focus.length)focus=ranked.filter(t=>st[t].level!=='good').slice(0,2);
+    focus=focus.filter(t=>st[t].pct<85);
+    const fNon=focus.filter(t=>t!=='data');
+    fNon.forEach(t=>take(P.filter(q=>q.t===t),Math.ceil(nonRead*0.5/Math.max(1,fNon.length))));
+    const nu=ladder(tr).fresh;if(nu)take(P.filter(q=>unitOf(q)===nu),Math.round(nonRead*0.3));
+    take(P.filter(wrong),Math.round(nonRead*0.2));
+    take(P.filter(q=>own(q,tr)),Math.round(nonRead*(tr==='osn'?0.5:0.3)));
+  }
+  let i=0;while(chosen.size<nonRead&&i<400){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
+  const rk=focus.includes('data')?readK+1:readK;const list=shuffle([...chosen].slice(0,size-rk).map(id=>byId[id])).concat(passageQs(P,h,rk,tr));
+  return {focus,list};
+}
+
+// ---------- quiz ----------
+let S=null;
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function saveProgress(){if(S)ST.progress[S.track]={upd:Date.now(),level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
+function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
+  const list=p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}});if(!list.length)return null;
+  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),list}}
+function intro(){
+  const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
+  if(saved){S=saved;startTimer();renderQ();return}
+  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
+  const first=n===1&&!plan.focus.length;
+  const msg=boss?`Ini Latihan Bos ${T.name}! ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasan keluar di akhir.`:
+    first?`Latihan 1 ${T.name} berisi materi kelas 1 sampai kelas 4 semester 1, supaya kita tahu mana yang sudah kamu kuasai.`:plan.focus.length?'Latihan ini aku susun dari hasil latihan sebelumnya. Kita fokus dulu ke materi ini:':'Latihan ini aku susun dari hasil latihan sebelumnya. Semua materi sudah bagus, jadi kita campur semuanya dan ulang soal yang pernah salah.';
+  app.innerHTML=`<div class="card pop">${robi('normal',esc(msg))}
+   <h2>${esc(T.name)} · Latihan ${n}${boss?' (Bos)':''}</h2>
+   ${plan.focus.length?`<div class="focus">${plan.focus.map(t=>`<span>${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>
+   <p class="muted">Soal yang pernah salah juga ikut diulang. Sisanya campuran materi lain${tr!=='umum'?' dengan gaya soal '+esc(T.name):''}.</p>`:''}
+   ${(()=>{const L=ladder(tr);return `<p class="muted">Materi yang sudah dibuka: ${L.count} dari ${L.total}. ${L.fresh?'':L.held?'Materi baru menunggu sampai nilai latihan 60 ke atas, jadi latihan ini mengulang materi yang sudah ada.':L.next!=null?'Materi berikutnya: '+esc(UNITS[L.next].name)+'.':''}</p>
+   ${L.fresh?`<div class="kenal"><b>Materi baru hari ini: ${esc(UNITS[L.fresh].name)}</b> (${esc(UNITS[L.fresh].kelas)}). Mau belajar dulu sebelum mengerjakan soalnya?<div class="row"><button class="btn alt" id="learn">Pelajari materinya dulu</button></div></div>`:''}`})()}
+   <p class="muted">${plan.list.length} soal${boss?' · '+mins+' menit':''}${T.score?` · skor ${esc(T.name)}: benar +${T.score[0]}, salah −${T.score[1]}, kosong 0`:''}. Siapkan kertas coretan dan pensil, ya!</p>
+   <div class="row"><button class="btn" id="go">Ayo mulai!</button><button class="btn ghost" id="back">Kembali</button></div></div>`;
+  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Matematika',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
+  document.getElementById('back').onclick=home;
+  const ln=document.getElementById('learn');if(ln)ln.onclick=()=>lesson(ladder(tr).fresh,intro);
+}
+function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins()*60;
+  window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
+const PRAISE=['Benar! Hebat!','Mantap!','Keren sekali!','Tepat sekali!','Pintar!'];
+function renderQ(){
+  const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
+  const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
+  const long=it.opts.some(o=>o.t.length>14);
+  app.innerHTML=`<div class="card pop">
+   <div class="qhead"><span class="qnum">${S.i+1}/${S.list.length}</span>
+    <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
+    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:''}</div>
+   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])}</span>${q.lv>1?` <span class="tag w">Materi kelas ${q.lv+3}</span>`:''}
+   ${q.kenal?`<div class="kenal"><b>Kenalan dulu:</b> ${esc(q.kenal)}</div>`:''}
+   ${q.p?passageHTML(q.p):''}
+   <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>${q.vq?viz(q.v):''}
+   <div class="opts ${long?'long':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
+     return `<button class="${c}" data-k="${k}" ${showFb?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>
+   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${robi(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Hampir! Yuk kita kerjakan bersama, langkah demi langkah.')}
+     ${ok?'<h3 style="font-size:19px">Begini caranya:</h3>':`<div>Jawaban yang benar: <b>${esc(q.o[0])}</b></div>`}${stepsHTML(q,!ok)}
+     ${!ok&&LESSONS[unitOf(q)]?`<button class="btn alt stepbtn learnq" data-u="${unitOf(q)}">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}
+     <div class="src">Soal mengikuti: ${esc(SOURCES[q.s].name)}</div></div>`})():''}
+   <div class="row">
+    ${S.exam&&S.i>0?`<button class="btn ghost" id="prev">Sebelumnya</button>`:''}
+    ${(ans||S.exam)?`<button class="btn" id="next">${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut'}</button>`:''}
+   </div>
+   <div class="row"><button class="btn ghost" id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+  wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,renderQ));
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
+    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok)confetti(14)}renderQ()});
+  const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
+  const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
+  document.getElementById('pause').onclick=()=>{clearInterval(window._tick);saveProgress();S=null;home()};
+}
+function analyse(items){const byT={};for(const {q:id,ok} of items){const q=byId[id];if(!q)continue;byT[q.t]=byT[q.t]||[0,0];byT[q.t][0]+=ok;byT[q.t][1]++}return byT}
+function finish(){
+  clearInterval(window._tick);
+  const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
+  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Matematika: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
+  delete ST.progress[S.track];S=null;saveST();
+  showResult(a,true);
+}
+function showResult(a,fresh,quiet){
+  const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
+  const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
+  const nextPlan=fresh?buildLevel(tr,a.level+1):null;
+  if(fresh&&!quiet){if(sr>=2)confetti(60);beep(sr>=1)}
+  const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length,sc=T.score?T.score[0]*c-T.score[1]*(a.items.length-c-blank):0;
+  app.innerHTML=`<div class="card pop" style="text-align:center">
+    ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara!':sr===2?'Bagus sekali! Terus semangat!':sr===1?'Lumayan! Kita latih lagi bagian yang sulit, ya.':'Tidak apa-apa, belajar itu pelan-pelan. Yuk coba lagi!'))}
+    <h2>${esc(T.name)} · Latihan ${a.level} selesai</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
+    <div class="big">${c}/${a.items.length}</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
+   <div class="card"><h2>Analisis Latihan ${a.level}</h2>
+    ${strong.length?`<p><b style="color:var(--ok)">Sudah kuat:</b> ${strong.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
+    ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
+    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table>
+    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
+   ${wrong.length?`<div class="card"><h2>Pembahasan soal yang salah</h2><p class="muted">Ketuk "Langkah berikutnya" untuk melihat caranya satu per satu.</p><ol class="review">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari: ${esc(PASSAGES[q.p].title)}</div>`:''}<div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${q.kenal?`<div class="kenal"><b>Ingat:</b> ${esc(q.kenal)}</div>`:''}${q.vq?viz(q.v):''}
+    <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span> · Jawaban benar: <span class="y">${esc(q.o[0])}</span></div>${stepsHTML(q,true)}${LESSONS[unitOf(q)]?`<button class="btn ghost learnq" data-u="${unitOf(q)}" style="margin-top:8px">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}</li>`}).join('')}</ol></div>`:''}
+   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta</button></div>`;
+  window.scrollTo(0,0);wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,()=>showResult(a,fresh,true)));
+  const nb=document.getElementById('nx');if(nb)nb.onclick=intro;
+  document.getElementById('hm').onclick=home;
+}
+
+// ---------- full lesson for a unit: story, concept, rules, worked examples, try-it, tip ----------
+function lesson(u,back){
+  const L=LESSONS[u];if(!L){back();return}
+  const U=UNITS[u];let pg=0;const cek={opts:shuffle(L.cek.o.map((t,i)=>({t,ok:i===0}))),pick:null};
+  const exPage=(ex,n)=>`<h3>Contoh ${n}</h3><div class="qtext" style="font-size:20px">${esc(ex.q)}</div>${n===1?viz(L.v):''}${stepsHTML({st:ex.s},true)}`;
+  const pages=[
+   ()=>`${robi('happy',esc('Hai! Kita belajar '+U.name+' bersama, pelan-pelan saja ya.'))}<h3>Cerita dulu</h3><p class="story">${esc(L.story)}</p>`,
+   ()=>`<h3>Apa itu?</h3><p class="story">${esc(L.intro)}</p>${viz(L.v)}<p class="muted" style="text-align:center">${esc(L.cap)}</p>`,
+   ()=>`<h3>Aturan penting</h3><ol class="steps">${L.rules.map((r,i)=>`<li class="in" style="animation-delay:${i*250}ms"><span class="n">${i+1}</span><span>${esc(r)}</span></li>`).join('')}</ol>`,
+   ()=>exPage(L.ex[0],1),
+   ()=>exPage(L.ex[1],2),
+   ()=>{const ans=cek.pick!==null;return `<h3>Coba kamu!</h3><div class="qtext">${esc(L.cek.q)}</div><div class="opts">${cek.opts.map((o,k)=>`<button class="opt ${ans?(o.ok?'right':k===cek.pick?'wrong':''):''}" data-k="${k}" ${ans?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`).join('')}</div>
+     ${ans?`<div class="fb ${cek.opts[cek.pick].ok?'ok':'no'}">${robi(cek.opts[cek.pick].ok?'happy':'normal',cek.opts[cek.pick].ok?'Hebat, kamu sudah paham!':'Hampir! Lihat penjelasannya ya.')}<div>${esc(L.cek.e)}</div></div>`:''}`},
+   ()=>`${robi('happy','Selesai! Kamu sudah belajar materi baru.')}<h3>Ingat selalu</h3><div class="kenal">${esc(L.tip)}</div>`];
+  const draw=()=>{
+    app.innerHTML=`<div class="card pop lesson"><span class="tag w">${esc(U.kelas)}</span><h2 style="margin-top:6px">${esc(U.name)}</h2>
+     <div class="dots">${pages.map((_,i)=>`<i class="${i<=pg?'on':''}"></i>`).join('')}</div>${pages[pg]()}
+     <div class="row">${pg?'<button class="btn ghost" id="lp">Sebelumnya</button>':''}${pg<pages.length-1?`<button class="btn" id="ln" ${pg===5&&cek.pick===null?'disabled':''}>Lanjut</button>`:'<button class="btn" id="ld">Kembali ke soal</button>'}</div>
+     ${pg<pages.length-1?'<div class="row"><button class="btn ghost" id="lx">Tutup pelajaran</button></div>':''}</div>`;
+    window.scrollTo(0,0);wireSteps(app);
+    app.querySelectorAll('.lesson .opt').forEach(b=>b.onclick=()=>{cek.pick=+b.dataset.k;const ok=cek.opts[cek.pick].ok;beep(ok);if(ok)confetti(20);draw()});
+    const g=(id,f)=>{const e=document.getElementById(id);if(e)e.onclick=f};
+    g('lp',()=>{pg--;draw()});g('ln',()=>{pg++;if(pg===pages.length-1)confetti(40);draw()});g('ld',back);g('lx',back)};
+  draw();
+}
+
+// ---------- parent backup code (append-only question bank keeps indexes stable) ----------
+const TRK=['umum','omnas','iob','osn'],TKS=Object.keys(TOPICS),QI=Object.fromEntries(Q.map((q,i)=>[q.id,i]));
+const AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+const EPOCH=new Date(2026,0,1).getTime();
+const lastAct=()=>Math.max(ST.upd||0,...store.attempts.map(a=>a.at||0),EPOCH);
+function makeCode(){
+  const bits=[];const w=(v,n)=>{for(let k=n-1;k>=0;k--)bits.push((v>>k)&1)};
+  const t=lastAct(),d=new Date(t),day=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
+  w(2,4);w(Math.min(day,16383),14);w(d.getHours()*60+d.getMinutes(),11);
+  const at=store.attempts.filter(a=>a.level&&TRK.includes(trackOf(a))).slice(-120);w(at.length,7);
+  for(const a of at){w(TRK.indexOf(trackOf(a)),2);w(Math.min(a.level,127),7);w(pctOf(a),7)}
+  const st=topicStats();for(const k of TKS){const r=st[k].recent;w(r.filter(x=>x).length,5);w(r.length,5)}
+  w(Math.max(0,TRK.indexOf(ST.track)),2);
+  for(const tr of TRK){const p=ST.progress[tr];const ok=p&&p.level===nextLevel(tr)&&p.list&&p.list.length;w(ok?1:0,1);if(!ok)continue;
+    const L=p.list.filter(x=>QI[x.id]!==undefined).slice(0,31);w(Math.min(p.i||0,L.length-1),5);w(L.length,5);
+    for(const x of L){const q=byId[x.id];w(QI[x.id],10);w(x.pick===null||x.pick===undefined?7:q.o.indexOf(x.o[x.pick]),3)}}
+  let sum=0;for(let k=0;k<bits.length;k++)sum=(sum+bits[k]*(k%7+1))%256;w(sum,8);
+  while(bits.length%5)bits.push(0);let out='';for(let k=0;k<bits.length;k+=5)out+=AB[bits.slice(k,k+5).reduce((a,b)=>a*2+b,0)];
+  return out.match(/.{1,4}/g).join('-')}
+function decodeCode(txt){try{
+  let t=String(txt);const m=t.match(/#lihat-([0-9A-Za-z-]+)/);if(m)t=m[1];
+  const cs=t.toUpperCase().replace(/[^0-9A-Z]/g,'');const bits=[];
+  for(const ch of cs){const v=AB.indexOf(ch);if(v<0)return null;for(let k=4;k>=0;k--)bits.push((v>>k)&1)}
+  let pos=0;const r=n=>{let v=0;for(let k=0;k<n;k++){if(pos>=bits.length)throw 0;v=v*2+bits[pos++]}return v};
+  const ver=r(4);if(ver!==1&&ver!==2)return null;let when=null;
+  if(ver===2){const day=r(14),min=r(11);when=EPOCH+day*864e5;const d=new Date(when);d.setHours(0,min,0,0);when=d.getTime()}
+  const atts=[];const na=r(7);
+  for(let k=0;k<na;k++)atts.push({id:'syn'+k+Date.now().toString(36),at:Date.now()-(na-k)*60000,track:TRK[r(2)],level:r(7),pct:r(7),items:[],syn:1});
+  const base={};for(const k of TKS){const ok=r(5),n=r(5);base[k]=Array(n).fill(0).map((_,j)=>j<ok?1:0)}
+  const track=TRK[r(2)];const prog={};
+  for(const tr of TRK){if(!r(1))continue;const i=r(5),n=r(5),list=[];
+    for(let k=0;k<n;k++){const q=Q[r(10)],pk=r(3);if(!q)return null;const o=shuffle(q.o);list.push({id:q.id,o,pick:pk===7?null:o.indexOf(q.o[pk])})}
+    prog[tr]={i,list}}
+  const end=pos;let sum=0;for(let k=0;k<end;k++)sum=(sum+bits[k]*(k%7+1))%256;if(r(8)!==sum)return null;
+  return {atts,base,track,prog,when}}catch(e){return null}}
+function useCode(txt){const c=decodeCode(txt);if(!c)return false;
+  store={attempts:c.atts,base:c.base};const lv=tr=>{const l=c.atts.filter(a=>a.track===tr);return l.length?Math.max(...l.map(a=>a.level))+1:1};
+  ST={track:c.track,progress:{},upd:Date.now()};for(const tr in c.prog)ST.progress[tr]={upd:Date.now(),level:lv(tr),focus:[],i:c.prog[tr].i,began:Date.now(),list:c.prog[tr].list};
+  saveLocal();saveST();if(ready){for(const a of c.atts)pushRemote(a)}return true}
+
+// ---------- parent view: read-only report from a code or a #lihat- link (never touches this device's own progress) ----------
+const APP_URL=location.origin+location.pathname;
+const RKEY='mat-olymp-lihat';
+function report(c,raw){
+  try{localStorage.setItem(RKEY,raw)}catch(e){}idbPut(RKEY,raw);
+  const st={};for(const k of TKS){const r=c.base[k]||[];st[k]={n:r.length,pct:r.length?Math.round(100*r.filter(x=>x).length/r.length):null}}
+  const lvl=s=>s.n<3?'new':s.pct<70?'weak':s.pct>=85?'good':'ok';
+  const weak=TKS.filter(k=>lvl(st[k])==='weak').sort((a,b)=>st[a].pct-st[b].pct),good=TKS.filter(k=>lvl(st[k])==='good');
+  const fmtD=t=>new Date(t).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const rows=TRK.map(tr=>{const as=c.atts.filter(a=>a.track===tr).sort((x,y)=>x.level-y.level),p=c.prog[tr];if(!as.length&&!p)return '';
+    const avail=[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b),good=as.filter(a=>a.pct>=60).length,on=Math.min(avail.length,1+good);
+    const ans=p?p.list.filter(x=>x.pick!==null):[],ok=p?ans.filter(x=>{const q=byId[x.id];return x.o[x.pick]===q.o[0]}).length:0;
+    return `<div class="rtrack"><h3>${esc(TRACKS[tr].name)}</h3>
+     <p>${as.length?`Latihan selesai: <b>${as.length}</b> · nilai: ${as.map(a=>`<span class="pill ${a.pct>=70?'g':a.pct>=60?'':'w'}">L${a.level}: ${a.pct}</span>`).join(' ')}`:'Belum ada latihan yang selesai.'}</p>
+     ${p?`<p>Sedang mengerjakan <b>Latihan ${as.length?Math.max(...as.map(a=>a.level))+1:1}</b>: sudah menjawab ${ans.length} dari ${p.list.length} soal, ${ok} benar.</p>`:''}
+     <p class="muted">Materi yang sudah dibuka: ${on} dari ${avail.length}${avail[on]!=null?` · berikutnya: ${esc(UNITS[avail[on]].name)}`:''}</p></div>`}).join('');
+  app.innerHTML=`<div class="card pop">${robi('normal','Ini laporan progres latihan anak. Hanya untuk dilihat, progres di perangkat ini tidak berubah.')}
+   <h2>Laporan progres anak</h2><p class="muted">${c.when?'Data terakhir: '+esc(fmtD(c.when)):'Data dari kode cadangan.'}</p>
+   ${rows||'<p>Belum ada latihan yang dikerjakan.</p>'}</div>
+   <div class="card"><h2>Kemampuan per materi</h2>
+   ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:''}
+   ${good.length?`<p><b style="color:var(--ok)">Sudah dikuasai:</b> ${good.map(k=>esc(TOPICS[k])).join(', ')}</p>`:''}
+   <table class="stack"><tr><th>Materi</th><th class="r">Benar</th><th>Status</th></tr>${TKS.filter(k=>st[k].n).map(k=>`<tr><td>${esc(TOPICS[k])}</td><td class="r">${st[k].pct}% (${(c.base[k]||[]).filter(x=>x).length}/${st[k].n})</td><td>${{weak:'lemah',good:'dikuasai',ok:'cukup',new:'baru sedikit soal'}[lvl(st[k])]}</td></tr>`).join('')||'<tr><td colspan="3">Belum ada data.</td></tr>'}</table>
+   <p class="muted">Persen dihitung dari 20 jawaban terakhir di tiap materi.</p></div>
+   <div class="row"><button class="btn" id="rx">Tutup laporan</button></div>`;
+  window.scrollTo(0,0);document.getElementById('rx').onclick=()=>{try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}home()};
+}
+function openFromHash(){const h=location.hash||'';if(!h.startsWith('#lihat-'))return false;const c=decodeCode(h);if(!c)return false;report(c,h.slice(7));return true}
+window.addEventListener('hashchange',()=>{if(!S)openFromHash()});
+
+// ---------- home / map ----------
+function home(){
+  S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
+  const best={};for(const a of ls)best[a.level]=a;
+  const totalStars=store.attempts.filter(a=>a.level).reduce((s,a)=>s+stars(pctOf(a)),0);
+  document.getElementById('starchip').innerHTML=STAR(true)+' '+totalStars;
+  const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
+  const xs=[50,22,50,78],weak=Object.keys(st).filter(k=>st[k].level==='weak');
+  const greet=n===1&&!inprog?`Halo! Aku Robi, robot hitung. Ketuk Latihan 1 ${T.name} untuk memulai!`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Aku sudah menyiapkannya dari hasil latihanmu!`;
+  const hasRep=(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})();
+  const warn=hasRep&&!store.attempts.length?`<div class="card"><b>Untuk orang tua:</b> perangkat ini menyimpan laporan progres anak yang terakhir dikirim.<div class="row"><button class="btn alt" id="lr2">Lihat laporan progres anak</button></div></div>`:'';
+  app.innerHTML=warn+`<div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  <div class="card">${robi('normal',esc(greet))}
+   <p class="muted" style="margin:0 0 6px">${esc(T.sub)}${(()=>{const L=ladder(tr);return ` · Materi dibuka: ${L.count} dari ${L.total}`})()}</p>
+   <div class="map" id="map"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
+     return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
+      <span class="disc">${locked?LOCK:i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
+      ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
+   <div class="row"><button class="btn" id="go" ${loading?'disabled':''}>${loading?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  <div class="card"><h2>Peta kemampuan</h2>
+   ${weak.length?`<p><b style="color:var(--bad)">Masih perlu dilatih:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:store.attempts.length?'<p class="muted">Belum ada materi yang lemah. Mantap!</p>':'<p class="muted">Selesaikan Latihan 1 untuk melihat kemampuanmu di tiap materi.</p>'}
+   <div class="stamps">${Object.keys(TOPICS).map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
+    return `<div class="stamp ${s.level}"><span class="nm">${esc(TOPICS[k])}</span><span class="pc">${s.pct===null?'–':s.pct+'%'}</span>
+     <div class="bar"><i style="width:${s.pct||0}%;background:${col}"></i></div>
+     ${s.level==='new'?`<span class="tag n">${s.n?'perlu lebih banyak soal':'belum dicoba'}</span>`:s.level==='weak'?'<span class="tag w">lemah</span>':s.level==='good'?'<span class="tag g">dikuasai</span>':'<span class="tag n">cukup</span>'}</div>`}).join('')}</div>
+   <p class="muted">Gabungan semua jalur latihan. Persen dihitung dari 20 jawaban terakhir di tiap materi.</p></div>
+  ${store.attempts.some(a=>a.level)?`<div class="card"><h2>Riwayat latihan</h2><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
+   ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${a.syn?'dipulihkan':d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.length?c+'/'+a.items.length:'nilai '+pctOf(a)}</td></tr>`}).join('')}</table>
+   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></div>`:''}
+  <details class="parent"><summary>Untuk orang tua: lihat & kirim progres</summary>
+   <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol hijau di perangkat anak, kirim ke WhatsApp Ibu sendiri, lalu buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
+   <div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}" target="_blank" rel="noopener">Kirim progres lewat WhatsApp</a></div>
+   <div class="row"><button class="btn ghost" id="cl">Salin link laporan</button></div>
+   <p style="margin-top:16px"><b>Lihat progres anak di perangkat ini:</b> tempel link atau kode yang dikirim.</p>
+   <textarea id="lin" rows="3" placeholder="Tempel link atau kode di sini" aria-label="Link atau kode laporan"></textarea>
+   <div class="row"><button class="btn ghost" id="lv">Lihat laporan</button>${(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})()?'<button class="btn ghost" id="lr">Laporan terakhir</button>':''}</div><p class="muted" id="lmsg"></p>
+   <details style="margin-top:14px"><summary>Cadangan & pindah perangkat</summary>
+   <p>Progres tersimpan otomatis di browser ini setiap kali anak menjawab. Kode ini hanya cadangan untuk memindahkan progres ke perangkat lain atau kalau data browser terhapus.</p>
+   <div class="code" id="code">${esc(makeCode())}</div>
+   <div class="row"><button class="btn ghost" id="cp">Salin kode</button></div>
+   <p style="margin-top:14px"><b>Pulihkan dari kode</b> (menggantikan progres di browser ini):</p>
+   <textarea id="cin" rows="3" placeholder="Tempel kode di sini" aria-label="Kode simpan"></textarea>
+   <div class="row"><button class="btn ghost" id="rs">Pulihkan progres</button></div><p class="muted" id="cmsg"></p></details></details>`;
+  const copy=async(t,btn,ok)=>{try{await navigator.clipboard.writeText(t);btn.textContent=ok}catch(e){const ta=document.getElementById('lin');ta.value=t;ta.focus();ta.select();btn.textContent='Link ada di kotak bawah, tekan Salin'}};
+  document.getElementById('cl').onclick=e=>copy(APP_URL+'#lihat-'+makeCode(),e.target,'Link tersalin!');
+  document.getElementById('lv').onclick=()=>{const v=document.getElementById('lin').value,c=decodeCode(v);if(!c){document.getElementById('lmsg').textContent='Link atau kode tidak dikenali.';return}report(c,(v.match(/#lihat-([0-9A-Za-z-]+)/)||[0,v.trim()])[1])};
+  const lr2=document.getElementById('lr2');if(lr2)lr2.onclick=()=>{const v=localStorage.getItem(RKEY),c=decodeCode(v);if(c)report(c,v)};
+  const lr=document.getElementById('lr');if(lr)lr.onclick=()=>{const v=localStorage.getItem(RKEY),c=decodeCode(v);if(c)report(c,v)};
+  document.getElementById('cp').onclick=async()=>{const t=document.getElementById('code').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('cp').textContent='Tersalin!'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.getElementById('cp').textContent='Kode sudah ditandai, tekan Salin'}};
+  document.getElementById('rs').onclick=()=>{const m=document.getElementById('cmsg');const ok=useCode(document.getElementById('cin').value);m.textContent=ok?'Progres berhasil dipulihkan.':'Kode tidak dikenali. Periksa lagi, mungkin ada huruf yang terlewat.';if(ok)setTimeout(home,900)};
+  document.getElementById('go').onclick=()=>{if(!loading)intro()};
+  app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
+  app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===n)intro();else if(best[l]&&!best[l].syn)showResult(best[l],false)});
+  const map=document.getElementById('map'),trail=document.getElementById('trail');
+  const draw=()=>{const r=map.getBoundingClientRect();const pts=[...map.querySelectorAll('.disc')].map(d=>{const b=d.getBoundingClientRect();return [b.left-r.left+b.width/2,b.top-r.top+b.height/2]});
+    let d='';pts.forEach((p,i)=>{if(!i){d=`M${p[0]},${p[1]}`;return}const q=pts[i-1],my=(q[1]+p[1])/2;d+=` C${q[0]},${my} ${p[0]},${my} ${p[0]},${p[1]}`});
+    trail.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>`};
+  draw();window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(map);
+}
+document.getElementById('foot').innerHTML=`<p>Soal disusun mengikuti format, materi dan tingkat kesulitan sumber berikut. Beberapa soal Math Kangaroo, try out OMNAS dan OSN diambil dari sumbernya lalu diterjemahkan atau disesuaikan, sisanya dibuat dengan gaya yang sama. Setiap soal mencantumkan sumbernya.</p>
+ <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>`;
+if(!openFromHash())home();
+Promise.all([idbGet(KEY),idbGet(PKEY)]).then(([a,b])=>{let ch=false;
+  try{const s=a&&JSON.parse(a);if(s&&Array.isArray(s.attempts)&&s.attempts.length>store.attempts.length){store=s;ch=true;try{localStorage.setItem(KEY,a)}catch(e){}}}catch(e){}
+  try{const t=b&&JSON.parse(b);if(t&&t.progress&&(t.upd||0)>(ST.upd||0)){ST={...ST,...t};ch=true;try{localStorage.setItem(PKEY,b)}catch(e){}}}catch(e){}
+  if(ch&&!S&&document.getElementById('map'))home()});
+
+const LOCALMSG='Progres tersimpan otomatis di browser ini setiap kali menjawab.';
+// ---------- account sync: every answer is written to the account right away ----------
+let ready=false,dirty=false,writing=false,again=false;
+function setStatus(ok,t){setSync(t)}
+function pushRemote(a){if(!ready)return;db.collection('data/users/'+uid).doc(a.id).set(a).catch(()=>setSync('Belum tersimpan di akun (koneksi). Akan dicoba lagi.'))}
+async function writeState(){if(!ready){dirty=true;return}if(writing){again=true;return}writing=true;
+  try{await db.collection('data/users/'+uid).doc('_state').set({kind:'state',state:JSON.stringify(ST)});dirty=false;
+    setSync('Tersimpan di akun Claude, '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'})+'. Bisa dilanjutkan dari HP atau iPad mana pun yang masuk ke akun ini.')}
+  catch(e){dirty=true;setSync('Belum tersimpan di akun (koneksi). Akan dicoba lagi otomatis.');setTimeout(writeState,5000)}
+  writing=false;if(again){again=false;writeState()}}
+function pushState(){dirty=true;writeState()}
+const flush=()=>{if(dirty)writeState()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){saveLocal();flush()}});
+window.addEventListener('pagehide',()=>{saveLocal();flush()});
+function mergeState(r){ // newest wins per track, so an older copy never wipes a newer answer
+  const out={...ST,progress:{...ST.progress}};
+  for(const tr of new Set([...Object.keys(r.progress||{}),...Object.keys(ST.progress||{})])){
+    const a=ST.progress[tr],b=(r.progress||{})[tr];if(b&&(!a||(b.upd||0)>(a.upd||0)))out.progress[tr]=b}
+  if((r.upd||0)>(ST.upd||0))out.track=r.track||out.track;
+  out.upd=Math.max(r.upd||0,ST.upd||0);return out}
+const stopWait=()=>{loading=false;if(!S&&document.getElementById('map'))home()};
+setTimeout(()=>{if(loading){acct='none';stopWait();setSync(LOCALMSG)}},4000);
+(async()=>{
+  try{
+    if(!window.claude){acct='none';stopWait();setSync(LOCALMSG);return}
+    const d=await claude.use('db'),u=d&&await claude.use('user'),id=u&&await u.id();
+    if(!d||!id){acct='none';stopWait();setSync(LOCALMSG);return}
+    setSync('Memuat progres dari akun…');
+    const col=d.collection('data/users/'+id);
+    let snap=null;for(let k=0;k<4&&!snap;k++){try{snap=await Promise.race([col.get(),new Promise((_,r)=>setTimeout(()=>r('t'),15000))])}catch(e){setSync('Koneksi lambat, mencoba memuat progres lagi…')}}
+    if(!snap){acct='none';stopWait();setSync(LOCALMSG);return}
+    db=d;uid=id;
+    const have=new Set(store.attempts.map(a=>a.id)),remote=new Set();let rState=null;
+    for(const doc of snap.docs){const a=doc.data();if(!a)continue;
+      if(a.kind==='state'){try{rState=JSON.parse(a.state)}catch(e){}continue}
+      if(!a.id)continue;remote.add(a.id);if(!have.has(a.id)&&Array.isArray(a.items))store.attempts.push({...a,items:a.items.map(x=>({...x}))})}
+    store.attempts.sort((x,y)=>x.at-y.at);saveLocal();
+    if(rState&&rState.progress){const m=mergeState(rState);const changed=JSON.stringify(m)!==JSON.stringify(ST);ST=m;try{localStorage.setItem(PKEY,JSON.stringify(ST))}catch(e){}
+      if(S&&changed){const p=ST.progress[S.track];if(p&&(p.upd||0)>(ST.progress[S.track]?.upd||0)){}}}
+    ready=true;acct='ok';
+    for(const a of store.attempts)if(!remote.has(a.id))pushRemote(a);
+    writeState();
+    loading=false;if(!S&&document.getElementById('map'))home();
+  }catch(e){stopWait();setSync(LOCALMSG)}
+})();
+}
+
+</script>
+</body>
+</html>
