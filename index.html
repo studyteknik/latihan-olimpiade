@@ -32,9 +32,12 @@ a.card:active{transform:translateY(3px)}
 <a class="card m" href="matematika/"><div class="ic">🔢</div><div class="t"><b>Matematika</b><span>OMNAS · IOB · OSN</span></div></a>
 <a class="card e" href="inggris/"><div class="ic">🔤</div><div class="t"><b>Bahasa Inggris</b><span>OMNAS · IOB</span></div></a>
 <p class="tip" id="tip">Untuk orang tua: progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
+<div class="tip" style="margin-top:10px"><button id="tes" style="font:inherit;border:0;background:#24324a;color:#fff;border-radius:12px;padding:8px 14px">Tes notifikasi (orang tua)</button><div id="tesmsg" style="margin-top:8px"></div></div>
 </main>
+<script src="notify.js?v=2"></script>
 <script>
 if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab.';
+document.getElementById('tes').onclick=function(){var m=document.getElementById('tesmsg');m.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();m.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 </script>
 </body>
