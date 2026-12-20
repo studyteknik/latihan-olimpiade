@@ -120,6 +120,11 @@ details.parent{background:rgba(255,255,255,.08);color:#e7f3f1;border-radius:16px
 summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
 .warn{background:var(--badbg);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}.warn b{color:var(--bad)}
 @media(max-width:420px){.trk b{font-size:15px}.trk{padding:8px}}
+.tier{display:inline-block;background:light-dark(#fff4d6,#3b3320);border:2px solid var(--sun);border-radius:999px;padding:3px 12px;font-weight:700}
+.tierbox{background:light-dark(#fff8e6,#2f2a1c);border:2px dashed var(--sun);border-radius:14px;padding:8px 12px;margin:8px 0}
+.tierbox b{margin-right:8px}.tdots{display:inline-flex;gap:6px;vertical-align:middle}
+.tdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--sun);display:inline-block}.tdot.on{background:var(--sun)}
+.tiercard.up{border:3px solid var(--sun);background:light-dark(#fffaf0,#2f2a1c)}
 </style>
 </head>
 <body>
@@ -485,6 +490,88 @@ Q.push(
 {id:"y37",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The princess lived in a DAZZLING white castle.\nThe opposite of DAZZLING is ...",o:["dull","bright","shining","stunning"],e:"Dazzling = berkilau menyilaukan. Lawannya dull (kusam)."},
 {id:"y38",t:"syn",s:"OM3",tr:"omnas",lv:3,q:"The teacher wanted to HIGHLIGHT the most important rule.\nThe closest meaning of HIGHLIGHT is ...",o:["emphasize","forget","hide","plan"],e:"Highlight = menekankan (emphasize)."}
 );
+// ---- Tingkat soal (1 Dasar, 2 Menengah, 3 Mahir): soal baru Tingkat 3 + label tingkat semua soal ----
+Object.assign(PASSAGES,{
+  komodo:{title:"The Komodo Dragon",text:"The Komodo dragon is the largest lizard in the world. It can grow up to three metres long and weigh more than 70 kilograms. It lives only on a few islands in Indonesia, such as Komodo, Rinca and Flores.\n\nKomodo dragons are carnivores. They eat deer, wild pigs and even water buffalo. A Komodo dragon does not chase its prey for a long time. Instead, it waits quietly in the tall grass and attacks suddenly. Its bite is dangerous because it has venom, so the animal it bites becomes weak.\n\nA female lays about twenty eggs. When the babies hatch, they quickly climb up trees and live there for the first few years. This keeps them safe, because adult Komodo dragons sometimes eat young ones.\n\nToday there are only a few thousand Komodo dragons left in the wild. The Indonesian government protects them in Komodo National Park, and visitors must always walk with a ranger."}
+});
+Q.push(
+{id:"t301",t:"voc",s:"IEO",d:3,q:"The museum has a large ___ of old coins from many countries.",o:["collection","election","direction","connection"],e:"Collection = koleksi/kumpulan benda. Election = pemilihan umum, direction = arah, connection = hubungan."},
+{id:"t302",t:"voc",s:"SCO",d:3,q:"A person who designs buildings is an ...",o:["architect","engineer","carpenter","mechanic"],e:"Architect = arsitek, perancang bangunan. Carpenter = tukang kayu, mechanic = montir."},
+{id:"t303",t:"voc",s:"CREST",d:3,q:"The firefighters were praised for their ___ during the big fire.",o:["bravery","laziness","rudeness","weakness"],e:"Pemadam kebakaran dipuji karena keberaniannya: bravery. Kata lain bermakna buruk, tidak cocok dengan 'praised' (dipuji)."},
+{id:"t304",t:"voc",s:"SCO",d:3,q:"We could not see the mountain because of the thick ___.",o:["fog","sunshine","rainbow","shadow"],e:"Fog = kabut. Kabut tebal (thick fog) membuat gunung tidak terlihat."},
+{id:"t305",t:"voc",s:"IEO",d:3,q:"Which animal does NOT belong to the group?",o:["frog","crocodile","lizard","turtle"],e:"Crocodile, lizard dan turtle adalah reptil. Frog (katak) adalah amfibi."},
+{id:"t306",t:"voc",s:"SCO",d:3,q:"The sudden loud noise ___ the sleeping baby.",o:["startled","comforted","delighted","whispered"],e:"Startle = mengagetkan. Suara keras tiba-tiba membuat bayi kaget, bukan senang (delighted) atau tenang (comforted)."},
+{id:"t307",t:"gram",s:"CREST",d:3,q:"She ___ for two hours when her mother finally called her for dinner.",o:["had been studying","has studied","studies","will study"],e:"Kegiatan yang sudah berlangsung lama sebelum kejadian lain di masa lampau memakai Past Perfect Continuous: had been studying."},
+{id:"t308",t:"gram",s:"IEO",d:3,q:"If I ___ a bird, I would fly over the mountains.",o:["were","am","will be","have been"],e:"Pengandaian yang tidak nyata (conditional tipe 2) memakai 'If I were ..., I would ...'."},
+{id:"t309",t:"gram",s:"SCO",d:3,q:"The letters ___ to the post office every morning.",o:["are taken","take","are taking","has taken"],e:"Surat tidak bisa membawa dirinya sendiri, jadi memakai kalimat pasif Simple Present: are taken (dibawa)."},
+{id:"t310",t:"gram",s:"CREST",d:3,q:"Look at those dark clouds! It ___ rain.",o:["is going to","will be","is","rains"],e:"Ramalan berdasarkan bukti yang terlihat sekarang (awan gelap) memakai 'be going to'."},
+{id:"t311",t:"gram",s:"IEO",d:3,q:"Neither the teacher nor the students ___ ready for the trip.",o:["were","was","is","has"],e:"Pada 'neither ... nor ...', kata kerja mengikuti subjek yang paling dekat: the students (jamak) → were."},
+{id:"t312",t:"gram",s:"SCO",d:3,q:"My grandmother ___ in this village since she was a child.",o:["has lived","lives","is living","live"],e:"Kata 'since' (sejak) dipakai dengan Present Perfect: has lived."},
+{id:"t313",t:"struct",s:"SCO",d:3,q:"This is the house ___ my father was born.",o:["where","which","who","whose"],e:"Untuk menerangkan tempat (di rumah itu ayah lahir) dipakai 'where'."},
+{id:"t314",t:"struct",s:"IEO",d:3,q:"Lina is not as ___ as her sister.",o:["tall","taller","tallest","more tall"],e:"Pola 'as ... as' memakai kata sifat bentuk dasar: as tall as."},
+{id:"t315",t:"struct",s:"CREST",d:3,q:"The children enjoyed ___ very much at the party.",o:["themselves","them","their","theirs"],e:"'Enjoy oneself' = bersenang-senang. Untuk the children dipakai themselves."},
+{id:"t316",t:"struct",s:"SCO",d:3,q:"I have lived in Bandung ___ 2019.",o:["since","for","from","at"],e:"Since + titik waktu (2019). For + lama waktu (for five years)."},
+{id:"t317",t:"struct",s:"IEO",d:3,q:"There is ___ milk left in the bottle, so we need to buy some more.",o:["little","few","many","a few"],e:"Milk tidak bisa dihitung, jadi memakai little (sedikit, hampir habis). Few, a few dan many untuk benda yang bisa dihitung."},
+{id:"t318",t:"conj",s:"SCO",d:3,q:"___ you study harder, you will not pass the test.",o:["Unless","If","Because","Although"],e:"Unless = kecuali jika / jika tidak. 'Kalau kamu tidak belajar lebih giat, kamu tidak akan lulus.'"},
+{id:"t319",t:"conj",s:"CREST",d:3,q:"Not only is she good at singing, ___ she is also good at dancing.",o:["but","and","so","or"],e:"Pasangan kata sambung: not only ... but also ..."},
+{id:"t320",t:"conj",s:"IEO",d:3,q:"Take an umbrella ___ it rains later.",o:["in case","unless","so that","although"],e:"In case = untuk berjaga-jaga kalau. Bawa payung untuk berjaga-jaga kalau nanti hujan."},
+{id:"t321",t:"conj",s:"SCO",d:3,q:"He spoke slowly ___ everyone could understand him.",o:["so that","because of","despite","unless"],e:"So that = supaya. Ia bicara pelan supaya semua orang mengerti."},
+{id:"t322",t:"dlg",s:"SCO",d:3,q:"A: Would you mind closing the window?\nB: ...",o:["Not at all. I'll do it now.","Yes, I close it.","No, I mind it.","Of course I mind."],e:"'Would you mind ...?' artinya 'keberatankah kamu ...?'. Jawaban 'Not at all' = tidak keberatan, jadi B mau menutup jendela."},
+{id:"t323",t:"dlg",s:"CREST",d:3,q:"A: I'm afraid I can't come to your party on Saturday.\nB: ...",o:["What a pity! Maybe next time.","Congratulations!","You're welcome.","Me too, I'm so happy."],e:"A tidak bisa datang, jadi B menyatakan sayang sekali: 'What a pity!'."},
+{id:"t324",t:"dlg",s:"SCO",d:3,q:"A: How often do you go swimming?\nB: ...",o:["Twice a week.","For two hours.","At the pool.","With my brother."],e:"'How often' menanyakan seberapa sering, jawabannya frekuensi: twice a week (dua kali seminggu)."},
+{id:"t325",t:"dlg",s:"IEO",d:3,q:"A: I think English is easier than maths.\nWhich reply shows that B DISAGREES?",o:["I'm not sure about that. Maths is easier for me.","I think so too.","You're right.","I agree with you."],e:"Disagree = tidak setuju. Jawaban lain menyatakan setuju."},
+{id:"t326",t:"sign",s:"SCO",d:3,q:"A sign on a door says 'STAFF ONLY'. This means ...",o:["Only people who work here may go in.","Everyone is welcome to go in.","The staff are not here today.","Customers must wait here."],e:"Staff = pegawai. Hanya pegawai yang boleh masuk."},
+{id:"t327",t:"sign",s:"IEO",d:3,q:"A label on a medicine bottle says 'Keep out of reach of children'. This means ...",o:["Put it where children cannot get it.","Give it to children first.","Children may take it by themselves.","Keep it in the children's room."],e:"Out of reach = di luar jangkauan. Simpan obat di tempat yang tidak bisa diambil anak-anak."},
+{id:"t328",t:"sign",s:"SCO",d:3,q:"A notice says: 'Tickets are non-refundable.' This means ...",o:["You cannot get your money back.","Tickets are free.","You can change the date for free.","You must buy two tickets."],e:"Refund = uang kembali. Non-refundable = uang tidak bisa dikembalikan."},
+{id:"t329",t:"order",s:"SCO",d:3,q:"Arrange: been – have – you – ever – to – Bali – ?",o:["Have you ever been to Bali?","Have ever you been to Bali?","You have ever been to Bali?","Have you been ever to Bali?"],e:"Kalimat tanya Present Perfect: Have + you + ever + been ... ?"},
+{id:"t330",t:"order",s:"IEO",d:3,q:"Choose the correct sentence.",o:["She asked me what time it was.","She asked me what time was it.","She asked me what time is it?","She asked to me what time it was."],e:"Dalam kalimat tidak langsung, susunannya seperti kalimat biasa (it was), bukan susunan tanya, dan 'ask' tidak memakai 'to'."},
+{id:"t331",t:"order",s:"CREST",d:3,q:"Put the sentences in order to make a story:\nP. Finally, they reached the top and enjoyed the view.\nQ. Early in the morning, the scouts started to climb the hill.\nR. After two hours, they stopped to drink and rest.\nS. Then they continued walking up the steep path.",o:["Q – R – S – P","Q – S – R – P","R – Q – S – P","Q – R – P – S"],e:"Perhatikan kata petunjuk: Early in the morning (awal) → After two hours → Then → Finally (akhir)."},
+{id:"t332",t:"word",s:"SCO",d:3,q:"The noun form of 'describe' is ...",o:["description","descriptive","described","descriptively"],e:"Description = deskripsi (kata benda). Descriptive = kata sifat, descriptively = kata keterangan."},
+{id:"t333",t:"word",s:"IEO",d:3,q:"Which word is spelled correctly?",o:["environment","enviroment","environmint","envirnment"],e:"Ejaan yang benar: e-n-v-i-r-o-n-m-e-n-t. Huruf n sebelum 'ment' sering terlupa."},
+{id:"t334",t:"word",s:"CREST",d:3,q:"The opposite of 'honest' is ...",o:["dishonest","unhonest","inhonest","imhonest"],e:"Lawan kata honest memakai awalan dis-: dishonest (tidak jujur)."},
+{id:"t335",t:"word",s:"SCO",d:3,q:"The children were very ___ about the school trip. (excite)",o:["excited","exciting","excitement","excite"],e:"Untuk perasaan orang dipakai -ed: excited (senang, bersemangat). -ing untuk hal yang membuat bersemangat: an exciting trip."},
+{id:"t336",t:"word",s:"IEO",d:3,q:"'The careful driver stopped slowly at the red light.'\nWhich word is an adjective that describes the driver?",o:["careful","driver","stopped","slowly"],e:"Careful (hati-hati) adalah kata sifat yang menerangkan driver. Slowly adalah kata keterangan (adverb)."},
+{id:"t337",t:"idiom",s:"SCO",d:3,q:"'Let the cat out of the bag' means ...",o:["to tell a secret by accident","to set a pet free","to go shopping for a pet","to make a big mess"],e:"Idiom ini artinya tidak sengaja membocorkan rahasia."},
+{id:"t338",t:"idiom",s:"IEO",d:3,q:"'Once in a blue moon' means ...",o:["very rarely","every night","when the sky is blue","very quickly"],e:"Once in a blue moon = sangat jarang terjadi."},
+{id:"t339",t:"idiom",s:"CREST",d:3,q:"'Dino is feeling blue today.' This means Dino is ...",o:["sad","cold","angry","excited"],e:"Feeling blue = merasa sedih."},
+{id:"t340",t:"idiom",s:"SCO",d:3,q:"'Be careful, the glass is FRAGILE.' The word FRAGILE means ...",o:["easily broken","very heavy","very strong","very shiny"],e:"Fragile = mudah pecah."},
+{id:"t341",t:"idiom",s:"IEO",d:3,q:"'The exam is next week, so I need to hit the books.' This means ...",o:["to study hard","to throw books","to buy new books","to read comics"],e:"Hit the books = belajar dengan giat."},
+{id:"t342",t:"read",s:"SCO",d:3,p:"komodo",q:"Where do Komodo dragons live in the wild?",o:["only on a few islands in Indonesia","in many countries in Asia","in every forest in Indonesia","only in zoos"],e:"Teks: 'It lives only on a few islands in Indonesia, such as Komodo, Rinca and Flores.'"},
+{id:"t343",t:"read",s:"SCO",d:3,p:"komodo",q:"How does a Komodo dragon usually catch its prey?",o:["It waits quietly and attacks suddenly.","It chases the prey for a long time.","It climbs trees to catch birds.","It catches fish in the river."],e:"Teks: 'it waits quietly in the tall grass and attacks suddenly.'"},
+{id:"t344",t:"read",s:"SCO",d:3,p:"komodo",q:"Why do young Komodo dragons live in trees?",o:["to stay safe from adult Komodo dragons","to find eggs to eat","because they cannot walk yet","to get warm in the sun"],e:"Teks: 'This keeps them safe, because adult Komodo dragons sometimes eat young ones.'"},
+{id:"t345",t:"read",s:"SCO",d:3,p:"komodo",q:"The word 'carnivores' in paragraph 2 means animals that ...",o:["eat meat","eat plants","live in water","lay eggs"],e:"Kalimat sesudahnya: mereka makan rusa, babi hutan dan kerbau, jadi carnivores = pemakan daging."},
+{id:"t346",t:"read",s:"SCO",d:3,p:"komodo",q:"Which statement is NOT true according to the text?",o:["Komodo dragons are the largest snakes in the world.","A Komodo dragon's bite has venom.","Visitors in the park must walk with a ranger.","A female lays about twenty eggs."],e:"Komodo adalah kadal (lizard) terbesar, bukan ular (snake). Pernyataan lain ada di teks."},
+{id:"t347",t:"read",s:"SCO",d:3,p:"komodo",q:"What is the main idea of the last paragraph?",o:["Komodo dragons are rare and protected.","Komodo dragons are dangerous to tourists.","Rangers feed the Komodo dragons.","Komodo dragons live in many parks."],e:"Paragraf terakhir: hanya tersisa beberapa ribu ekor dan pemerintah melindunginya."},
+{id:"z301",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The hikers were EXHAUSTED after climbing the mountain all day.\nThe closest meaning of EXHAUSTED is ...",o:["very tired","excited","hungry","lost"],e:"Exhausted = sangat lelah."},
+{id:"z302",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The village was very TRANQUIL early in the morning.\nThe closest meaning of TRANQUIL is ...",o:["peaceful","noisy","crowded","dirty"],e:"Tranquil = tenang dan damai (peaceful)."},
+{id:"z303",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The old man's voice was FEEBLE because he was ill.\nThe opposite of FEEBLE is ...",o:["strong","weak","quiet","short"],e:"Feeble = lemah. Lawannya strong (kuat). Weak justru sinonimnya."},
+{id:"z304",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"Our neighbour is very GENEROUS. He often shares food with us.\nAll of these words are similar to GENEROUS, EXCEPT ...",o:["stingy","kind","giving","charitable"],e:"Generous = murah hati. Kind, giving, charitable bermakna mirip. Stingy = pelit, lawan katanya."},
+{id:"z305",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The thief tried to CONCEAL the stolen money under the bed.\nThe closest meaning of CONCEAL is ...",o:["hide","count","spend","show"],e:"Conceal = menyembunyikan (hide)."},
+{id:"z306",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The students were ASTONISHED by the amazing magic show.\nThe closest meaning of ASTONISHED is ...",o:["very surprised","bored","sleepy","angry"],e:"Astonished = sangat terkejut/takjub."},
+{id:"z307",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"Water is SCARCE in the desert.\nThe opposite of SCARCE is ...",o:["plentiful","rare","dry","hot"],e:"Scarce = langka, sedikit sekali. Lawannya plentiful (berlimpah). Rare justru sinonimnya."},
+{id:"z308",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"It was FOOLISH to swim in the sea during the storm.\nThe opposite of FOOLISH is ...",o:["wise","silly","brave","quick"],e:"Foolish = bodoh/tidak bijak. Lawannya wise (bijak). Silly justru sinonimnya."},
+{id:"z309",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The teacher asked us to be PUNCTUAL on the day of the exam.\nThe closest meaning of PUNCTUAL is ...",o:["on time","polite","quiet","careful"],e:"Punctual = tepat waktu."},
+{id:"z310",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The villagers were GRATEFUL for the help after the flood.\nThe closest meaning of GRATEFUL is ...",o:["thankful","angry","sorry","worried"],e:"Grateful = bersyukur, berterima kasih (thankful)."},
+{id:"z311",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"In which sentence is the word in capital letters the OPPOSITE of 'BRAVE'?",o:["The COWARDLY lion ran away from the mouse.","The BOLD knight fought the dragon.","The FEARLESS girl climbed the tall tree.","The HEROIC firefighter saved the cat."],e:"Cowardly = penakut, lawan dari brave. Bold, fearless, heroic = berani."},
+{id:"z312",t:"syn",s:"OM3",tr:"omnas",lv:3,d:3,q:"The puppy was so INQUISITIVE that it sniffed every box in the room.\nThe closest meaning of INQUISITIVE is ...",o:["curious","sleepy","frightened","lazy"],e:"Inquisitive = ingin tahu (curious). Anak anjing mengendus semua kotak karena penasaran."},
+{id:"k301",t:"logic",s:"IOB",tr:"iob",d:3,q:"Author is to book as composer is to ...",o:["music","piano","singer","theatre"],e:"Penulis (author) membuat buku, komponis (composer) membuat musik."},
+{id:"k302",t:"logic",s:"IOB",tr:"iob",d:3,q:"Which word is the odd one out?\nwhisper – mutter – murmur – scream",o:["scream","whisper","mutter","murmur"],e:"Whisper, mutter, murmur = bicara pelan. Scream = berteriak keras."},
+{id:"k303",t:"logic",s:"IOB",tr:"iob",d:3,q:"In a secret code, each letter moves one step forward, so CAT is written DBU. How is DOG written?",o:["EPH","EOH","CNF","DPH"],e:"D→E, O→P, G→H, jadi DOG = EPH."},
+{id:"k304",t:"logic",s:"IOB",tr:"iob",d:3,q:"Ana, Ben and Cici each have one pet: a cat, a dog or a fish. Ana's pet cannot swim. Cici has the dog. What pet does Ben have?",o:["a fish","a cat","a dog","no pet"],e:"Cici punya anjing. Hewan Ana tidak bisa berenang, jadi Ana punya kucing. Sisanya ikan untuk Ben."},
+{id:"k305",t:"logic",s:"IOB",tr:"iob",d:3,q:"Which word can go after all of these: rain___, snow___, water___?",o:["fall","drop","man","ball"],e:"Rainfall (curah hujan), snowfall (hujan salju), waterfall (air terjun)."},
+{id:"k306",t:"logic",s:"IOB",tr:"iob",d:3,q:"Mira is older than Dodi. Dodi is older than Rara. Sasa is older than Mira. Who is the second oldest?",o:["Mira","Sasa","Dodi","Rara"],e:"Urutan dari yang tertua: Sasa, Mira, Dodi, Rara. Tertua kedua: Mira."},
+{id:"k307",t:"logic",s:"IOB",tr:"iob",d:3,q:"If yesterday was Sunday, what day will it be the day after tomorrow?",o:["Wednesday","Tuesday","Monday","Thursday"],e:"Kemarin Minggu → hari ini Senin → besok Selasa → lusa Rabu (Wednesday)."},
+{id:"k308",t:"logic",s:"IOB",tr:"iob",d:3,q:"What comes next? AZ, BY, CX, ...",o:["DW","DX","EW","DV"],e:"Huruf pertama maju (A, B, C, D), huruf kedua mundur dari Z (Z, Y, X, W)."},
+{id:"k309",t:"gram",s:"IOB",tr:"iob",d:3,q:"Find the mistake: 'Each (A) of the students (B) have (C) a new (D) book.'",o:["B: have","A: of","C: a","D: book"],e:"'Each of the students' dihitung satu (tunggal), jadi memakai has, bukan have."},
+{id:"k310",t:"struct",s:"IOB",tr:"iob",d:3,q:"Find the mistake: 'I (A) have lived (B) in (C) Bandung (D) since five years.'",o:["D: since","A: have lived","B: in","C: Bandung"],e:"Untuk lama waktu (five years) dipakai for: for five years. Since untuk titik waktu (since 2019)."}
+);
+(()=>{ // tingkat kesulitan tiap soal: 1 Dasar (kelas 3), 2 Menengah (kelas 4–5), 3 Mahir (kelas 5–6, OMNAS Level 3)
+  const L=s=>new Set(s.split(' '));
+  const T1=L('v01 v02 v03 v05 v06 v08 v09 v10 v11 v12 v13 v15 g01 g02 g03 g10 g11 g14 s02 s03 s04 s05 s07 s10 c02 c03 c06 c07 c09 d01 d02 d06 d07 d08 d09 d11 d12 n01 n02 n04 o01 o02 o06 w06 w07 i01 i03 i04 m214 m215 m216 m219 m220 m228 m229 m230 m231 m232 m233 m234 m235 m236 y01 y02 y03 y04 y05 y06 y07 y10 y11 y12 y13 y17 b02 b04 b06 b07 b08 b30');
+  const T3=L('g05 g06 c04 c05 c08 w10 w12 b11 b34 b35'),T2=L('y32');
+  const PT={trip:1,cooker:1,pet:1,invite:1,poster:3,log:3,fairy:3,river:3,note:3,komodo:3};
+  for(const q of Q){if(q.d)continue;q.d=T1.has(q.id)?1:T3.has(q.id)?3:T2.has(q.id)?2:(q.p&&PT[q.p])?PT[q.p]:q.lv===3?3:2}
+})();
 
 </script>
 <script>
@@ -539,7 +626,7 @@ let SYNC='pending'; // pending | account | local
 const trackOf=a=>a.track||'umum';
 function pool(tr){
   if(tr==='umum')return Q.filter(q=>!q.tr);
-  return Q.filter(q=>!q.tr||(q.tr===tr&&(tr!=='omnas'||q.lv===ST.omnasLv)));
+  return Q.filter(q=>!q.tr||(q.tr===tr&&(tr!=='omnas'||ST.omnasLv===2||q.lv===3)));
 }
 const own=(q,tr)=>q.tr===tr;
 
@@ -555,23 +642,45 @@ function topicStats(tr,atts){
     s.level=s.n<3?'new':s.pct<70?'weak':s.pct>=85?'good':'ok'}
   return st;
 }
+// ---------- tingkat soal: naik otomatis kalau materi tingkat ini sudah dikuasai ----------
+const TIERS={1:'Dasar',2:'Menengah',3:'Mahir'},TIER_PASS=80,TIER_STREAK=2,TIER_MIN=6;
+const tierName=t=>'Tingkat '+t+' · '+TIERS[t];
+// Replays the track's finished Latihan in order. A Latihan "counts" when the child answers at least 80% of the
+// questions at the current tier (or harder) correctly; two in a row raise the tier. Derived from the answers only,
+// so it is the same on every device and after a "kode simpan" restore.
+function tierInfo(tr,atts){
+  let t=tr==='omnas'&&ST.omnasLv===3?3:1,streak=0;const ev={};
+  const ls=(atts||store.attempts).filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
+  for(const a of ls){const it=a.items.filter(x=>byId[x.q]&&byId[x.q].d>=t),k=it.filter(x=>x.ok).length,n=it.length;
+    const pct=n?Math.round(100*k/n):null,counted=n>=TIER_MIN,pass=counted&&pct>=TIER_PASS;
+    if(counted)streak=pass?streak+1:0;
+    const e={tier:t,k,n,pct,pass,counted,up:false};
+    if(streak>=TIER_STREAK&&t<3){t++;streak=0;e.up=true}
+    e.after=t;e.streak=streak;ev[a.id]=e}
+  return {tier:t,streak,ev};
+}
+const tierDots=(streak,t)=>t>=3?'':Array.from({length:TIER_STREAK},(_,i)=>`<span class="tdot ${i<streak?'on':''}"></span>`).join('');
+function tierLine(tr,info){const t=info.tier;
+  return t>=3?'Kamu sudah di tingkat tertinggi. Pertahankan nilaimu!':
+   `Naik ke ${tierName(t+1)} setelah ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${t}. Sekarang: ${info.streak} dari ${TIER_STREAK}.`}
 const stars=pct=>pct>=90?3:pct>=70?2:pct>=40?1:0;
 const pctOf=a=>Math.round(100*a.items.filter(x=>x.ok).length/a.items.length);
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function passageQs(P,h,k,tr){ // reading questions from the least-mastered passage, the track's own passages first
+function passageQs(P,h,k,tr,tier){ // reading questions from the least-mastered passage, the track's own passages first
   const ps=[...new Set(P.filter(q=>q.p).map(q=>q.p))];
-  const sc=p=>{const qs=P.filter(q=>q.p===p);return qs.filter(q=>h[q.id]&&h[q.id].at(-1)).length/qs.length-(qs.some(q=>own(q,tr))?1:0)+Math.random()*.3};
+  const sc=p=>{const qs=P.filter(q=>q.p===p),d=qs[0].d||2,gap=tier?(d<tier?0.6*(tier-d):1.2*(d-tier)):0;return qs.filter(q=>h[q.id]&&h[q.id].at(-1)).length/qs.length-(qs.some(q=>own(q,tr))?1:0)+gap+Math.random()*.3};
   ps.sort((a,b)=>sc(a)-sc(b));
   const out=[];for(const p of ps){if(out.length>=k)break;out.push(...shuffle(P.filter(q=>q.p===p)).slice(0,6))}
   return out;
 }
 // Build Latihan n of a track from the analysis of all earlier Latihan
 function buildLevel(tr,n){
-  const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n);
+  const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n),tier=tierInfo(tr).tier;
+  const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?0.4:0.12}; // mostly current tier, some review below
   const size=boss?T.bossSize:T.size,readK=tr==='omnas'?(ST.omnasLv===3?8:7):tr==='iob'?5:3;
   const nonRead=size-readK;
   const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
-  const weight=(q,bias)=>(wrong(q)?4:fresh(q)?2:0.5)*(own(q,tr)?3:1)*(bias||1)*(0.5+Math.random());
+  const weight=(q,bias)=>(wrong(q)?4:fresh(q)?2:0.5)*(own(q,tr)?3:1)*tw(q)*(bias||1)*(0.5+Math.random());
   const chosen=new Set();
   let synCap=tr==='omnas'?Math.round(size*0.28):99; // plus passage-based synonym items, about 35-40% in total
   const synN=()=>[...chosen].filter(id=>byId[id].t==='syn').length;
@@ -596,9 +705,9 @@ function buildLevel(tr,n){
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*0.3));
   }
   let i=0;while(chosen.size<nonRead&&i<300){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
-  const pq=passageQs(P,h,focus.includes('read')?readK+2:readK,tr);
+  const pq=passageQs(P,h,focus.includes('read')?readK+2:readK,tr,tier);
   const list=shuffle([...chosen].slice(0,Math.max(size-pq.length,Math.round(size*0.6))).map(id=>byId[id])).concat(pq);
-  return {focus,list};
+  return {focus,list,tier};
 }
 
 // ---------- quiz ----------
@@ -618,6 +727,7 @@ function intro(){
     'Latihan ini aku susun dari hasil latihan sebelumnya. Kita fokus dulu ke materi ini:';
   app.innerHTML=`<div class="card pop">${olly('normal',esc(msg))}
    <h2>${esc(T.name)} · Latihan ${n}${boss?' (Bos)':''}</h2>
+   <p><span class="tier">${'★'.repeat(plan.tier)} ${esc(tierName(plan.tier))}</span></p>
    ${plan.focus.length?`<div class="focus">${plan.focus.map(t=>`<span>${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>
    <p class="muted">Soal yang pernah salah juga ikut diulang. Sisanya campuran materi lain${tr!=='umum'?' dengan gaya soal '+esc(T.name):''}.</p>`:''}
    <p class="muted">${plan.list.length} soal${boss?' · '+mins+' menit':''}${T.iob?' · skor IOB: benar +5, salah −1, kosong 0':''}</p>
@@ -636,7 +746,7 @@ function renderQ(){
    <div class="qhead"><span class="qnum">${S.i+1}/${S.list.length}</span>
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--coral))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:''}</div>
-   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])}</span>
+   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span>
    ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}</h3>${esc(pas.text)}</div>`:''}
    <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>
    <div class="opts">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
@@ -660,21 +770,26 @@ function finish(){
   clearInterval(window._tick);
   const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
   const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
-  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
+  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const ti=tierInfo(a.track),te=ti.ev[a.id]||{};const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+'\nTingkat soal: '+tierName(te.tier||ti.tier)+(te.n?' (benar '+te.pct+'% di soal tingkat ini)':'')+(te.up?'\nNAIK ke '+tierName(te.after)+'!':''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
   delete ST.progress[S.track];S=null;saveST();
   showResult(a,true);
 }
 function showResult(a,fresh){
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
   const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
-  const nextPlan=fresh?buildLevel(tr,a.level+1):null;
-  if(fresh){if(sr>=2)confetti(60);beep(sr>=1)}
+  const nextPlan=fresh?buildLevel(tr,a.level+1):null,ti=tierInfo(tr),te=ti.ev[a.id];
+  if(fresh){if(sr>=2||(te&&te.up))confetti(te&&te.up?120:60);beep(sr>=1)}
   const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length;
   const iobScore=5*c-(a.items.length-c-blank);
   app.innerHTML=`<div class="card pop" style="text-align:center">
     ${olly(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara!':sr===2?'Bagus sekali! Terus semangat!':sr===1?'Lumayan! Kita latih lagi bagian yang sulit, ya.':'Tidak apa-apa, belajar itu pelan-pelan. Yuk coba lagi!'))}
     <h2>${esc(T.name)} · Latihan ${a.level} selesai</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
     <div class="big">${c}/${a.items.length}</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.iob?` · skor IOB ${iobScore} dari ${5*a.items.length}`:''}</div></div>
+   ${te?`<div class="card tiercard ${te.up?'up':''}">${te.up?`${olly('happy',esc('Hebat! Kamu sudah paham soal '+tierName(te.tier)+'. Mulai sekarang soalnya naik ke '+tierName(te.after)+'!'))}`:''}
+    <h2>Tingkat soal: ${'★'.repeat(te.tier)} ${esc(tierName(te.tier))}</h2>
+    ${te.n?`<p>Soal Tingkat ${te.tier} di latihan ini: <b>${te.k} dari ${te.n} benar (${te.pct}%)</b>${te.pass?' ✓':''}</p>`:''}
+    ${!te.up&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
+    ${te.up&&te.after>=3?'<p>Ini tingkat tertinggi. Soal Mahir setara olimpiade kelas 5–6.</p>':''}</div>`:''}
    <div class="card"><h2>Analisis Latihan ${a.level}</h2>
     ${strong.length?`<p><b style="color:var(--ok)">Sudah kuat:</b> ${strong.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
     ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
@@ -762,7 +877,7 @@ function parentView(code){
   const row=tr=>{const ls=d.attempts.filter(a=>a.track===tr).sort((x,y)=>x.level-y.level),p=d.progress[tr];if(!ls.length&&!p)return '';
     const avg=ls.length?Math.round(ls.reduce((s,a)=>s+pctOf(a),0)/ls.length):null;
     return `<div class="card"><h2>${esc(TRACKS[tr].name)}</h2>
-     <p>${ls.length} latihan selesai${avg!==null?' · rata-rata nilai <b>'+avg+'</b>':''}${p?` · sedang mengerjakan Latihan ${p.level} (${picks(p)} dari ${p.list.length} soal sudah dijawab)`:''}</p>
+     <p>${ls.length} latihan selesai${avg!==null?' · rata-rata nilai <b>'+avg+'</b>':''} · <b>${esc(tierName(tierInfo(tr,d.attempts).tier))}</b>${p?` · sedang mengerjakan Latihan ${p.level} (${picks(p)} dari ${p.list.length} soal sudah dijawab)`:''}</p>
      ${ls.length?`<table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>${ls.slice().reverse().slice(0,10).map(a=>`<tr><td>Latihan ${a.level}</td><td>${new Date(a.at).toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.filter(x=>x.ok).length}/${a.items.length} (${pctOf(a)})</td></tr>`).join('')}</table>`:''}</div>`};
   app.innerHTML=`<div class="card pop">${olly('normal','Ini laporan progres anak. Laporan ini hanya untuk dilihat, tidak mengubah apa pun.')}
    <h2>Progres anak</h2><p class="muted">Data per ${when?when.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})+' pukul '+when.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}):'-'} · ${d.attempts.length} latihan selesai · ${d.attempts.reduce((s,a)=>s+a.items.length,0)} soal dijawab</p>
@@ -800,6 +915,7 @@ function home(){
   <div class="card">${olly('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px">${esc(T.sub)}</p>
    ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
+   ${(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
    <div class="map" id="map"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
       <span class="disc">${locked?LOCK:i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
