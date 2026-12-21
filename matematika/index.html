@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <script src="../notify.js?v=6"></script>
-<script src="../music.js?v=1"></script>
+<script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
@@ -1012,7 +1012,7 @@ function beep(kind){if(!sound)return;try{ac=ac||new (window.AudioContext||window
 function confetti(n){const cols=['#ffd84d','#ff8a3d','#3d6ff0','#1fa774','#9b5de5'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
 const sndBtn=document.getElementById('snd');
 const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'Matikan suara':'Nyalakan suara')};drawSnd();
-sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd();if(window.bgm){if(!sound)bgm.stop();else if(S)musicQ()}};
+sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd();if(window.bgm){if(!sound)bgm.stop();else{if(!bgm.enabled())bgm.toggle();if(S)musicQ();else pageMusic()}}};
 
 // ---------- tracks ----------
 const TRACKS={
@@ -1094,7 +1094,7 @@ function saveProgress(){if(S)ST.progress[S.track]={upd:Date.now(),level:S.level,
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
   const list=p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}});if(!list.length)return null;
   return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),list}}
-function intro(){window.bgm&&bgm.stop();
+function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
@@ -1121,6 +1121,8 @@ function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRAC
 const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
 // background music while answering (music.js); the purple note button switches it on or off
 const MNOTE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="16.5" cy="16" r="3" fill="currentColor"/></svg>';
+// on the map, start and result screens: this island's own tune (needs the first tap on the page)
+function pageMusic(){if(!window.bgm)return;if(sound&&bgm.enabled())bgm.start('angka');else bgm.stop()}
 function musicQ(){if(!window.bgm)return;const m=document.getElementById('mus');const on=sound&&bgm.enabled();
   if(on)bgm.start(S&&S.exam?'boss':'main');else bgm.stop();
   if(m){m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Matikan musik':'Nyalakan musik');
@@ -1167,7 +1169,7 @@ function finish(){
   showResult(a,true);
   try{window.HADIAH&&HADIAH.celebrate()}catch(e){}
 }
-function showResult(a,fresh,quiet){window.bgm&&bgm.stop();
+function showResult(a,fresh,quiet){pageMusic();
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
   const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
   const nextPlan=fresh?buildLevel(tr,a.level+1):null;
@@ -1290,7 +1292,7 @@ function openFromHash(){const h=location.hash||'';if(!h.startsWith('#lihat-'))re
 window.addEventListener('hashchange',()=>{if(!S)openFromHash()});
 
 // ---------- home / map ----------
-function home(){window.bgm&&bgm.stop();
+function home(){pageMusic();
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
   const totalCoins=store.attempts.filter(a=>a.level).reduce((s,a)=>s+(a.items.length?a.items.filter(x=>x.ok).length:Math.round((a.pct||0)/5)),0);
