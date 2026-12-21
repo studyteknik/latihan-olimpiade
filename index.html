@@ -73,6 +73,15 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 .shop .it.on{background:#fff6cf;border-color:#b98b00}.shop .it svg.pv{width:84px;height:84px}
 .shop .it button{font:800 15px Nunito,sans-serif;border:3px solid var(--edge);border-radius:12px;padding:6px 10px;min-height:42px;width:100%;cursor:pointer;background:var(--sun);color:#3d2f00;display:flex;align-items:center;justify-content:center;gap:4px}
 .shop .it button svg{width:18px;height:18px}.shop .it button:disabled{background:#e4e7f2;color:#8a91b4;cursor:default}.shop .it button.w{background:#fff}.shop .it button.w.on{background:var(--ok);color:#fff}
+.evc{background:linear-gradient(135deg,#6a3fc4,#c2338f);color:#fff;border:4px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);padding:12px 14px;margin-top:18px;font-weight:700}
+.evc b.t{display:block;font:800 23px/1.1 "Baloo 2",sans-serif;color:var(--sun);margin-bottom:4px}.evc .row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.evc a{flex:1 1 140px;text-align:center;text-decoration:none;font:800 16px Nunito,sans-serif;background:var(--sun);color:#3d2f00;border:3px solid var(--edge);border-radius:14px;padding:10px;box-shadow:0 4px 0 var(--edge)}
+.evc a.done{background:#e4e7f2;color:#5a6390}.evc.soon{background:#fff;color:var(--ink)}.evc.soon b.t{color:#6a3fc4;font-size:19px}
+.wkc{display:flex;gap:12px;align-items:center;background:#fff;border:4px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);padding:10px 14px;margin-top:18px}
+.wkc>svg{width:86px;height:86px;flex:none}.wkc.lock>svg{filter:grayscale(.85) opacity(.55)}.wkc b{font:800 20px/1.1 "Baloo 2",sans-serif;display:block}.wkc span{font-weight:700;color:var(--soft);font-size:14px}
+.pbar{height:14px;border-radius:8px;background:#e4e7f2;border:2.5px solid var(--edge);overflow:hidden;margin:6px 0 2px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--sun),var(--org))}
+.shop h3{grid-column:1/-1;margin:8px 0 0;font:800 18px "Baloo 2",sans-serif}.shop h3 small{font:700 13px Nunito,sans-serif;color:var(--soft)}
+.shop .it.lim{background:#fff0fb;border-color:#c2338f}.shop .it .tag{font-size:11px;font-weight:800;background:#c2338f;color:#fff;border-radius:8px;padding:1px 6px}.shop .it .req{font-size:12px;color:var(--soft);font-weight:700}
 .mirror{display:flex;align-items:center;gap:12px;margin-bottom:10px}.mirror svg{width:110px;height:110px;flex:none}
 .mus{flex:none;min-height:44px;min-width:44px;padding:8px;border-radius:14px;border:3px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;position:relative;cursor:pointer}
 .mus.on{background:#9b5de5}
@@ -128,6 +137,8 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 </div>
 
 <div class="streak" id="streak"></div>
+<div id="eventCard"></div>
+<div class="wkc" id="weekly"></div>
 
 <details class="box" id="toko"><summary><svg id="tokoPipo" viewBox="0 0 80 80" aria-hidden="true"></svg><span>Toko Pipo<small id="tokoSub">Pakai koinmu untuk mendandani Pipo</small></span></summary>
   <div class="mirror"><svg id="mirror" viewBox="0 0 80 80" aria-hidden="true"></svg><div id="mirrorTxt" style="font-weight:800"></div></div>
@@ -146,7 +157,7 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 </details>
 </main>
 <script src="notify.js?v=6"></script>
-<script src="hadiah.js?v=1"></script>
+<script src="hadiah.js?v=2"></script>
 <script src="music.js?v=2"></script>
 <script>
 // Home page tune "Petualangan Juara" from the first tap; the purple note button switches music on or off
@@ -198,21 +209,34 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
     for(i=6;i>=0;i--){var x=new Date(d0);x.setDate(x.getDate()-i);x.setHours(12);w+='<i class="'+(on[x.toDateString()]?'on':'')+(i===0?' t':'')+'">'+DN[x.getDay()].slice(0,2)+'</i>'}
     document.getElementById('streak').innerHTML='<span class="fl" aria-hidden="true">'+(s.streak?'🔥':'🌱')+'</span><div><b>'+(s.streak?s.streak+' hari berturut-turut':'Mulai apimu hari ini!')+'</b><span>'+
       (s.streak&&!s.today?'Latihan hari ini supaya apinya tetap menyala. ':s.today?'Hari ini sudah latihan. Hebat! ':'Selesaikan 1 latihan atau jawab 5 soal. ')+(g?'Stiker berikutnya di hari ke-'+g+'.':'')+'</span><div class="week">'+w+'</div></div>';
+    // event today (optional) or the next one
+    var ec=document.getElementById('eventCard'),xm=R.eventFor('m'),xe=R.eventFor('e');
+    if(xm){var E=xm.E,lk=function(x,href,nm){return x.done?'<a class="done" href="'+href+'">'+nm+': '+x.done.c+'/'+x.done.n+' ✓</a>':'<a href="'+href+'#event">'+nm+' ▶</a>'};
+      ec.className='evc';ec.innerHTML='<b class="t">⚡ '+E.name+'</b>'+E.desc+(E.st?' Benar '+E.need+' dari '+E.n+' dapat stiker spesial!':'')+' Bisa di tiap pulau, boleh dilewati.<div class="row">'+lk(xm,'matematika/','Pulau Angka')+lk(xe,'inggris/','Pulau Kata')+'</div>'}
+    else{var ne=R.nextEvent();if(ne){ec.className='evc soon';ec.innerHTML='<b class="t">⚡ Event berikutnya '+ne.when+': '+ne.e.name+'</b><span style="color:var(--soft)">'+ne.e.desc+'</span>'}else ec.innerHTML=''}
+    // weekly challenge
+    var wk=R.weekly(),wc=document.getElementById('weekly');wc.className='wkc'+(wk.done?'':' lock');
+    wc.innerHTML=R.stickerSVG(wk.st)+'<div style="flex:1"><span>Tantangan minggu ini'+(wk.tier?' · level '+(wk.tier+1):'')+'</span><b>'+(wk.done?'Selesai! Stiker '+wk.st.n+' sudah jadi milikmu':wk.desc)+'</b>'+
+      '<div class="pbar"><i style="width:'+Math.round(100*wk.prog/wk.goal)+'%"></i></div><span>'+wk.prog+' / '+wk.goal+' · '+(wk.done?'Tantangan baru hari Senin':'hadiah: stiker '+wk.st.n+' · sisa '+wk.daysLeft+' hari')+'</span></div>';
     // shop
     var own=R.owned(),wear=R.wear();
     document.getElementById('tokoSub').textContent='Koinmu: '+wallet+' · '+own.length+' barang';
     document.getElementById('mirrorTxt').textContent=own.length?'Ketuk "Pakai" untuk ganti gaya Pipo.':'Beli barang pertama untuk Pipo! Koin didapat dari setiap jawaban benar.';
-    document.getElementById('shop').innerHTML=R.SHOP.map(function(it){var o={};o[it.slot]=it.id;var has=own.indexOf(it.id)>=0,worn=wear[it.slot]===it.id;
-      return '<div class="it'+(worn?' on':'')+'"><svg class="pv" viewBox="0 0 80 80" aria-hidden="true">'+R.dress(PIPO,o).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>'+it.n+
-       (has?'<button class="w'+(worn?' on':'')+'" data-w="'+it.id+'">'+(worn?'Dipakai ✓':'Pakai')+'</button>':'<button data-b="'+it.id+'"'+(wallet<it.p?' disabled':'')+'>'+COIN+it.p+'</button>')+'</div>'}).join('');
+    var lim=R.limited(),card=function(it){var o={};o[it.slot]=it.id;var has=own.indexOf(it.id)>=0,worn=wear[it.slot]===it.id,ok=R.reqOK(it);
+      return '<div class="it'+(worn?' on':it.lim?' lim':'')+'">'+(it.lim&&!has?'<span class="tag">Hanya minggu ini</span>':'')+'<svg class="pv" viewBox="0 0 80 80" aria-hidden="true">'+R.dress(PIPO,o).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>'+it.n+
+       (has?'<button class="w'+(worn?' on':'')+'" data-w="'+it.id+'">'+(worn?'Dipakai ✓':'Pakai')+'</button>':(ok?'':'<span class="req">🔒 Buka dengan stiker '+R.reqName(it)+'</span>')+'<button data-b="'+it.id+'"'+(wallet<it.p||!ok?' disabled':'')+'>'+COIN+it.p+'</button>')+'</div>'};
+    var mine=R.SHOP.filter(function(it){return it.lim&&own.indexOf(it.id)>=0});
+    document.getElementById('shop').innerHTML='<h3>Edisi minggu ini <small>· berganti hari Senin</small></h3>'+lim.map(card).join('')+'<h3>Barang tetap</h3>'+R.SHOP.filter(function(it){return !it.lim}).map(card).join('')+(mine.length?'<h3>Koleksi edisi khusus</h3>'+mine.filter(function(it){return lim.indexOf(it)<0}).map(card).join(''):'');
     Array.prototype.forEach.call(document.querySelectorAll('#shop [data-b]'),function(b){b.onclick=function(){if(R.buy(b.dataset.b)){rewards();try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),gn=c.createGain();o.frequency.value=880;gn.gain.value=.08;o.connect(gn);gn.connect(c.destination);o.start();o.frequency.setValueAtTime(1320,c.currentTime+.1);o.stop(c.currentTime+.25)}catch(e){}}}});
     Array.prototype.forEach.call(document.querySelectorAll('#shop [data-w]'),function(b){b.onclick=function(){R.wearToggle(b.dataset.w);rewards()}});
     // album
     var got=R.got(),earned=R.earned().map(function(x){return x.id});
-    document.getElementById('albumSub').textContent=earned.length+' dari '+R.STK.length+' stiker';
+    var extra=R.earned().filter(function(x){return R.STK.indexOf(x)<0});
+    document.getElementById('albumSub').textContent=earned.length+' stiker · '+(R.STK.length-R.STK.filter(function(x){return earned.indexOf(x.id)>=0}).length)+' lagi menunggu, plus stiker mingguan dan event';
     var first=R.STK.filter(function(x){return earned.indexOf(x.id)>=0})[0]||R.STK[1];document.getElementById('albumIc').innerHTML=R.stickerSVG(first).replace(/^<svg[^>]*>|<\/svg>$/g,'');
-    document.getElementById('stk').innerHTML=R.STK.map(function(x,k){var has=earned.indexOf(x.id)>=0;return '<button class="'+(has?'':'lock')+'" data-k="'+k+'" aria-label="'+x.n+(has?'':' (belum didapat)')+'">'+R.stickerSVG(x)+(has?x.n:x.why)+'</button>'}).join('');
-    Array.prototype.forEach.call(document.querySelectorAll('#stk button'),function(b){b.onclick=function(){var x=R.STK[+b.dataset.k];if(earned.indexOf(x.id)>=0)R.show([x],0,true)}});
+    var ALL=extra.slice().reverse().concat(R.STK);
+    document.getElementById('stk').innerHTML=ALL.map(function(x,k){var has=earned.indexOf(x.id)>=0;return '<button class="'+(has?'':'lock')+'" data-k="'+k+'" aria-label="'+x.n+(has?'':' (belum didapat)')+'">'+R.stickerSVG(x)+(has?x.n:x.why)+'</button>'}).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#stk button'),function(b){b.onclick=function(){var x=ALL[+b.dataset.k];if(earned.indexOf(x.id)>=0)R.show([x],0,true)}});
   }
   rewards();if(window.HADIAH){HADIAH.onload=rewards;if(HADIAH.celebrate(true))setTimeout(rewards,1200)}
   if(location.hash==='#toko'){document.getElementById('toko').open=true;setTimeout(function(){document.getElementById('toko').scrollIntoView({behavior:'smooth'})},300)}

@@ -11,7 +11,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <script src="../notify.js?v=6"></script>
 <script src="../music.js?v=2"></script>
-<script src="../hadiah.js?v=1"></script>
+<script src="../hadiah.js?v=2"></script>
 
 <title>Latihan Olimpiade Bahasa Inggris</title>
 <meta name="claude:search" content="Petualangan Pulau Kata: latihan olimpiade bahasa Inggris untuk anak SD, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot Pipo, monster kata per materi, koin, jurus langkah demi langkah dan soal yang bisa dibacakan. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
@@ -976,7 +976,7 @@ function buildLevel(tr,n){
 // ---------- quiz ----------
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function saveProgress(){if(S)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
+function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
   return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,p.list.length-1),began:p.began,exam:isBoss(tr,p.level),
     list:p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}})}}
@@ -1011,14 +1011,23 @@ function musicQ(){if(!window.bgm)return;const m=document.getElementById('mus');c
   if(on)bgm.start(S&&S.exam?'boss':'main');else bgm.stop();
   if(m){m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Matikan musik':'Nyalakan musik');
    m.onclick=()=>{if(!sound){sound=true;try{localStorage.setItem(SKEY,'1')}catch(e){}drawSnd();if(!bgm.enabled())bgm.toggle()}else bgm.toggle();musicQ()}}}
+// ---------- event (hadiah.js): optional, a few questions from the weakest topics, big coins; does not change the latihan number ----------
+const SUBJ='e';
+function startEvent(){const x=window.HADIAH&&HADIAH.eventFor(SUBJ);if(!x||x.done)return;const E=x.E,tr=ST.track,h=history(),st=topicStats();
+  const ti=typeof tierInfo==='function'?tierInfo(tr).tier:9,P=pool(tr).filter(q=>!q.p&&(!q.d||q.d<=ti));
+  const weak=Object.keys(TOPICS).filter(t=>st[t]&&st[t].pct!==null&&st[t].level!=='good'&&P.some(q=>q.t===t)).sort((a,b)=>st[a].pct-st[b].pct).slice(0,3);
+  const w=q=>(weak.includes(q.t)?5:1)*(h[q.id]&&!h[q.id].at(-1)?3:h[q.id]?1:1.5)*(0.5+Math.random());
+  const list=P.slice().sort((a,b)=>w(b)-w(a)).slice(0,E.n);if(!list.length)return;
+  S={track:tr,level:0,event:E,focus:weak,list:list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:false};renderQ();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{if(!S&&e.target.closest&&e.target.closest('#hd-evgo'))startEvent()});
 function renderQ(){
   const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
   const pas=q.p?PASSAGES[q.p]:null;
   const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
   const long=it.opts.some(o=>o.t.length>14);
-  const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,justOk=ans&&!S.exam&&it.opts[it.pick].ok;
+  const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length*(S.event?S.event.pts:1),justOk=ans&&!S.exam&&it.opts[it.pick].ok;
   app.innerHTML=`<div class="card pop">
-   <div class="qhead"><span class="qnum">Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
+   <div class="qhead"><span class="qnum">${S.event?'⚡ ':''}Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
    <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
@@ -1038,7 +1047,7 @@ function renderQ(){
   app.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();say(b.dataset.say==='p'?pas.title+'. '+pas.text:q.q)});
   musicQ();
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;if(it.pick===null&&window.HADIAH)HADIAH.mark();it.pick=+b.dataset.k;saveProgress();
-    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(1)}}renderQ()});
+    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(S.event?S.event.pts:1)}}renderQ()});
   const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(canSay)speechSynthesis.cancel();if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
   const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
   document.getElementById('pause').onclick=()=>{if(canSay)speechSynthesis.cancel();clearInterval(window._tick);saveProgress();S=null;home()};
@@ -1046,6 +1055,9 @@ function renderQ(){
 function analyse(items){const byT={};for(const {q:id,ok} of items){const q=byId[id];if(!q)continue;const t=q.t;byT[t]=byT[t]||[0,0];byT[t][0]+=ok;byT[t][1]++}return byT}
 function finish(){
   clearInterval(window._tick);
+  if(S.event){const E=S.event,c=S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,n=S.list.length;S=null;pageMusic();
+    const r=window.HADIAH?HADIAH.eventDone(SUBJ,c,n):{c,n,coins:0};app.innerHTML=HADIAH.eventResultHTML(r,E,robi(c>=n-1?'happy':'normal',c>=n-1?'Hebat! Monster kuatnya mulai kalah!':'Bagus, kamu sudah berani ikut event!'),COIN);
+    if(c>=Math.ceil(n/2))confetti(60);beep(c>=Math.ceil(n/2));document.getElementById('hd-home').onclick=home;window.scrollTo(0,0);try{HADIAH.celebrate(true)}catch(e){}return}
   const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
   const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
   store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const ti=tierInfo(a.track),te=ti.ev[a.id]||{};const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+'\nTingkat soal: '+tierName(te.tier||ti.tier)+(te.n?' (benar '+te.pct+'% di soal tingkat ini)':'')+(te.up?'\nNAIK ke '+tierName(te.after)+'!':''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
@@ -1194,7 +1206,7 @@ function home(){pageMusic();
   const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
   const xs=[50,22,50,78],weak=Object.keys(st).filter(k=>st[k].level==='weak');
   const greet=n===1&&!inprog?`Halo! Aku Pipo. Ayo berpetualang di Pulau Kata! Ketuk tombol kuning untuk mulai.`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Ada monster kata yang menunggumu!`;
-  app.innerHTML=`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  app.innerHTML=(window.HADIAH?HADIAH.eventBanner(SUBJ):'')+`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
   <div class="card">${robi('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}</p>
    ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
@@ -1229,6 +1241,7 @@ function home(){pageMusic();
 document.getElementById('foot').innerHTML=`<details><summary>Sumber soal</summary><p>Soal disusun mengikuti format, materi dan tingkat kesulitan olimpiade bahasa Inggris berikut (bukan salinan kata per kata). Contoh soal dan info lombanya bisa dibuka di:</p>
  <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul></details>`;
 if(!checkHash())home();
+if(location.hash==='#event'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(startEvent,200)}
 
 // ---------- account sync: every answer, every finished Latihan ----------
 let lsOK=false;try{localStorage.setItem('eng-olymp-test','1');lsOK=localStorage.getItem('eng-olymp-test')==='1'}catch(e){}

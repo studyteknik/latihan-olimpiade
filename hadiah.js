@@ -7,7 +7,7 @@
 (function(){
   var KEY='lat-hadiah-v1',DAYMIN=5;
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
-  var H=read(KEY)||{};H.spent=H.spent||0;H.owned=H.owned||[];H.wear=H.wear||{};H.days=H.days||{};H.got=H.got||{};H.seen=H.seen||[];
+  var H=read(KEY)||{};H.spent=H.spent||0;H.owned=H.owned||[];H.wear=H.wear||{};H.days=H.days||{};H.got=H.got||{};H.seen=H.seen||[];H.bonus=H.bonus||0;H.ev=H.ev||{};H.extra=H.extra||[];
   // IndexedDB mirror, so purchases survive if localStorage is cleared
   function idb(fn){try{var r=indexedDB.open('lat-hadiah',1);r.onupgradeneeded=function(){r.result.createObjectStore('kv')};r.onsuccess=function(){try{fn(r.result.transaction('kv','readwrite').objectStore('kv'))}catch(e){}}}catch(e){}}
   function save(){var v=JSON.stringify(H);try{localStorage.setItem(KEY,v)}catch(e){}idb(function(s){s.put(v,KEY)})}
@@ -21,6 +21,7 @@
   function stats(){
     var m=att('mat-olymp-v1'),e=att('eng-olymp-v1'),all=m.concat(e),earned=0,set={},best=0,cur=0;
     all.forEach(function(a){earned+=okN(a);if(a.at&&!a.syn)set[dkey(a.at)]=1});
+    earned+=H.bonus;
     for(var k in H.days)if(H.days[k]>=DAYMIN)set[k]=1;
     // streaks: walk every day from the first active day up to today
     var keys=Object.keys(set);if(keys.length){
@@ -31,7 +32,8 @@
       while(set[dkey(z)]){cur++;z.setDate(z.getDate()-1)}
     }
     return {m:m,e:e,earned:earned,balance:Math.max(0,earned-H.spent),streak:cur,best:best,today:!!set[dkey(Date.now())],
-      perfect:all.some(function(a){return pct(a)===100}),boss:all.some(function(a){return a.mode==='boss'&&pct(a)>=60}),n:all.length};
+      perfect:all.some(function(a){return pct(a)===100}),boss:all.some(function(a){return a.mode==='boss'&&pct(a)>=60}),n:all.length,set:set,
+      evN:Object.keys(H.ev).length,evPerfect:Object.keys(H.ev).some(function(k){var r=H.ev[k];return r.n>=5&&r.c===r.n}),wkN:H.extra.filter(function(x){return x.wk!=null}).length};
   }
 
   // ---------- stickers (all original) ----------
@@ -54,6 +56,25 @@
    perfect:'<circle cx="50" cy="50" r="28" fill="#fff" stroke="#ef476f" stroke-width="5"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="900" font-family="Arial Black,Arial,sans-serif" fill="#ef476f">100</text><path d="M24 30q-6-8 2-14M76 30q6-8-2-14" stroke="#ef476f" stroke-width="3" fill="none" stroke-linecap="round"/>',
    boss:'<path d="M26 74V44q0-22 24-22t24 22v30l-8-6-8 6-8-6-8 6-8-6z" fill="#9b5de5" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M32 26l-6-10 12 6M68 26l6-10-12 6" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 42q5-6 10 0M54 42q5-6 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M42 52q8 8 16 0" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="34" cy="50" r="3.5" fill="#ff6f8a" opacity=".8"/><circle cx="66" cy="50" r="3.5" fill="#ff6f8a" opacity=".8"/>',
    stack:'<rect x="24" y="62" width="52" height="11" rx="3" fill="#4d96ff" stroke="#1b2340" stroke-width="2.5"/><rect x="28" y="51" width="46" height="11" rx="3" fill="#ef476f" stroke="#1b2340" stroke-width="2.5"/><rect x="22" y="40" width="50" height="11" rx="3" fill="#06d6a0" stroke="#1b2340" stroke-width="2.5"/><rect x="30" y="29" width="42" height="11" rx="3" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5"/><path d="M60 16l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#ff8a3d" stroke="#1b2340" stroke-width="1.5"/>'
+   ,moon:'<path d="M58 20a30 30 0 1 0 14 44a24 24 0 1 1-14-44z" fill="#ffe27a" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><circle cx="40" cy="48" r="3" fill="#1b2340"/><path d="M36 58q6 4 12 0" stroke="#1b2340" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M72 24l2 4 4 1-4 2-2 4-2-4-4-2 4-1z" fill="#fff"/>'
+   ,ship:'<path d="M50 18v40" stroke="#1b2340" stroke-width="3"/><path d="M52 20q20 16 18 34H52z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M48 26q-14 12-14 28h14z" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 60h56l-8 14H30z" fill="#e63946" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M16 80q8-4 17 0t17 0 17 0 17 0" stroke="#4d96ff" stroke-width="3" fill="none"/>'
+   ,whale:'<path d="M14 56q0-22 34-22q30 0 34 22q-4 18-34 18q-34 0-34-18z" fill="#4d96ff" stroke="#1b2340" stroke-width="3"/><path d="M80 52q10-10 10-20q-8 4-12 14" fill="#4d96ff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 62q30 12 60 0" fill="#cfe9ff"/><circle cx="32" cy="50" r="3.5" fill="#1b2340"/><path d="M40 30q-4-10 2-14M40 30q4-10 10-12" stroke="#4d96ff" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   ,mushroom:'<path d="M18 50q0-28 32-28t32 28z" fill="#ef476f" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><circle cx="36" cy="38" r="5" fill="#fff"/><circle cx="58" cy="32" r="4" fill="#fff"/><circle cx="66" cy="44" r="3.5" fill="#fff"/><path d="M38 50h24v20q0 6-12 6t-12-6z" fill="#fff6e0" stroke="#1b2340" stroke-width="3"/><circle cx="45" cy="60" r="2.5" fill="#1b2340"/><circle cx="55" cy="60" r="2.5" fill="#1b2340"/>'
+   ,kite:'<path d="M50 14l22 24-22 30-22-30z" fill="#ff8a3d" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M50 14v54M28 38h44" stroke="#1b2340" stroke-width="2"/><path d="M50 68q-6 6 0 10t0 10" stroke="#1b2340" stroke-width="2" fill="none"/><path d="M44 76l6 2-6 3zM56 84l-6 2 6 3z" fill="#4d96ff"/>'
+   ,cactus:'<path d="M42 76V30q0-8 8-8t8 8v46z" fill="#5bc236" stroke="#1b2340" stroke-width="3"/><path d="M42 50H32q-6 0-6-6v-8" fill="none" stroke="#1b2340" stroke-width="9" stroke-linecap="round"/><path d="M42 50H32q-6 0-6-6v-8" fill="none" stroke="#5bc236" stroke-width="4" stroke-linecap="round"/><path d="M58 44h8q6 0 6-6v-6" fill="none" stroke="#1b2340" stroke-width="9" stroke-linecap="round"/><path d="M58 44h8q6 0 6-6v-6" fill="none" stroke="#5bc236" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="20" r="5" fill="#ff6fb5" stroke="#1b2340" stroke-width="2"/><rect x="32" y="72" width="36" height="8" rx="3" fill="#c98a3c" stroke="#1b2340" stroke-width="2.5"/>'
+   ,balloon:'<path d="M50 14q22 0 22 24q0 18-22 30q-22-12-22-30q0-24 22-24z" fill="#ff595e" stroke="#1b2340" stroke-width="3"/><path d="M38 24q-4 10 2 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M50 68l-4 6h8z" fill="#ff595e" stroke="#1b2340" stroke-width="2"/><path d="M50 74q-6 6 0 12" stroke="#1b2340" stroke-width="2" fill="none"/>'
+   ,turtle:'<ellipse cx="50" cy="54" rx="26" ry="18" fill="#2a9d8f" stroke="#1b2340" stroke-width="3"/><path d="M38 44l12-6 12 6v12l-12 6-12-6z" fill="#8ac926" stroke="#1b2340" stroke-width="2"/><circle cx="82" cy="50" r="8" fill="#8ac926" stroke="#1b2340" stroke-width="2.5"/><circle cx="84" cy="48" r="2" fill="#1b2340"/><ellipse cx="34" cy="72" rx="7" ry="4" fill="#8ac926" stroke="#1b2340" stroke-width="2"/><ellipse cx="66" cy="72" rx="7" ry="4" fill="#8ac926" stroke="#1b2340" stroke-width="2"/>'
+   ,planet:'<circle cx="50" cy="50" r="20" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/><path d="M34 44q16 6 32 0" stroke="#d9661a" stroke-width="3" fill="none"/><ellipse cx="50" cy="52" rx="34" ry="9" fill="none" stroke="#ffd84d" stroke-width="4" transform="rotate(-15 50 52)"/><circle cx="22" cy="24" r="2" fill="#fff"/><circle cx="78" cy="28" r="2.5" fill="#fff"/><circle cx="74" cy="76" r="2" fill="#fff"/>'
+   ,butterfly:'<path d="M50 50q-10-30-30-24q-8 14 30 24z" fill="#9b5de5" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 50q10-30 30-24q8 14-30 24z" fill="#9b5de5" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 52q-8 22-24 18q-2-12 24-18zM50 52q8 22 24 18q2-12-24-18z" fill="#ff6fb5" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 36v36" stroke="#1b2340" stroke-width="4" stroke-linecap="round"/><path d="M50 36q-4-8-8-10M50 36q4-8 8-10" stroke="#1b2340" stroke-width="2" fill="none"/>'
+   ,firework:'<g stroke-width="3.5" stroke-linecap="round"><path d="M50 50L50 18M50 50L78 36M50 50L72 72M50 50L28 72M50 50L22 36" stroke="#ffd84d"/><path d="M50 50L66 22M50 50L80 56M50 50L50 82M50 50L20 56M50 50L34 22" stroke="#ff6fb5"/></g><circle cx="50" cy="50" r="6" fill="#fff"/>'
+   ,flower:'<g stroke="#1b2340" stroke-width="2.5"><circle cx="50" cy="30" r="11" fill="#ff6fb5"/><circle cx="68" cy="44" r="11" fill="#ff6fb5"/><circle cx="62" cy="64" r="11" fill="#ff6fb5"/><circle cx="38" cy="64" r="11" fill="#ff6fb5"/><circle cx="32" cy="44" r="11" fill="#ff6fb5"/><circle cx="50" cy="50" r="10" fill="#ffd84d"/></g>'
+   ,pencil:'<path d="M28 72l6-16 34-34 10 10-34 34z" fill="#ffd84d" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M28 72l6-16 10 10z" fill="#ffe3a3" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M62 28l10 10" stroke="#1b2340" stroke-width="3"/><path d="M68 22l10 10 4-4q2-4-2-8l-2-2q-4-4-8-2z" fill="#ff6fb5" stroke="#1b2340" stroke-width="2.5"/>'
+   ,flag:'<path d="M30 16v64" stroke="#1b2340" stroke-width="4" stroke-linecap="round"/><path d="M32 20q20-6 40 0v16q-20-6-40 0z" fill="#e63946" stroke="#1b2340" stroke-width="2.5"/><path d="M32 36q20-6 40 0v16q-20-6-40 0z" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>'
+   ,heart:'<path d="M50 78Q18 56 18 36q0-14 14-16q12 0 18 12q6-12 18-12q14 2 14 16q0 20-32 42z" fill="#ef476f" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M30 34q2-6 8-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'
+   ,shield:'<path d="M50 16l28 10v20q0 22-28 34q-28-12-28-34V26z" fill="#4d96ff" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M50 30l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z" fill="#ffd84d" stroke="#1b2340" stroke-width="2"/>'
+   ,bolt:'<path d="M56 14L26 54h20l-6 32 32-42H52z" fill="#ffd84d" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/>'
+   ,target:'<circle cx="50" cy="50" r="28" fill="#fff" stroke="#1b2340" stroke-width="3"/><circle cx="50" cy="50" r="20" fill="#ef476f"/><circle cx="50" cy="50" r="12" fill="#fff"/><circle cx="50" cy="50" r="5" fill="#ef476f"/><path d="M50 50L80 20" stroke="#1b2340" stroke-width="3"/><path d="M80 20l-8 0 0-6M80 20l0 8 6 0" stroke="#1b2340" stroke-width="2.5" fill="none"/>'
+   ,medal:'<path d="M36 14l14 26 14-26" fill="none" stroke="#4d96ff" stroke-width="8"/><circle cx="50" cy="56" r="20" fill="#ffd84d" stroke="#1b2340" stroke-width="3"/><path d="M50 44l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffb703" stroke="#1b2340" stroke-width="1.5"/>'
   };
   var STK=[
    {id:'s2',n:'Tunas Rajin',why:'Latihan 2 hari berturut-turut',ic:'sprout',bg:'#c8f7b0',t:function(s){return s.best>=2}},
@@ -70,6 +91,11 @@
    {id:'e1',n:'Penjelajah Pulau Kata',why:'Selesai latihan Bahasa Inggris pertama',ic:'book',bg:'#c9f0e4',t:function(s){return s.e.length>0}},
    {id:'two',n:'Dua Pulau',why:'Sudah main di Pulau Angka dan Pulau Kata',ic:'two',bg:'#bfe7ff',t:function(s){return s.m.length>0&&s.e.length>0}},
    {id:'n10',n:'Menara Latihan',why:'Selesai 10 latihan',ic:'stack',bg:'#fff1a8',t:function(s){return s.n>=10}},
+   {id:'ev1',n:'Kilat Pertama',why:'Ikut event pertama',ic:'bolt',bg:'#e7d4ff',t:function(s){return s.evN>=1}},
+   {id:'ev5',n:'Pemburu Event',why:'Ikut 5 event',ic:'target',bg:'#ffe0ea',t:function(s){return s.evN>=5}},
+   {id:'ev15',n:'Medali Event',why:'Ikut 15 event',ic:'medal',bg:'#cfe9ff',t:function(s){return s.evN>=15}},
+   {id:'cu',n:'Perisai Juara',why:'Semua benar di satu event (minimal 5 soal)',ic:'shield',bg:'#fff1a8',t:function(s){return s.evPerfect}},
+   {id:'wk3',n:'Tiga Tantangan',why:'Selesaikan 3 tantangan mingguan',ic:'trophy',bg:'#c8f7b0',t:function(s){return s.wkN>=3}},
    {id:'c50',n:'Kantong Koin',why:'Kumpulkan 50 koin',ic:'bag',bg:'#ffeccc',t:function(s){return s.earned>=50}},
    {id:'c200',n:'Peti Harta',why:'Kumpulkan 200 koin',ic:'chest',bg:'#ffe3c2',t:function(s){return s.earned>=200}},
    {id:'c500',n:'Gunung Emas',why:'Kumpulkan 500 koin',ic:'coins',bg:'#fff1a8',t:function(s){return s.earned>=500}},
@@ -85,27 +111,110 @@
       '<g transform="translate(10 6)">'+body+'</g><rect x="8" y="106" width="104" height="26" rx="13" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5"/>'+
       '<text x="60" y="124" text-anchor="middle" font-size="'+(st.n.length>16?9.5:12)+'" font-weight="800" font-family="Arial Rounded MT Bold,Arial,sans-serif" fill="#1b2340">'+esc(st.n)+'</text></svg>';
   }
-  function earnedList(){var s=stats();return STK.filter(function(x){return x.t(s)})}
+  function earnedList(){var s=stats();return STK.filter(function(x){return x.t(s)}).concat(H.extra)}
+
+  // ---------- weekly challenge: a new goal and a new sticker every Monday, all from normal practice ----------
+  var DAY=864e5,W0=new Date(2026,0,5).getTime(); // a Monday
+  function monday(t){var d=new Date(t||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
+  function wkOf(t){return Math.round((monday(t).getTime()-W0)/(7*DAY))}
+  var THEMES=[{n:'Bulan Sabit',ic:'moon',bg:'#1b2a6b'},{n:'Kapal Layar',ic:'ship',bg:'#cfe9ff'},{n:'Paus Biru',ic:'whale',bg:'#bdf0ff'},{n:'Jamur Ajaib',ic:'mushroom',bg:'#fff1a8'},
+    {n:'Layang-layang',ic:'kite',bg:'#d9f4ff'},{n:'Kaktus Ceria',ic:'cactus',bg:'#ffeccc'},{n:'Balon Merah',ic:'balloon',bg:'#e7d4ff'},{n:'Penyu Laut',ic:'turtle',bg:'#c9f0e4'},
+    {n:'Planet Cincin',ic:'planet',bg:'#1b2a6b'},{n:'Kupu-kupu',ic:'butterfly',bg:'#fff1a8'},{n:'Kembang Api',ic:'firework',bg:'#1b2a6b'},{n:'Bunga Mekar',ic:'flower',bg:'#c8f7b0'}];
+  // t = difficulty (0..2): goes up by one after every 3 weekly stickers, so the challenge keeps growing
+  var CH=[
+   {g:function(t){return 40+15*t},d:function(g){return 'Kumpulkan '+g+' koin minggu ini'},p:function(w){return w.coins}},
+   {g:function(t){return 3+t},d:function(g){return 'Latihan di '+g+' hari berbeda minggu ini'},p:function(w){return w.days}},
+   {g:function(t){return 2+t},d:function(g){return 'Selesaikan '+g+' latihan minggu ini'},p:function(w){return w.n}},
+   {g:function(t){return 1+t},d:function(g){return 'Dapat nilai 80 ke atas di '+g+' latihan minggu ini'},p:function(w){return w.hi}},
+   {g:function(t){return 2+t},d:function(g){return 'Ikut '+g+' event minggu ini'},p:function(w){return w.ev}},
+   {g:function(t){return 2*(1+t)},d:function(g){return 'Selesaikan '+(g/2)+' latihan di Pulau Angka dan '+(g/2)+' di Pulau Kata minggu ini'},p:function(w,g){return Math.min(w.nm,g/2)+Math.min(w.ne,g/2)}}
+  ];
+  var MON=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+  function weekly(){
+    var s=stats(),wk=wkOf(Date.now()),t0=monday().getTime(),t1=t0+7*DAY,i;
+    var tier=Math.min(2,Math.floor(H.extra.filter(function(x){return x.wk!=null&&x.wk<wk}).length/3));
+    var inW=function(a){return a.at>=t0&&a.at<t1&&!a.syn},w={coins:0,n:0,hi:0,nm:0,ne:0,days:0,ev:0};
+    s.m.filter(inW).forEach(function(a){w.nm++});s.e.filter(inW).forEach(function(a){w.ne++});
+    s.m.concat(s.e).filter(inW).forEach(function(a){w.coins+=okN(a);w.n++;if(pct(a)>=80)w.hi++});
+    for(var k in H.ev)if(H.ev[k].at>=t0&&H.ev[k].at<t1){w.ev++;w.coins+=H.ev[k].coins||0}
+    for(i=0;i<7;i++)if(s.set[dkey(t0+i*DAY+12*36e5)])w.days++;
+    var c=CH[((wk%CH.length)+CH.length)%CH.length],th=THEMES[((wk%THEMES.length)+THEMES.length)%THEMES.length],g=c.g(tier),p=Math.min(g,c.p(w,g)),d0=new Date(t0),d1=new Date(t1-DAY);
+    return {wk:wk,tier:tier,goal:g,prog:p,done:p>=g,desc:c.d(g),daysLeft:Math.ceil((t1-Date.now())/DAY),
+      st:{id:'w'+wk,wk:wk,n:th.n,why:'Tantangan '+d0.getDate()+' '+MON[d0.getMonth()]+' – '+d1.getDate()+' '+MON[d1.getMonth()]+': '+c.d(g),ic:th.ic,bg:th.bg}};
+  }
+  function hasExtra(id){return H.extra.some(function(x){return x.id===id})}
+
+  // ---------- events on certain days (optional, extra coins), questions from topics the child still needs to catch up on ----------
+  var SPECIAL={'1-1':['Event Tahun Baru','firework','#1b2a6b'],'4-21':['Event Hari Kartini','flower','#ffe0ea'],'5-2':['Event Hari Pendidikan','pencil','#fff1a8'],
+    '7-23':['Event Hari Anak','balloon','#cfe9ff'],'8-17':['Event Hari Merdeka','flag','#ffe3e3'],'10-28':['Event Sumpah Pemuda','star','#e7d4ff'],
+    '11-10':['Event Hari Pahlawan','shield','#ffeccc'],'12-22':['Event Hari Ibu','heart','#ffe0ea']};
+  function event(d){d=d?new Date(d):new Date();var k=(d.getMonth()+1)+'-'+d.getDate(),sp=SPECIAL[k],dw=d.getDay();
+    if(sp)return {name:sp[0],n:6,pts:10,need:5,desc:'Event spesial! 6 soal dari materi yang masih perlu dikejar. Setiap jawaban benar 10 koin.',
+      st:{id:'sp'+d.getFullYear()+'-'+k,n:sp[0].replace('Event ','')+' '+d.getFullYear(),why:'Benar minimal 5 dari 6 soal di '+sp[0]+' '+d.getFullYear(),ic:sp[1],bg:sp[2]}};
+    if(dw===6||dw===0)return {name:'Kejar Monster Kuat',n:5,pts:6,desc:'Event akhir pekan: 5 soal dari monster yang masih kuat. Setiap jawaban benar 6 koin.'};
+    if(dw===3)return {name:'Rabu Kilat',n:3,pts:5,desc:'3 soal kilat dari materi yang belum dikuasai. Setiap jawaban benar 5 koin.'};
+    return null}
+  var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+  function nextEvent(){for(var i=1;i<9;i++){var d=new Date();d.setDate(d.getDate()+i);var e=event(d);if(e)return {e:e,when:i===1?'besok':'hari '+HARI[d.getDay()]}}return null}
+  function evKey(subj){return dkey(Date.now())+'|'+subj}
+  function eventFor(subj){var E=event();return E?{E:E,done:H.ev[evKey(subj)]||null}:null}
+  function eventDone(subj,c,n){var E=event();if(!E)return {c:c,n:n,coins:0};var k=evKey(subj);if(H.ev[k])return H.ev[k];
+    var r={c:c,n:n,at:Date.now(),name:E.name,coins:c*E.pts};H.bonus+=r.coins;H.ev[k]=r;
+    if(E.st&&c>=E.need&&!hasExtra(E.st.id)){var x={at:Date.now()};for(var q in E.st)x[q]=E.st[q];H.extra.push(x)}
+    var kk=Object.keys(H.ev);if(kk.length>400)delete H.ev[kk[0]];save();return r}
+  function eventBanner(subj){var x=eventFor(subj);if(!x)return '';addCss();var E=x.E,d=x.done;
+    return '<div class="hd-evb'+(d?' done':'')+'"><div class="hd-evt">⚡ '+esc(E.name)+'</div><div>'+(d?'Sudah ikut hari ini: '+d.c+' dari '+d.n+' benar, +'+d.coins+' koin. Sampai jumpa di event berikutnya!':
+      esc(E.desc)+(E.st?' Benar '+E.need+' dari '+E.n+' dapat stiker spesial!':'')+' Boleh dilewati.')+'</div>'+(d?'':'<button class="hd-btn hd-ok" id="hd-evgo">Main event ('+E.n+' soal)</button>')+'</div>'}
+  function eventResultHTML(r,E,pipo,coin){var sp=E.st;
+    return '<div class="card pop" style="text-align:center">'+pipo+'<h2>'+esc(E.name)+' selesai!</h2><div class="big">'+r.c+'/'+r.n+'</div>'+
+      '<div class="coins" style="justify-content:center;margin:4px 0">'+(coin||'')+' +'+r.coins+' koin</div>'+
+      (sp?'<p style="font-weight:700">'+(r.c>=E.need?'Stiker spesial '+esc(sp.n)+' masuk ke album!':'Stiker spesial butuh '+E.need+' jawaban benar. Coba lagi di event berikutnya, ya!')+'</p>':'')+
+      '<p class="muted">Soal event dipilih dari materi yang masih perlu dikejar. Event tidak mengubah nomor latihanmu.</p>'+
+      '<div class="row"><button class="btn" id="hd-home">Ke peta pulau</button></div></div>'}
   // marks newly earned stickers with today's date; returns the ones not celebrated yet
-  function fresh(){var s=stats(),now=[],ch=false;STK.forEach(function(x){if(x.t(s)){if(!H.got[x.id]){H.got[x.id]=Date.now();ch=true}if(H.seen.indexOf(x.id)<0)now.push(x)}});if(ch)save();return now}
+  function fresh(){var wk=weekly(),ch=false;if(wk.done&&!hasExtra(wk.st.id)){var x={at:Date.now()};for(var q in wk.st)x[q]=wk.st[q];H.extra.push(x);ch=true}
+    var s=stats(),now=[];STK.forEach(function(x){if(x.t(s)){if(!H.got[x.id]){H.got[x.id]=Date.now();ch=true}if(H.seen.indexOf(x.id)<0)now.push(x)}});
+    H.extra.forEach(function(x){if(H.seen.indexOf(x.id)<0)now.push(x)});if(ch)save();return now}
 
   // ---------- Pipo outfits (Toko Pipo) ----------
   var SHOP=[
    {id:'pita',slot:'hat',n:'Bunga Rambut',p:30,svg:'<g transform="translate(52 16)"><circle r="5" cx="-6" fill="#ff6f8a" stroke="#1b2340" stroke-width="1.8"/><circle r="5" cx="6" fill="#ff6f8a" stroke="#1b2340" stroke-width="1.8"/><circle r="5" cy="-6" fill="#ff6f8a" stroke="#1b2340" stroke-width="1.8"/><circle r="5" cy="6" fill="#ff6f8a" stroke="#1b2340" stroke-width="1.8"/><circle r="4" fill="#ffd84d" stroke="#1b2340" stroke-width="1.8"/></g>'},
    {id:'pesta',slot:'hat',n:'Topi Pesta',p:40,svg:'<path d="M28 21L40 2l12 19z" fill="#4d96ff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M33 13l13 0M30 18h20" stroke="#ffd84d" stroke-width="3"/><circle cx="40" cy="3" r="3.5" fill="#ff595e" stroke="#1b2340" stroke-width="2"/>'},
    {id:'sihir',slot:'hat',n:'Topi Penyihir',p:100,svg:'<ellipse cx="40" cy="20" rx="24" ry="5" fill="#6a3fc4" stroke="#1b2340" stroke-width="2.5"/><path d="M27 19q8-14 10-18q8 0 16 18z" fill="#7e4fe0" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M44 9l1.5 3 3 .4-2.2 2 .6 3-2.9-1.6-2.9 1.6.6-3-2.2-2 3-.4z" fill="#ffd84d"/>'},
-   {id:'mahkota',slot:'hat',n:'Mahkota Juara',p:150,svg:'<path d="M26 22V8l7 6 7-10 7 10 7-6v14z" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="16" r="2.6" fill="#ef476f"/><circle cx="31" cy="18" r="2" fill="#4d96ff"/><circle cx="49" cy="18" r="2" fill="#06d6a0"/>'},
+   {id:'mahkota',slot:'hat',n:'Mahkota Juara',p:150,req:'s7',svg:'<path d="M26 22V8l7 6 7-10 7 10 7-6v14z" fill="#ffd84d" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="16" r="2.6" fill="#ef476f"/><circle cx="31" cy="18" r="2" fill="#4d96ff"/><circle cx="49" cy="18" r="2" fill="#06d6a0"/>'},
    {id:'hitam',slot:'face',n:'Kacamata Keren',p:60,svg:'<rect x="19" y="32" width="18" height="12" rx="5" fill="#1b2340"/><rect x="43" y="32" width="18" height="12" rx="5" fill="#1b2340"/><path d="M37 36h6" stroke="#1b2340" stroke-width="3"/><path d="M22 35l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/><path d="M46 35l5 0" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>'},
    {id:'bintang',slot:'face',n:'Kacamata Bintang',p:80,svg:'<g fill="#ff6fb5" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"><path d="M29 29l3 6 6 .8-4.5 4.2 1.2 6-5.7-3-5.7 3 1.2-6-4.5-4.2 6-.8z"/><path d="M51 29l3 6 6 .8-4.5 4.2 1.2 6-5.7-3-5.7 3 1.2-6-4.5-4.2 6-.8z"/></g><path d="M37 38h6" stroke="#1b2340" stroke-width="2.5"/>'},
    {id:'syal',slot:'neck',n:'Syal Hangat',p:50,svg:'<path d="M14 58q26 12 52 0l2 7q-28 12-56 0z" fill="#ef476f" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M52 64l4 12h-8z" fill="#ef476f" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M22 62l3 3M32 65l2 3M44 65l2 3" stroke="#fff" stroke-width="2"/>'},
    {id:'jubah',slot:'back',n:'Jubah Pahlawan',p:120,svg:'<path d="M18 36q-14 22-8 38h60q6-16-8-38z" fill="#e63946" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>'},
-   {id:'sayap',slot:'back',n:'Sayap Awan',p:200,svg:'<path d="M14 42q-16-10-12 6q-6 6 4 10q2 6 10 2z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M66 42q16-10 12 6q6 6-4 10q-2 6-10 2z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>'},
+   {id:'sayap',slot:'back',n:'Sayap Awan',p:200,req:'p100',svg:'<path d="M14 42q-16-10-12 6q-6 6 4 10q2 6 10 2z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M66 42q16-10 12 6q6 6-4 10q-2 6-10 2z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>'},
    {id:'biru',slot:'color',n:'Pipo Biru',p:80,c:['#5ab0ff','#2f7fd6','#d6ecff']},
    {id:'hijau',slot:'color',n:'Pipo Hijau',p:80,c:['#6fd36a','#3c9a37','#dcf7d0']},
    {id:'ungu',slot:'color',n:'Pipo Ungu',p:80,c:['#b28cff','#7d55d9','#efe5ff']},
    {id:'pink',slot:'color',n:'Pipo Pink',p:80,c:['#ff8fc0','#d9568f','#ffe3f0']},
-   {id:'emas',slot:'color',n:'Pipo Emas',p:300,c:['#ffd23f','#d4a00b','#fff4c2']}
+   {id:'emas',slot:'color',n:'Pipo Emas',p:300,req:'s14',c:['#ffd23f','#d4a00b','#fff4c2']}
+   ,{id:'jubahb',slot:'back',n:'Jubah Bintang',p:250,req:'wk3',svg:'<path d="M18 36q-14 22-8 38h60q6-16-8-38z" fill="#3a2a8c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 62l1.5 3 3 .4-2.2 2 .6 3-2.9-1.6-2.9 1.6.6-3-2.2-2 3-.4zM66 58l1.5 3 3 .4-2.2 2 .6 3-2.9-1.6-2.9 1.6.6-3-2.2-2 3-.4z" fill="#ffd84d"/>'}
+   ,{id:'perisai',slot:'neck',n:'Medali Event',p:180,req:'ev5',svg:'<path d="M32 56l8 10 8-10" fill="none" stroke="#4d96ff" stroke-width="4"/><circle cx="40" cy="68" r="6" fill="#ffd84d" stroke="#1b2340" stroke-width="2"/><path d="M40 64.5l1 2 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#ffb703"/>'}
+   // limited edition: 3 of these are on sale each week (they come back in later weeks)
+   ,{id:'kelinci',slot:'hat',lim:1,n:'Telinga Kelinci',p:70,svg:'<path d="M30 20q-6-16 0-18q6 2 4 18z" fill="#fff" stroke="#1b2340" stroke-width="2.5"/><path d="M50 20q-2-16 4-18q6 2 0 18z" fill="#fff" stroke="#1b2340" stroke-width="2.5"/><path d="M31 17q-3-10 0-12M52 17q1-10 3-12" stroke="#ff9ec4" stroke-width="2.5" fill="none" stroke-linecap="round"/>'}
+   ,{id:'kucing',slot:'hat',lim:1,n:'Bando Kucing',p:70,svg:'<path d="M18 26l4-16 12 10z" fill="#1b2340"/><path d="M62 26l-4-16-12 10z" fill="#1b2340"/><path d="M22 22l2-7 6 5zM58 22l-2-7-6 5z" fill="#ff9ec4"/>'}
+   ,{id:'koki',slot:'hat',lim:1,n:'Topi Koki',p:90,svg:'<rect x="28" y="12" width="24" height="9" rx="2" fill="#fff" stroke="#1b2340" stroke-width="2.5"/><path d="M28 14q-8-2-6-8q4-6 10-2q2-6 8-4q6-2 8 4q6-4 10 2q2 6-6 8z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>'}
+   ,{id:'baret',slot:'hat',lim:1,n:'Baret Pelukis',p:80,svg:'<path d="M22 20q2-12 20-12q18 0 16 10q-12 6-36 2z" fill="#e63946" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M42 8q0-4 3-5" stroke="#1b2340" stroke-width="2.5" fill="none"/>'}
+   ,{id:'headset',slot:'hat',lim:1,n:'Headphone',p:110,svg:'<path d="M14 40q0-30 26-30t26 30" fill="none" stroke="#1b2340" stroke-width="4"/><rect x="8" y="36" width="10" height="16" rx="4" fill="#4d96ff" stroke="#1b2340" stroke-width="2.5"/><rect x="62" y="36" width="10" height="16" rx="4" fill="#4d96ff" stroke="#1b2340" stroke-width="2.5"/>'}
+   ,{id:'bandohati',slot:'hat',lim:1,n:'Bando Hati',p:60,svg:'<path d="M18 24q22-14 44 0" fill="none" stroke="#ef476f" stroke-width="3.5"/><path d="M40 16q-6-8-11-4t3 10l8 6 8-6q8-6 3-10t-11 4z" fill="#ef476f" stroke="#1b2340" stroke-width="2"/>'}
+   ,{id:'bulat',slot:'face',lim:1,n:'Kacamata Bulat',p:60,svg:'<circle cx="29" cy="39" r="9" fill="rgba(200,230,255,.35)" stroke="#8a5a2b" stroke-width="3"/><circle cx="51" cy="39" r="9" fill="rgba(200,230,255,.35)" stroke="#8a5a2b" stroke-width="3"/><path d="M38 38h4" stroke="#8a5a2b" stroke-width="3"/>'}
+   ,{id:'topeng',slot:'face',lim:1,n:'Topeng Pahlawan',p:90,svg:'<path d="M16 36q24-10 48 0q0 12-10 12q-6 0-8-6h-12q-2 6-8 6q-10 0-10-12z" fill="#9b5de5" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="30" cy="39" rx="4.5" ry="3.5" fill="#fff"/><ellipse cx="50" cy="39" rx="4.5" ry="3.5" fill="#fff"/><circle cx="30" cy="39" r="2.2" fill="#1b2340"/><circle cx="50" cy="39" r="2.2" fill="#1b2340"/>'}
+   ,{id:'dasi',slot:'neck',lim:1,n:'Dasi Kupu-kupu',p:50,svg:'<path d="M40 64l-10-6v12zM40 64l10-6v12z" fill="#e63946" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><circle cx="40" cy="64" r="3" fill="#b5172a" stroke="#1b2340" stroke-width="2"/>'}
+   ,{id:'kalung',slot:'neck',lim:1,n:'Kalung Bunga',p:80,svg:'<g stroke="#1b2340" stroke-width="1.6"><circle cx="20" cy="58" r="4" fill="#ff6fb5"/><circle cx="27" cy="63" r="4" fill="#ffd84d"/><circle cx="35" cy="66" r="4" fill="#ff8a3d"/><circle cx="45" cy="66" r="4" fill="#ff6fb5"/><circle cx="53" cy="63" r="4" fill="#ffd84d"/><circle cx="60" cy="58" r="4" fill="#ff8a3d"/></g>'}
+   ,{id:'ransel',slot:'back',lim:1,n:'Ransel Petualang',p:100,svg:'<rect x="56" y="36" width="18" height="28" rx="6" fill="#8ac926" stroke="#1b2340" stroke-width="2.5"/><rect x="60" y="46" width="14" height="9" rx="3" fill="#5ea51e" stroke="#1b2340" stroke-width="2"/>'}
+   ,{id:'balon',slot:'back',lim:1,n:'Balon Terbang',p:90,svg:'<path d="M68 54Q72 30 70 14" stroke="#1b2340" stroke-width="1.5" fill="none"/><ellipse cx="70" cy="10" rx="8" ry="9.5" fill="#ff595e" stroke="#1b2340" stroke-width="2"/>'}
+   ,{id:'mint',slot:'color',lim:1,n:'Pipo Mint',p:120,c:['#5fe0c2','#2ba98d','#dcfaf2']}
+   ,{id:'merah',slot:'color',lim:1,n:'Pipo Merah',p:120,c:['#ff6b6b','#c93c3c','#ffe0e0']}
+   ,{id:'cokelat',slot:'color',lim:1,n:'Pipo Cokelat',p:120,c:['#c98a5a','#8a5a2b','#f3dcc4']}
   ];
+  // this week's limited items: 3 picked by the week number, so the shop changes every Monday
+  function limited(){var L=SHOP.filter(function(x){return x.lim}),wk=wkOf(Date.now()),out=[],k=((wk*3)%L.length+L.length)%L.length;for(var i=0;i<3;i++)out.push(L[(k+i*5)%L.length]);return out}
+  function reqOK(it){if(!it.req)return true;return earnedList().some(function(x){return x.id===it.req})}
+  function reqName(it){for(var i=0;i<STK.length;i++)if(STK[i].id===it.req)return STK[i].n;return ''}
   function item(id){for(var i=0;i<SHOP.length;i++)if(SHOP[i].id===id)return SHOP[i]}
   // dress Pipo: takes the Pipo SVG (with or without the <svg> wrapper) and adds the outfit the child wears
   function dress(s,wear){
@@ -122,7 +231,7 @@
    '<path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/><ellipse cx="40" cy="55" rx="16" ry="11" fill="#ffd9a8"/>'+
    '<circle cx="21" cy="49" r="4" fill="#ff6f8a" opacity=".7"/><circle cx="59" cy="49" r="4" fill="#ff6f8a" opacity=".7"/>'+
    '<path d="M24 38q5-7 10 0M46 38q5-7 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 47q8 10 16 0z" fill="#8a1d2c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/></svg>';
-  function buy(id){var it=item(id),s=stats();if(!it||H.owned.indexOf(id)>=0||s.balance<it.p)return false;H.spent+=it.p;H.owned.push(id);H.wear[it.slot]=id;save();return true}
+  function buy(id){var it=item(id),s=stats();if(!it||H.owned.indexOf(id)>=0||s.balance<it.p||!reqOK(it))return false;if(it.lim&&limited().indexOf(it)<0)return false;H.spent+=it.p;H.owned.push(id);H.wear[it.slot]=id;save();return true}
   function wearToggle(id){var it=item(id);if(!it||H.owned.indexOf(id)<0)return;H.wear[it.slot]=H.wear[it.slot]===id?null:id;save()}
 
   // ---------- styles ----------
@@ -135,6 +244,7 @@
    '.hd-fire{display:inline-flex;align-items:center;gap:6px;background:#fff3e8;border:3px solid #ff8a3d;color:#b5400f;border-radius:14px;padding:4px 12px;font:800 17px Nunito,sans-serif}'+
    '.hd-toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);z-index:49;background:#fff;color:#18204a;border:3px solid #1b2340;border-radius:18px;padding:10px 16px;font:800 16px Nunito,sans-serif;box-shadow:0 5px 0 #1b2340;max-width:92vw;text-align:center}'+
    '@media(prefers-reduced-motion:no-preference){.hd-box{animation:hdpop .45s cubic-bezier(.2,1.6,.4,1)}@keyframes hdpop{from{transform:scale(.6);opacity:0}}.hd-big{animation:hdspin 1.2s ease-out}@keyframes hdspin{from{transform:rotate(-200deg) scale(.3)}}}';
+  css+='.hd-evb{background:linear-gradient(135deg,#6a3fc4,#c2338f);color:#fff;border:4px solid #1b2340;border-radius:22px;box-shadow:0 6px 0 #1b2340;padding:12px 14px;margin:0 0 16px;font-weight:700;font-size:16px;line-height:1.4}.hd-evb.done{background:#7b7fa6}.hd-evt{font:800 22px/1.1 "Baloo 2",Nunito,sans-serif;color:#ffd84d;margin-bottom:4px}';
   function addCss(){if(document.getElementById('hd-css'))return;var st=document.createElement('style');st.id='hd-css';st.textContent=css;document.head.appendChild(st)}
 
   // ---------- sending a sticker to the parent ----------
@@ -172,5 +282,5 @@
 
   window.HADIAH={stats:stats,balance:function(){return stats().balance},streak:function(){return stats().streak},dress:dress,PIPO:PIPO,
     SHOP:SHOP,STK:STK,stickerSVG:stickerSVG,earned:earnedList,got:function(){return H.got},owned:function(){return H.owned.slice()},wear:function(){return H.wear},
-    buy:buy,wearToggle:wearToggle,celebrate:celebrate,mark:mark,show:show,nextStreakGoal:nextStreakGoal,css:addCss};
+    buy:buy,wearToggle:wearToggle,limited:limited,reqOK:reqOK,reqName:reqName,weekly:weekly,event:event,nextEvent:nextEvent,eventFor:eventFor,eventDone:eventDone,eventBanner:eventBanner,eventResultHTML:eventResultHTML,celebrate:celebrate,mark:mark,show:show,nextStreakGoal:nextStreakGoal,css:addCss};
 })();
