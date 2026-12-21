@@ -136,10 +136,11 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 
 <details class="parent"><summary>Untuk orang tua</summary>
   <p id="tip">Progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
-  <button id="tes">Tes notifikasi email</button><div id="tesmsg" style="margin-top:8px"></div>
+  <p>Email ke orang tua dikirim <b>sekali sehari</b>: rangkuman latihan hari itu (apa saja yang dikerjakan, nilainya, dan analisisnya). Terkirim mulai pukul 19.00 saat aplikasi ditutup, atau saat aplikasi dibuka lagi besoknya.</p>
+  <button id="tes">Tes notifikasi email</button> <button id="lihatrangkum">Lihat rangkuman hari ini</button><pre id="rangkum" style="display:none;white-space:pre-wrap;font:13px/1.4 system-ui,sans-serif;text-align:left;margin-top:8px"></pre><div id="tesmsg" style="margin-top:8px"></div>
 </details>
 </main>
-<script src="notify.js?v=5"></script>
+<script src="notify.js?v=6"></script>
 <script src="hadiah.js?v=1"></script>
 <script>
 (function(){
@@ -173,6 +174,7 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
   else g=sal+', juara! Koinmu ada '+wallet+'. Mau ke pulau mana hari ini?';
   document.getElementById('greet').textContent=g;
   if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab. Koin di halaman ini dihitung dari kedua pulau.';
+  document.getElementById('lihatrangkum').onclick=function(){var r=document.getElementById('rangkum'),m=window.notifySummaryPreview&&notifySummaryPreview();r.style.display='block';r.textContent=m?m.t+'\n\n'+m.b:'Belum ada latihan yang selesai hari ini.'};
   document.getElementById('tes').onclick=function(){var t=document.getElementById('tesmsg');t.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();t.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
   // ---------- rewards: streak, Toko Pipo, Album Stiker ----------
   function rewards(){if(!window.HADIAH)return;var R=HADIAH,s=R.stats(),g=R.nextStreakGoal(s);
