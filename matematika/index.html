@@ -129,6 +129,7 @@ textarea{width:100%;font:16px ui-monospace,Menlo,monospace;border:2px solid var(
 .lesson h3{font-size:22px;margin:10px 0 8px}
 .dots{display:flex;gap:6px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}.dots i.on{background:var(--org)}
 .btn.wa{border-radius:16px;min-height:52px;padding:10px 18px;flex:1 1 160px;background:#25d366;color:#fff;box-shadow:0 5px 0 #179447;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.btn.wa.sms{background:#0a84ff;box-shadow:0 5px 0 #0861c2}
 .rtrack{border-top:2px solid var(--line);padding-top:10px;margin-top:10px}.rtrack h3{font-size:21px}
 .pill{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:800;font-size:14px;background:var(--line);margin:2px 0}.pill.g{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}
 .kenal{background:light-dark(#fff6cf,#3a3417);border:2px dashed #c9a514;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
@@ -1068,11 +1069,12 @@ function buildLevel(tr,n){
     const per=Math.max(1,Math.floor(nonRead/topics.length));shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
   }else{
     const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||t==='data')).sort((a,b)=>st[a].pct-st[b].pct);
-    focus=ranked.filter(t=>st[t].level==='weak').slice(0,3);
+    // weak topics are practised inside the normal latihan (parent: no extra sessions), up to 4 at a time, ~60% of the questions
+    focus=ranked.filter(t=>st[t].level==='weak').slice(0,4);
     if(!focus.length)focus=ranked.filter(t=>st[t].level!=='good').slice(0,2);
     focus=focus.filter(t=>st[t].pct<85);
     const fNon=focus.filter(t=>t!=='data');
-    fNon.forEach(t=>take(P.filter(q=>q.t===t),Math.ceil(nonRead*0.5/Math.max(1,fNon.length))));
+    fNon.forEach(t=>take(P.filter(q=>q.t===t),Math.ceil(nonRead*0.6/Math.max(1,fNon.length))));
     const nu=ladder(tr).fresh;if(nu)take(P.filter(q=>unitOf(q)===nu),Math.round(nonRead*0.3));
     take(P.filter(wrong),Math.round(nonRead*0.2));
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*(tr==='osn'?0.5:0.3)));
@@ -1313,7 +1315,8 @@ function home(){window.bgm&&bgm.stop();
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${a.syn?'dipulihkan':d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.length?c+'/'+a.items.length:'nilai '+pctOf(a)}</td></tr>`}).join('')}</table>
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></details>`:''}
   <details class="parent"><summary>Untuk orang tua: lihat & kirim progres</summary>
-   <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol hijau di perangkat anak, kirim ke WhatsApp Ibu sendiri, lalu buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
+   <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol biru di perangkat anak, pilih nomor Ibu di aplikasi Pesan (iMessage), lalu kirim. Buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
+   <div class="row"><a class="btn wa sms" id="sms" href="sms:?&amp;body=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}">Kirim progres lewat Pesan (iMessage)</a></div>
    <div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}" target="_blank" rel="noopener">Kirim progres lewat WhatsApp</a></div>
    <div class="row"><button class="btn ghost" id="cl">Salin link laporan</button></div>
    <p style="margin-top:16px"><b>Lihat progres anak di perangkat ini:</b> tempel link atau kode yang dikirim.</p>

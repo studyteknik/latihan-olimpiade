@@ -129,6 +129,8 @@ textarea{width:100%;font:16px ui-monospace,Menlo,monospace;border:2px solid var(
 .lesson h3{font-size:22px;margin:10px 0 8px}
 .dots{display:flex;gap:6px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}.dots i.on{background:var(--org)}
 .btn.wa{border-radius:16px;min-height:52px;padding:10px 18px;flex:1 1 160px;background:#25d366;color:#fff;box-shadow:0 5px 0 #179447;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.btn.wa.sms{background:#0a84ff;box-shadow:0 5px 0 #0861c2}
+.parent .btn.wa{font-size:18px}
 .rtrack{border-top:2px solid var(--line);padding-top:10px;margin-top:10px}.rtrack h3{font-size:21px}
 .pill{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:800;font-size:14px;background:var(--line);margin:2px 0}.pill.g{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}
 .kenal{background:light-dark(#fff6cf,#3a3417);border:2px dashed #c9a514;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
@@ -1088,8 +1090,9 @@ function backupCard(){
   return `<details class="parent" id="bk"><summary>Untuk orang tua: cadangan progres</summary>
    <p class="muted">Progres anak sudah tersimpan otomatis di browser ini setiap kali menjawab, jadi anak tidak perlu melakukan apa pun. Bagian ini hanya cadangan: kalau data browser terhapus atau ingin pindah perangkat, salin kode di bawah (misalnya ke WhatsApp), lalu tempel di perangkat baru.</p>
    ${has?`<p style="margin:14px 0 4px"><b>Lihat progres anak di HP orang tua</b></p>
-   <p class="muted">Ketuk tombol ini di perangkat anak, kirim ke WhatsApp Ibu/Bapak sendiri, lalu buka linknya di HP Ibu/Bapak.</p>
-   <div class="row" style="margin-top:6px"><a class="btn alt walink" href="${esc(waHref())}" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center">Kirim progres ke WhatsApp</a></div>`:''}
+   <p class="muted">Ketuk tombol biru di perangkat anak, pilih nomor Ibu/Bapak di aplikasi Pesan (iMessage), lalu kirim. Buka linknya di HP Ibu/Bapak. Bisa juga lewat WhatsApp.</p>
+   <div class="row" style="margin-top:6px"><a class="btn wa sms smslink" href="${esc(smsHref())}">Kirim progres lewat Pesan (iMessage)</a></div>
+   <div class="row" style="margin-top:6px"><a class="btn wa walink" href="${esc(waHref())}" target="_blank" rel="noopener">Kirim progres ke WhatsApp</a></div>`:''}
    <p style="margin:14px 0 4px"><b>Lihat progres dari kode</b></p>
    <textarea id="vin" rows="2" placeholder="Tempel pesan atau kode progres dari perangkat anak" class="code"></textarea>
    <div class="row" style="margin-top:8px"><button class="btn ghost" id="vgo">Lihat progres anak</button></div><div class="muted" id="vmsg"></div>
@@ -1101,7 +1104,9 @@ function backupCard(){
 }
 const APPURL=location.origin+location.pathname;
 const hashCode=()=>'lihat-'+encode().replace(/\./g,'Z');
-const waHref=()=>'https://wa.me/?text='+encodeURIComponent('Progres latihan bahasa Inggris anak. Ketuk link ini untuk melihat:\n'+APPURL+'#'+hashCode()+'\n\nKalau progres tidak langsung tampil, salin seluruh pesan ini lalu tempel di bagian "Untuk orang tua" > "Lihat progres dari kode".');
+const progMsg=()=>'Progres latihan bahasa Inggris anak. Ketuk link ini untuk melihat:\n'+APPURL+'#'+hashCode()+'\n\nKalau progres tidak langsung tampil, salin seluruh pesan ini lalu tempel di bagian "Untuk orang tua" > "Lihat progres dari kode".';
+const waHref=()=>'https://wa.me/?text='+encodeURIComponent(progMsg());
+const smsHref=()=>'sms:?&body='+encodeURIComponent(progMsg());
 const VKEY='eng-olymp-parent-view';
 const lastView=()=>{try{return localStorage.getItem(VKEY)}catch(e){return null}};
 function parentView(code){
