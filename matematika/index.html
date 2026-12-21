@@ -523,6 +523,28 @@ Q.push(
 {id:"s316",t:"waktu",s:"OSN",tr:"osn",lv:3,q:"17 Agustus 2026 jatuh pada hari Senin. 17 Agustus 2027 jatuh pada hari ...",o:["Selasa","Senin","Rabu","Minggu"],st:["Dari 17 Agustus 2026 ke 17 Agustus 2027 ada 365 hari (Februari 2027 punya 28 hari).","365 : 7 = 52 sisa 1.","Maju 1 hari dari Senin: Selasa."]},
 {id:"s317",t:"frac",s:"OSN",tr:"osn",lv:3,q:"1/2 + 1/6 + 1/12 + 1/20 = ...",o:["4/5","4/40","1/5","5/6"],st:["Trik: 1/2 = 1 − 1/2, 1/6 = 1/2 − 1/3, 1/12 = 1/3 − 1/4, 1/20 = 1/4 − 1/5.","Jumlahkan: banyak yang saling menghapus, tersisa 1 − 1/5.","1 − 1/5 = 4/5."]}
 );
+// ================= Pembaruan soal dari internet (lihat PANDUAN-SOAL.md). Hanya DITAMBAH di akhir, jangan diubah urutannya =================
+Object.assign(SOURCES,{
+  OSNK26:{name:"Latihan soal OSN-K SD 2026: IPA, IPS dan Matematika (tirto.id)",url:"https://tirto.id/latihan-soal-osn-k-sd-2026-ipa-ips-dan-matematika-hvNc"},
+  ITR26:{name:"Contoh Soal OSN Matematika SD 2026 Lengkap dengan Jawaban (blog ITERA)",url:"https://blog.itera.ac.id/contoh-soal-osn-matematika-sd-2026/"}
+});
+Q.push(
+// ---- Pembaruan 21 Des 2026 ----
+{id:"x001",t:"hit",s:"ITR26",q:"125 × 32 = ...",o:["4.000","3.200","4.200","3.750"],st:["Pecah 32 menjadi 8 × 4.","125 × 8 = 1.000.","1.000 × 4 = 4.000."]},
+{id:"x002",t:"pola",s:"ITR26",q:"3, 8, 15, 24, 35, ...\nBilangan berikutnya adalah ...",o:["48","46","47","50"],st:["Cari selisihnya: 8 − 3 = 5, 15 − 8 = 7, 24 − 15 = 9, 35 − 24 = 11.","Selisihnya naik 2 terus: 5, 7, 9, 11, lalu 13.","35 + 13 = 48."]},
+{id:"x003",t:"nilai",s:"ITR26",q:"Jumlah tiga bilangan berurutan adalah 105. Bilangan yang paling besar adalah ...",o:["36","35","37","34"],st:["Tiga bilangan berurutan: yang tengah adalah rata-ratanya.","105 : 3 = 35, jadi bilangannya 34, 35, 36.","Yang paling besar 36."]},
+{id:"x004",t:"kpk",s:"ITR26",q:"KPK dari 8, 12 dan 18 adalah ...",o:["72","144","36","24"],st:["Tulis kelipatan 18: 18, 36, 54, 72, ...","36 tidak habis dibagi 8. 72 : 8 = 9 dan 72 : 12 = 6, habis semua.","Jadi KPK-nya 72."]},
+{id:"x005",t:"geo",s:"ITR26",q:"Keliling sebuah persegi 64 cm. Luas persegi itu adalah ...",o:["256 cm²","64 cm²","128 cm²","196 cm²"],st:["Persegi punya 4 sisi sama panjang: 64 : 4 = 16 cm.","Luas = sisi × sisi = 16 × 16.","16 × 16 = 256 cm²."]},
+{id:"x006",t:"hit",s:"ITR26",tr:"osn",lv:2,q:"35 × 35 − 25 × 25 = ...",o:["600","100","500","1.000"],st:["35 × 35 = 1.225.","25 × 25 = 625.","1.225 − 625 = 600."]},
+{id:"x007",t:"frac",s:"ITR26",q:"Uang Sinta Rp96.000. Sebanyak 1/4 dipakai membeli buku, lalu 1/3 dari sisanya untuk membeli tas. Sisa uang Sinta sekarang ...",o:["Rp48.000","Rp40.000","Rp56.000","Rp24.000"],st:["Buku: 1/4 dari 96.000 = 96.000 : 4 = 24.000. Sisa 96.000 − 24.000 = 72.000.","Tas: 1/3 dari 72.000 = 72.000 : 3 = 24.000.","Sisa sekarang 72.000 − 24.000 = Rp48.000."]},
+{id:"x008",t:"rasio",s:"OSNK26",tr:"osn",lv:2,q:"Amir berangkat sekolah pukul 06.20 naik sepeda. Jarak ke sekolah 4 km dan kecepatannya 12 km per jam. Amir sampai pukul ...",o:["06.40","06.32","06.24","06.48"],st:["12 km per jam artinya 12 km dalam 60 menit, jadi 1 km dalam 60 : 12 = 5 menit.","4 km butuh 4 × 5 = 20 menit.","06.20 + 20 menit = 06.40."]},
+{id:"x009",t:"komb",s:"OSNK26",tr:"osn",lv:2,q:"Dari 5 anak akan dipilih 2 anak untuk piket hari ini. Banyak cara memilih ada ...",o:["10","20","25","5"],st:["Beri nama anak A, B, C, D, E. Pasangan dengan A: AB, AC, AD, AE (4).","Pasangan dengan B yang belum ada: BC, BD, BE (3). Dengan C: CD, CE (2). Dengan D: DE (1).","4 + 3 + 2 + 1 = 10 cara."]},
+{id:"x010",t:"ruang",s:"OSNK26",tr:"osn",lv:3,kenal:"Kubus punya 8 titik sudut, 12 rusuk dan 6 sisi. Kubus kecil di titik sudut tercat 3 sisi, di tengah rusuk tercat 2 sisi, di tengah sisi tercat 1 sisi.",q:"Kubus besar berukuran 3 cm dicat seluruh permukaannya, lalu dipotong menjadi kubus-kubus kecil 1 cm. Berapa kubus kecil yang tercat tepat 2 sisi?",o:["12","8","6","24"],st:["Kubus kecil yang tercat 2 sisi ada di tengah setiap rusuk (bukan di pojok).","Setiap rusuk panjangnya 3 kubus: 2 di pojok, 1 di tengah.","Kubus punya 12 rusuk, jadi 12 × 1 = 12 kubus kecil."]},
+{id:"x011",t:"kpk",s:"ITR26",q:"Banyak faktor dari 24 adalah ...",o:["8","6","7","10"],st:["Cari pasangan yang hasil kalinya 24: 1 × 24, 2 × 12, 3 × 8, 4 × 6.","Faktornya: 1, 2, 3, 4, 6, 8, 12, 24.","Ada 8 faktor."]},
+{id:"x012",t:"logika",s:"ITR26",q:"Sebuah bilangan jika dibagi 6 bersisa 4. Jika bilangan itu ditambah 5 lalu dibagi 6, sisanya ...",o:["3","9","1","5"],st:["Ambil contoh bilangan yang dibagi 6 sisa 4, misalnya 10.","10 + 5 = 15.","15 : 6 = 2 sisa 3."]},
+{id:"x013",t:"stat",s:"ITR26",tr:"osn",lv:3,q:"Rata-rata nilai 4 anak adalah 75. Setelah satu anak lagi ikut, rata-ratanya menjadi 78. Nilai anak yang baru ikut adalah ...",o:["90","78","81","85"],st:["Jumlah nilai 4 anak = 4 × 75 = 300.","Jumlah nilai 5 anak = 5 × 78 = 390.","Nilai anak baru = 390 − 300 = 90."]},
+{id:"x014",t:"hit",s:"ITR26",q:"999 × 7 = ...",o:["6.993","7.993","6.893","6.999"],st:["999 = 1.000 − 1.","1.000 × 7 = 7.000, lalu kurangi 1 × 7 = 7.","7.000 − 7 = 6.993."]}
+);
 // ================= Urutan materi (unit) dan pelajaran lengkap =================
 // Unit 0 = materi kelas 1 sampai kelas 4 semester 1. Setiap latihan menambah satu unit berikutnya.
 const UNITS = [
@@ -543,6 +565,7 @@ const UNIT_OF = {};
 [[1,"g01 g02 g06 g08 g09 g11 o10 b24 b25 s105 s219"],[2,"g03 g04 g07 o11 o16 s112"],[3,"s218 s207 s208 s305 s317"],[4,"s204 s205 s206 s311"],
  [5,"g05 b10 s212 s213 s214"],[6,"s108 s215 s216 s306 s307"],[7,"s201 s202 s203 s304"],[8,"s301 s302 s303 s314"],[9,"s209 s210 s211 s310 d04"],[10,"s313"],[11,"s217 s312 s309"]]
  .forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u));
+[[4,"x008"],[5,"x010"],[6,"x009"],[9,"x013"]].forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u)); // pembaruan 21 Des 2026
 // Pelajaran lengkap: konsep, gambar, contoh yang dikerjakan, tips.
 const LESSONS = {
 1:{intro:"Keliling adalah panjang pinggiran sebuah bangun, seperti pagar yang mengelilingi kebun. Luas adalah banyaknya kotak satuan yang menutupi bagian dalamnya, seperti ubin di lantai.",

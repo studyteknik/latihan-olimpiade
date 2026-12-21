@@ -707,6 +707,27 @@ Q.push(
 {id:"k309",t:"gram",s:"IOB",tr:"iob",d:3,q:"Find the mistake: 'Each (A) of the students (B) have (C) a new (D) book.'",o:["B: have","A: of","C: a","D: book"],e:"'Each of the students' dihitung satu (tunggal), jadi memakai has, bukan have."},
 {id:"k310",t:"struct",s:"IOB",tr:"iob",d:3,q:"Find the mistake: 'I (A) have lived (B) in (C) Bandung (D) since five years.'",o:["D: since","A: have lived","B: in","C: Bandung"],e:"Untuk lama waktu (five years) dipakai for: for five years. Since untuk titik waktu (since 2019)."}
 );
+// ================= Pembaruan soal dari internet (lihat PANDUAN-SOAL.md). Hanya DITAMBAH di akhir, jangan diubah urutannya =================
+Object.assign(SOURCES,{
+  HB26:{name:"50 Soal Bahasa Inggris Kelas 4 dan Kunci Jawabannya (HaiBunda, Sep 2026)",url:"https://www.haibunda.com/parenting/20260903223452-61-397086/50-soal-bahasa-inggris-kelas-4-dan-kunci-jawabannya-untuk-latihan-di-rumah"}
+});
+Q.push(
+// ---- Pembaruan 21 Des 2026 ----
+{id:"x001",t:"syn",s:"IDN",tr:"omnas",lv:2,d:2,q:"My uncle wears GLASSES when he reads the newspaper.\nThe closest meaning of GLASSES is ...",o:["spectacles","cups","windows","mirrors"],e:"Glasses di sini = kacamata, sinonimnya spectacles. Glasses juga bisa berarti gelas, tapi orang membaca koran memakai kacamata."},
+{id:"x002",t:"syn",s:"IDN",tr:"omnas",lv:2,d:2,q:"The prince in the story is very HANDSOME.\nThe closest meaning of HANDSOME is ...",o:["good-looking","rich","brave","tall"],e:"Handsome = tampan, sama dengan good-looking."},
+{id:"x003",t:"syn",s:"OM3",tr:"omnas",lv:2,d:2,q:"The water in the lake is very SHALLOW.\nThe OPPOSITE of SHALLOW is ...",o:["deep","clear","cold","wide"],e:"Shallow = dangkal. Lawan katanya deep = dalam."},
+{id:"x004",t:"conj",s:"IDN",d:2,q:"We came to school early ___ we could sit in the front row.",o:["so that","because","although","but"],e:"So that = supaya. Datang lebih awal supaya bisa duduk di depan (tujuan)."},
+{id:"x005",t:"conj",s:"IDN",d:3,q:"___ it was raining heavily, the football match went on.",o:["Although","Because","So","Until"],e:"Although = meskipun. Hujan deras tetapi pertandingan tetap jalan, jadi dua hal yang berlawanan."},
+{id:"x006",t:"struct",s:"IDN",d:2,q:"The girl ___ won the race is my cousin.",o:["who","which","where","what"],e:"Who dipakai untuk orang (the girl). Which untuk benda atau hewan, where untuk tempat."},
+{id:"x007",t:"gram",s:"IDN",d:2,q:"___ she read comics every evening?",o:["Does","Do","Is","Are"],e:"Kalimat tanya simple present dengan she memakai Does, dan kata kerjanya kembali ke bentuk dasar: Does she read...?"},
+{id:"x008",t:"gram",s:"IDN",d:1,q:"Andi usually ___ his bike to school, but today he is walking.",o:["rides","is riding","rode","ride"],e:"Usually = kebiasaan, pakai simple present. Andi (he) → rides."},
+{id:"x009",t:"dlg",s:"HB26",d:1,q:"A: Can I borrow your pencil?\nB: ...",o:["Sure, here you are.","You're welcome.","Nice to meet you.","I'm fine, thanks."],e:"Saat orang ingin meminjam sesuatu dan kita mau memberikan: Sure, here you are (tentu, ini dia)."},
+{id:"x010",t:"voc",s:"HB26",d:1,q:"We ___ books from the library and return them after one week.",o:["borrow","lend","buy","sell"],e:"Borrow = meminjam (kita yang menerima). Lend = meminjamkan (kita yang memberi)."},
+{id:"x011",t:"voc",s:"IDN",d:2,q:"A person who brings letters and parcels to our house is a ...",o:["postman","pilot","chef","farmer"],e:"Postman = tukang pos, yang mengantar surat dan paket."},
+{id:"x012",t:"word",s:"HB26",d:1,q:"There are many ___ in our classroom.",o:["chairs","chair","chaires","chairies"],e:"Many dipakai untuk benda yang bisa dihitung dan jamak: chairs (cukup tambah -s)."},
+{id:"x013",t:"logic",s:"IOB",tr:"iob",d:2,q:"If today is Monday, what day was it the day before yesterday?",o:["Saturday","Sunday","Friday","Tuesday"],e:"Hari ini Monday → kemarin (yesterday) Sunday → kemarin lusa (the day before yesterday) Saturday."},
+{id:"x014",t:"idiom",s:"IDN",d:3,q:"'Don't move!' shouted Dad when he saw the snake. Dad wanted Rose to ...",o:["stay still","run away","shout loudly","catch the snake"],e:"Don't move = jangan bergerak, artinya diam di tempat (stay still) supaya ular tidak menyerang."}
+);
 (()=>{ // tingkat kesulitan tiap soal: 1 Dasar (kelas 3), 2 Menengah (kelas 4–5), 3 Mahir (kelas 5–6, OMNAS Level 3)
   const L=s=>new Set(s.split(' '));
   const T1=L('v01 v02 v03 v05 v06 v08 v09 v10 v11 v12 v13 v15 g01 g02 g03 g10 g11 g14 s02 s03 s04 s05 s07 s10 c02 c03 c06 c07 c09 d01 d02 d06 d07 d08 d09 d11 d12 n01 n02 n04 o01 o02 o06 w06 w07 i01 i03 i04 m214 m215 m216 m219 m220 m228 m229 m230 m231 m232 m233 m234 m235 m236 y01 y02 y03 y04 y05 y06 y07 y10 y11 y12 y13 y17 b02 b04 b06 b07 b08 b30');
