@@ -12,127 +12,264 @@
 <script src="../notify.js?v=5"></script>
 
 <title>Latihan Olimpiade Bahasa Inggris</title>
-<meta name="claude:search" content="Petualangan latihan olimpiade bahasa Inggris untuk anak SD kelas 4 sampai 6, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot burung hantu, bintang, efek konfeti, pembahasan langsung dan peta kemampuan per materi. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
+<meta name="claude:search" content="Petualangan Pulau Kata: latihan olimpiade bahasa Inggris untuk anak SD, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot Pipo, monster kata per materi, koin, jurus langkah demi langkah dan soal yang bisa dibacakan. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: cheerful coach (Olly the owl) talking to a 10-year-old; short Indonesian, English questions.
-   IDEA: an adventure map; each Latihan is an island stop that unlocks after the previous one.
-   PICTURE: the winding level path with stars; in a level, the big question card with Olly.
-   COLOUR and TYPE: deep teal sea, sunflower yellow, coral accent, grass green for correct; Fredoka + Nunito.
-   LAYOUT: one column; header with streak and sound, map, skill stamps, then sources. */
+/* VOICE: cheerful little island creature (Pipo) talking to a 9-year-old in short Indonesian; questions stay in English.
+   IDEA: "Pulau Kata", the word island next to the math app's Pulau Angka: each Latihan an island stop, each topic a word monster.
+   PICTURE: the winding level path with Pipo; in a level, the monster battle card, and when wrong an "Ingat dulu" word card plus jurus step by step.
+   COLOUR and TYPE: the same sky, grass, navy outline, lemon and tangerine as the math app; Baloo 2 + Nunito.
+   LAYOUT: one column; header with coins and sound, island tabs, map, monster collection, history, parent section, sources. */
 :root{color-scheme:light dark;
---bg:light-dark(#0f5257,#0a2e31);--paper:light-dark(#fffaf0,#163a3d);--ink:light-dark(#173133,#eaf4f2);
---soft:light-dark(#5e7473,#a8c2bf);--line:light-dark(#e6dcc6,#2c5559);--sun:#ffc93c;--coral:#ff6f59;--ok:#2a9d6f;--bad:#e04f3c;--sky:#4fc1c6;
---okbg:light-dark(#e3f6ec,#1b4a39);--badbg:light-dark(#fde8e4,#4d2621);--tile:light-dark(#fff,#1d4649)}
+--bg:light-dark(#2346c8,#111d52);--paper:light-dark(#ffffff,#1b2658);--ink:light-dark(#18204a,#eef1ff);
+--soft:light-dark(#5a6390,#aab3e0);--line:light-dark(#dfe3f5,#33407a);--sun:#ffd84d;--org:#ff8a3d;--ok:#1fa774;--bad:#e5484d;
+--okbg:light-dark(#e2f7ee,#173f3a);--badbg:light-dark(#fde7e8,#4a2230);--tile:light-dark(#f6f7ff,#222e66);--grid:light-dark(rgba(255,255,255,.09),rgba(255,255,255,.05))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh;
- background-image:radial-gradient(circle at 15% 10%,rgba(79,193,198,.25) 0 120px,transparent 121px),radial-gradient(circle at 90% 40%,rgba(255,201,60,.12) 0 90px,transparent 91px),radial-gradient(circle at 10% 80%,rgba(255,111,89,.12) 0 70px,transparent 71px);background-attachment:fixed}
-h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-attachment:fixed}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
 .wrap{max-width:760px;margin:0 auto;padding:clamp(14px,3vw,30px) max(4vw,14px) 60px}
 .top{display:flex;align-items:center;gap:12px;color:#fff;margin-bottom:16px}
-.top h1{font-size:clamp(22px,4.6vw,32px)}.top p{margin:0;color:#cfe7e3;font-size:14px}
-.top .grow{flex:1}
-.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;white-space:nowrap}
+.top h1{font-size:clamp(24px,4.8vw,34px)}.top p{margin:0;color:#d6ddff;font-size:14px}.top .grow{flex:1}
+.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);color:#fff;border-radius:14px;padding:6px 10px;font-weight:800;font-size:15px;white-space:nowrap}
 .chip svg{width:20px;height:20px}
-.icon-btn{background:rgba(255,255,255,.12);color:#fff;min-height:44px;min-width:44px;padding:8px;border-radius:14px}
-.card{background:var(--paper);border-radius:24px;padding:clamp(18px,3.5vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.2);margin-bottom:18px}
-.card h2{font-size:24px;margin-bottom:10px}
+.icon-btn{background:rgba(255,255,255,.14);color:#fff;min-height:44px;min-width:44px;padding:8px;border-radius:14px}
+.card{background:var(--paper);border-radius:24px;padding:clamp(18px,3.5vw,28px);box-shadow:0 6px 0 rgba(0,0,0,.22);margin-bottom:18px}
+.card h2{font-size:26px;margin-bottom:10px}
 .muted{color:var(--soft);font-size:15px}
 button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:48px;padding:10px 18px;color:inherit;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.btn{background:var(--sun);color:#3a2a00;font-weight:800;box-shadow:0 5px 0 #c99510;font-size:18px}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c99510}
-.btn.alt{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c24a37}
+.btn{background:var(--sun);color:#3d2f00;font-weight:800;box-shadow:0 5px 0 #c9a514;font-size:18px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c9a514}
+.btn.alt{background:var(--org);color:#fff;box-shadow:0 5px 0 #c4621f}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.ghost{background:transparent;border:2px solid var(--line);box-shadow:none;font-weight:700;font-size:16px}
-.btn:disabled{opacity:.5}
-/* Olly */
-.olly{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
-.olly svg{flex:none;width:76px;height:76px}
+.robi{display:flex;gap:12px;align-items:flex-end;margin-bottom:14px}
+.robi svg{flex:none;width:76px;height:76px}
 .bubble{position:relative;background:var(--tile);border:2px solid var(--line);border-radius:18px;padding:10px 14px;font-weight:700;font-size:16px}
 .bubble:before{content:"";position:absolute;left:-9px;bottom:16px;width:14px;height:14px;background:var(--tile);border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg)}
-/* map */
-.map{position:relative;padding:10px 0}
-.map svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.map{position:relative;padding:10px 0}.map svg.trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .stop{position:relative;height:118px}
 .node{position:absolute;top:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;padding:0;min-height:0}
-.disc{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:Fredoka;font-weight:700;font-size:30px;background:var(--line);color:var(--soft);box-shadow:0 6px 0 rgba(0,0,0,.18)}
-.node.done .disc{background:var(--ok);color:#fff;box-shadow:0 6px 0 #1d6f4f}
-.node.cur .disc{background:var(--sun);color:#3a2a00;box-shadow:0 6px 0 #c99510;width:92px;height:92px;font-size:36px}
+.disc{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:32px;background:var(--line);color:var(--soft);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.node.done .disc{background:var(--ok);color:#fff;box-shadow:0 6px 0 #137552}
+.node.cur .disc{background:var(--sun);color:#3d2f00;box-shadow:0 6px 0 #c9a514;width:92px;height:92px;font-size:38px}
 .node.boss .disc{border-radius:26px}
-.node.cur.boss .disc,.node.done.boss .disc{background:var(--coral);color:#fff;box-shadow:0 6px 0 #c24a37}
+.node.cur.boss .disc,.node.done.boss .disc{background:var(--org);color:#fff;box-shadow:0 6px 0 #c4621f}
 .node .lab{font-weight:800;font-size:14px;white-space:nowrap;background:var(--paper);padding:0 8px;border-radius:10px}
 .stars{display:flex;gap:2px}.stars svg{width:18px;height:18px}
 @media(prefers-reduced-motion:no-preference){.node.cur .disc{animation:bob 1.6s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-6px)}}}
-/* skills */
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
 .stamp{border:2px dashed var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
-.stamp .nm{font-weight:800;font-size:14px;line-height:1.25}
-.stamp .pc{font-family:Fredoka;font-size:26px;font-weight:700}
+.stamp .nm{font-weight:800;font-size:14px;line-height:1.25}.stamp .pc{font-family:"Baloo 2";font-size:26px;font-weight:800}
 .bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;transition:width .4s}
-.stamp.weak{border:2px solid var(--coral)}.stamp.good{border:2px solid var(--ok)}
-.tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:20px;align-self:flex-start}
-.tag.w{background:var(--coral);color:#fff}.tag.g{background:var(--ok);color:#fff}.tag.n{background:var(--line);color:var(--soft)}
-.focus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
-.focus span{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:12px;padding:4px 10px;font-size:15px}
-/* quiz */
+.stamp.weak{border:2px solid var(--org)}.stamp.good{border:2px solid var(--ok)}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 8px;border-radius:20px;align-self:flex-start}
+.tag.w{background:var(--org);color:#fff}.tag.g{background:var(--ok);color:#fff}.tag.n{background:var(--line);color:var(--soft)}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.focus span{background:var(--badbg);color:var(--bad);font-weight:800;border-radius:12px;padding:4px 10px;font-size:15px}
 .qhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.qnum{font-family:Fredoka;font-weight:600;font-size:18px;white-space:nowrap}
-.prog{flex:1}.prog .bar{height:14px}
-.timer{font-family:Fredoka;font-weight:700;background:var(--line);padding:4px 10px;border-radius:10px;white-space:nowrap}
-.passage{background:light-dark(#f4ecd8,#10302f);border-radius:16px;padding:14px 16px;margin-bottom:14px;font-size:16px;white-space:pre-line;max-height:40vh;overflow:auto}
-.passage h3{font-size:18px;margin-bottom:6px;white-space:normal}
-.qtext{font-size:clamp(20px,3.6vw,24px);font-weight:800;white-space:pre-line;margin:4px 0 16px}
-.opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--line);font-weight:700;font-size:18px;padding:10px 14px;min-height:58px;box-shadow:0 4px 0 var(--line)}
+.qnum{font-family:"Baloo 2";font-weight:700;font-size:19px;white-space:nowrap}.prog{flex:1}.prog .bar{height:14px}
+.timer{font-family:"Baloo 2";font-weight:800;background:var(--line);padding:4px 10px;border-radius:10px;white-space:nowrap}
+.passage{background:var(--tile);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:6px;font-size:16px;white-space:pre-line}
+.passage h3{font-size:19px;margin-bottom:6px;white-space:normal}
+.passage table{max-width:320px}
+.qtext{font-size:clamp(20px,3.8vw,25px);font-weight:800;white-space:pre-line;margin:4px 0 16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--line);font-weight:800;font-size:20px;padding:10px 14px;min-height:62px;box-shadow:0 4px 0 var(--line)}
 .opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
-.opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:Fredoka;font-weight:700}
-.opt:nth-child(1) .k{background:#4f8bd8}.opt:nth-child(2) .k{background:#9b6bd6}.opt:nth-child(3) .k{background:#e58a2e}.opt:nth-child(4) .k{background:#3aa8a0}
-.opt.sel{border-color:var(--sun);box-shadow:0 4px 0 #c99510}
+.opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800}
+.opt:nth-child(1) .k{background:#3d6ff0}.opt:nth-child(2) .k{background:#9b5de5}.opt:nth-child(3) .k{background:#ff8a3d}.opt:nth-child(4) .k{background:#16a3a3}
+.opt.sel{border-color:var(--sun);box-shadow:0 4px 0 #c9a514}
 .opt.right{border-color:var(--ok);background:var(--okbg);box-shadow:0 4px 0 var(--ok)}.opt.right .k{background:var(--ok)}
 .opt.wrong{border-color:var(--bad);background:var(--badbg);box-shadow:0 4px 0 var(--bad)}.opt.wrong .k{background:var(--bad)}
 @media(prefers-reduced-motion:no-preference){.opt.wrong{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.pop{animation:pop .28s ease-out}@keyframes pop{from{transform:scale(.96);opacity:.3}}}
-.fb{border-radius:18px;padding:12px 16px;margin-top:14px}
-.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
-.fb h3{font-size:21px;margin-bottom:4px}
-.src{font-size:13px;color:var(--soft);margin-top:6px}
+.fb{border-radius:18px;padding:12px 16px;margin-top:14px}.fb.ok{background:var(--okbg)}.fb.no{background:var(--badbg)}
+.src{font-size:13px;color:var(--soft);margin-top:8px}
+/* step-by-step board */
+.board{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:10px}
+.board h3{font-size:20px;margin-bottom:8px}
+.viz{display:flex;justify-content:center;margin:4px 0 10px}.viz svg{width:100%;max-width:420px;height:auto}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-weight:700}
+.steps li .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--org);color:#fff;display:grid;place-items:center;font-family:"Baloo 2";font-weight:800}
+.steps li.hide{display:none}
+.steps li.last .n{background:var(--ok)}
+@media(prefers-reduced-motion:no-preference){.steps li.in{animation:slide .4s ease-out}@keyframes slide{from{transform:translateX(-14px);opacity:0}}
+ .pp{animation:pp .35s ease-out backwards}@keyframes pp{from{transform:scale(0);opacity:0}}.pp{transform-box:fill-box;transform-origin:center}
+ .grow{animation:grow .7s ease-out backwards}@keyframes grow{from{transform:scaleX(0)}}.grow{transform-box:fill-box;transform-origin:left}
+ .draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .8s ease-out forwards}@keyframes draw{to{stroke-dashoffset:0}}}
+.stepbtn{margin-top:12px;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.row .btn{flex:1 1 160px}
-.big{font-family:Fredoka;font-weight:700;font-size:clamp(56px,13vw,88px);line-height:1}
+.big{font-family:"Baloo 2";font-weight:800;font-size:clamp(56px,13vw,88px);line-height:1}
 .bigstars{display:flex;justify-content:center;gap:8px;margin:8px 0}.bigstars svg{width:54px;height:54px}
-.review li{margin-bottom:12px}.review .y{color:var(--ok);font-weight:800}.review .x{color:var(--bad);font-weight:800}
-table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
-.sync{font-size:13px;color:#cfe7e3;text-align:center;margin-top:10px}
-.foot{font-size:13px;color:#cfe7e3}.foot a{color:var(--sun)}.foot ul{padding-left:18px}
+.review>li{margin-bottom:16px}.review .y{color:var(--ok);font-weight:800}.review .x{color:var(--bad);font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:6px;border-bottom:1px solid var(--line);text-align:left}td.r,th.r{text-align:right;white-space:nowrap}
+.sync{font-size:13px;color:#d6ddff;text-align:center;margin-top:10px}
+.foot{font-size:13px;color:#d6ddff}.foot a{color:var(--sun)}.foot ul{padding-left:18px}
 .confetti{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;pointer-events:none;z-index:9}
 @media(prefers-reduced-motion:no-preference){.confetti{animation:fall 1.6s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}}
 @media(prefers-reduced-motion:reduce){.confetti{display:none}}
-@media(max-width:520px){.olly svg{width:60px;height:60px}.top p{display:none}}
-.tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
-.trk{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:rgba(255,255,255,.1);color:#fff;border:2px solid rgba(255,255,255,.2);padding:10px 12px;text-align:left}
-.trk b{font-family:Fredoka;font-size:18px;font-weight:600;line-height:1.15}.trk span{font-size:13px;color:#cfe7e3}
-.trk.on{background:var(--sun);color:#3a2a00;border-color:#c99510;box-shadow:0 4px 0 #c99510}.trk.on span{color:#5b4300}
+.tracks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.trk{display:flex;flex-direction:column;align-items:flex-start;background:rgba(255,255,255,.12);color:#fff;border:2px solid rgba(255,255,255,.22);padding:10px 12px;text-align:left}
+.trk b{font-family:"Baloo 2";font-size:19px;font-weight:700;line-height:1.1}.trk span{font-size:13px;color:#d6ddff}
+.trk.on{background:var(--sun);color:#3d2f00;border-color:#c9a514;box-shadow:0 4px 0 #c9a514}.trk.on span{color:#5b4600}
+@media(max-width:520px){.robi svg{width:60px;height:60px}.top p{display:none}.opt{font-size:18px}}
+@media(max-width:600px){.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.trk b{font-size:16px}.trk{padding:8px}}
+.warn{background:light-dark(#fff1e6,#4a2b18);border:3px solid var(--org);font-size:16px}
+.parent{margin-top:6px;color:#d6ddff;font-size:15px}.parent summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+.parent[open]{background:var(--paper);color:var(--ink);border-radius:18px;padding:4px 16px 16px}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:15px;background:var(--tile);border:2px dashed var(--line);border-radius:12px;padding:10px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+textarea{width:100%;font:16px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--tile);color:var(--ink)}
+.story{font-size:18px;font-weight:600;line-height:1.6}
+.lesson h3{font-size:22px;margin:10px 0 8px}
+.dots{display:flex;gap:6px;margin:8px 0 4px}.dots i{flex:1;height:8px;border-radius:8px;background:var(--line)}.dots i.on{background:var(--org)}
+.btn.wa{border-radius:16px;min-height:52px;padding:10px 18px;flex:1 1 160px;background:#25d366;color:#fff;box-shadow:0 5px 0 #179447;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+.rtrack{border-top:2px solid var(--line);padding-top:10px;margin-top:10px}.rtrack h3{font-size:21px}
+.pill{display:inline-block;border-radius:10px;padding:1px 8px;font-weight:800;font-size:14px;background:var(--line);margin:2px 0}.pill.g{background:var(--okbg);color:var(--ok)}.pill.w{background:var(--badbg);color:var(--bad)}
+.kenal{background:light-dark(#fff6cf,#3a3417);border:2px dashed #c9a514;border-radius:14px;padding:10px 12px;margin-top:10px;font-size:16px}
+
+/* ===== GAME THEME: "Pulau Kata" adventure (original characters: Pipo + monster kata) ===== */
+:root{--bg:light-dark(#5cc2ff,#0f1747);--edge:#1b2340;--grass:#5bc236;--coin:#ffc928}
+body{background:linear-gradient(180deg,light-dark(#4fb8ff,#0b123a) 0%,light-dark(#a9e2ff,#1d2a6e) 55%,light-dark(#d9f4ff,#26357f) 100%) fixed;}
+body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;
+ background:radial-gradient(120px 70px at 10% 100%,light-dark(#4fae2d,#1d5a2a) 98%,transparent 100%),radial-gradient(180px 90px at 45% 105%,light-dark(#5bc236,#226b30) 98%,transparent 100%),radial-gradient(140px 80px at 85% 100%,light-dark(#4fae2d,#1d5a2a) 98%,transparent 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(60px 22px at 12% 14%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),radial-gradient(40px 18px at 18% 12%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),
+ radial-gradient(70px 24px at 78% 22%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),radial-gradient(44px 18px at 85% 19%,light-dark(#fff,rgba(255,255,255,.12)) 95%,transparent),
+ radial-gradient(55px 20px at 50% 40%,light-dark(rgba(255,255,255,.8),rgba(255,255,255,.08)) 95%,transparent)}
+.wrap{padding-bottom:96px}
+.top{background:var(--edge);border-radius:20px;padding:8px 12px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.top h1{font-size:clamp(21px,4.4vw,30px);color:#ffd84d;text-shadow:0 3px 0 #b5520f}
+.top p{color:#c9d2ff}
+.chip.coin{background:#ffd84d;color:#3d2f00;border:3px solid #b98b00;font-size:18px}
+.card{border:4px solid var(--edge);box-shadow:0 8px 0 var(--edge)}
+.btn{border:3px solid var(--edge);box-shadow:0 5px 0 var(--edge);font-family:"Baloo 2",Nunito,sans-serif;font-size:21px;letter-spacing:.2px}
+.btn:active{box-shadow:0 2px 0 var(--edge)}
+.btn.alt{box-shadow:0 5px 0 var(--edge)}
+.btn.ghost{border:3px solid var(--line);font-family:Nunito,sans-serif;font-size:16px}
+.btn.big{min-height:64px;font-size:26px}
+.opt{border-width:3px;font-size:22px}
+.tracks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.trk{background:var(--edge);border:3px solid rgba(255,255,255,.25);border-radius:16px;min-height:56px}
+.trk b{font-size:18px}.trk span{font-size:12px}
+.trk.on{border-color:var(--edge)}
+.label-w{color:var(--edge);font-family:"Baloo 2";font-weight:800;font-size:16px;margin:0 0 6px 4px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+@media (prefers-color-scheme:dark){.label-w{color:#fff;text-shadow:none}}
+/* world map */
+.map.world{border-radius:18px;margin:6px 0 4px;padding:14px 0 10px;border:3px solid var(--edge);
+ background:linear-gradient(180deg,light-dark(#bfe9ff,#1a2a6c) 0%,light-dark(#e3f6ff,#22367f) 70%,light-dark(#8fdc6a,#2c6e3a) 70%,light-dark(#5bc236,#225a2e) 100%)}
+.map.world .disc{border:4px solid var(--edge);box-shadow:0 6px 0 var(--edge)}
+.map.world .node.done .disc{background:#1fa774}
+.map.world .node.cur .disc{box-shadow:0 6px 0 var(--edge)}
+.map.world .lab{border:2px solid var(--edge)}
+.node .disc svg.mnst{width:70%;height:70%}
+.pipo-here{position:absolute;top:-46px;left:50%;transform:translateX(-50%);width:54px;height:54px;pointer-events:none}
+.pipo-here svg{width:100%;height:100%}
+.node.cur{z-index:2}
+/* monster collection */
+.mons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;margin-top:10px}
+.mon{border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;background:var(--tile)}
+.mon svg{width:56px;height:56px}
+.mon .mn{font-family:"Baloo 2";font-weight:800;font-size:17px;line-height:1}
+.mon .mt{font-size:12px;color:var(--soft);line-height:1.2;font-weight:700}
+.mon .bar{width:100%;height:8px}
+.mon.new svg{filter:grayscale(1) opacity(.45)}
+.mon.good{border-color:var(--ok)}.mon.weak{border-color:var(--org)}
+.fold{background:var(--paper);border:4px solid var(--edge);border-radius:20px;box-shadow:0 6px 0 var(--edge);margin-bottom:16px;padding:0 16px}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:60px;font-family:"Baloo 2";font-weight:800;font-size:21px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary:after{content:"＋";margin-left:auto;font-size:22px;color:var(--soft)}
+.fold[open]>summary:after{content:"－"}
+.fold[open]{padding-bottom:16px}
+.fold>summary .sm{font-family:Nunito;font-size:14px;color:var(--soft);font-weight:700}
+.fold>summary svg{width:36px;height:36px;flex:none}
+/* battle header */
+.battle{display:flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:12px}
+.battle svg.mnst{width:60px;height:60px;flex:none}
+.battle .who{flex:1}
+.battle .who b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
+.battle .who span{font-size:13px;color:var(--soft);font-weight:700}
+.coins{display:inline-flex;align-items:center;gap:4px;font-family:"Baloo 2";font-weight:800;font-size:20px;white-space:nowrap}
+.coins svg{width:24px;height:24px}
+.qhead .qnum{font-size:17px}
+.qtext{font-size:clamp(22px,4.2vw,27px);background:light-dark(#fffbe6,#2a2f5e);border-radius:16px;padding:12px 14px;border:3px dashed light-dark(#f0d36b,#4a4f8a)}
+.combo{display:inline-block;background:var(--org);color:#fff;font-family:"Baloo 2";font-weight:800;border-radius:12px;padding:0 10px;margin-left:6px}
+.coinpop{position:fixed;left:50%;top:40%;z-index:10;pointer-events:none;font-family:"Baloo 2";font-weight:800;font-size:32px;color:#b98b00;display:flex;align-items:center;gap:6px;transform:translateX(-50%)}
+.coinpop svg{width:44px;height:44px}
+@media(prefers-reduced-motion:no-preference){.coinpop{animation:cup 1s ease-out forwards}@keyframes cup{from{opacity:0;transform:translate(-50%,20px) scale(.6)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}to{opacity:0;transform:translate(-50%,-80px)}}
+ .battle.hit svg.mnst{animation:hit .5s}@keyframes hit{20%{transform:translateX(8px) rotate(8deg)}50%{transform:translateX(-6px) rotate(-6deg)}}}
+@media(prefers-reduced-motion:reduce){.coinpop{display:none}}
+/* jurus = step-by-step */
+.board{border:3px solid var(--line)}
+.board h3{display:flex;align-items:center;gap:8px}
+.steps{gap:0}
+.steps li{position:relative;padding:0 0 14px 0}
+.steps li:not(:last-child):after{content:"";position:absolute;left:19px;top:42px;bottom:2px;border-left:4px dotted var(--line)}
+.steps li .n{width:40px;height:40px;font-size:20px;border:3px solid var(--edge)}
+.steps li>span:last-child{background:var(--tile);border:2px solid var(--line);border-radius:14px;padding:8px 12px;flex:1;font-size:18px;line-height:1.45}
+.steps li.cur>span:last-child{border-color:var(--org);background:light-dark(#fff3e8,#3b2a1f)}
+.steps li.ans .n{background:var(--coin);color:#3d2f00}
+.steps li.ans>span:last-child{background:var(--okbg);border-color:var(--ok);font-size:20px;font-weight:800}
+.how{margin-top:10px}.how>summary{cursor:pointer;font-weight:800;color:var(--ok);min-height:44px;display:flex;align-items:center}
+.pausebar{display:flex;justify-content:center;margin-top:12px}
+.pausebar button{background:none;color:var(--soft);font-weight:700;font-size:15px;min-height:44px;text-decoration:underline}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips span{display:inline-flex;align-items:center;gap:6px;background:var(--tile);border:2px solid var(--line);border-radius:12px;padding:4px 10px;font-weight:800;font-size:15px}
+.chips svg{width:20px;height:20px}
+.introhero{display:flex;justify-content:center;gap:6px;margin:4px 0 8px}
+.introhero svg{width:84px;height:84px}
+.introhero.boss svg{width:120px;height:120px}
+.focus span{display:inline-flex;align-items:center;gap:6px}.focus svg{width:28px;height:28px}
+.lesson .dots i{height:12px;border:2px solid var(--edge)}
+.lesson h3{display:flex;align-items:center;gap:8px}
+.foot{background:var(--edge);border-radius:16px;padding:4px 14px;margin-top:20px}
+.foot summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.sync{color:var(--edge);font-weight:700}
+@media (prefers-color-scheme:dark){.sync{color:#d6ddff}}
+.parent{background:var(--edge);border-radius:16px;padding:2px 16px}
+.parent[open]{border:4px solid var(--edge)}
+@media(max-width:600px){.tracks{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.trk{padding:6px 8px;min-height:50px;justify-content:center}.trk b{font-size:14px}.trk span{font-size:11px}.battle svg.mnst{width:48px;height:48px}}
+.revnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 10px}.revnav b{font-family:"Baloo 2";font-size:20px}.revnav .btn{flex:0 0 72px;font-size:22px}
+.review.one{list-style:none;padding:0}
+.spic{display:block;margin-top:8px;background:var(--paper);border-radius:10px;padding:6px}.spic svg{display:block;width:100%;height:auto;margin:0 auto;max-height:200px}
+.ingat{background:light-dark(#eef6ff,#1d2a63);border:3px solid light-dark(#b9d6ff,#33407a);border-radius:16px;padding:10px 12px;margin-top:10px}
+.ingat .ih{display:flex;gap:10px;align-items:flex-start}.ingat .ih svg{width:52px;height:52px;flex:none}.ingat b{font-family:"Baloo 2";font-size:18px}.ingat p{margin:2px 0 0;font-weight:700;font-size:16px;line-height:1.45}
+
+/* English extras (3 islands): */
+.tracks,.wrap .tracks{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+/* English extras: tier, OMNAS level switch, parent backup, read-aloud, Ingat-dulu word cards */
+:root{--coral:var(--org)}
+.tier{display:inline-block;background:light-dark(#fff4d6,#3b3320);border:3px solid var(--edge);border-radius:999px;padding:3px 12px;font-weight:800}
+.tierbox{background:light-dark(#fff8e6,#2f2a1c);border:3px dashed #c9a514;border-radius:14px;padding:8px 12px;margin:8px 0}
+.tierbox b{margin-right:8px;font-family:"Baloo 2";font-size:18px}.tdots{display:inline-flex;gap:6px;vertical-align:middle}
+.tdot{width:16px;height:16px;border-radius:50%;border:3px solid var(--edge);background:#fff;display:inline-block}.tdot.on{background:var(--sun)}
+.tiercard.up{background:light-dark(#fffaf0,#2f2a1c)}
 .seg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:6px 0 4px}
-.seg button{min-height:40px;padding:6px 12px;border:2px solid var(--line);background:var(--tile);font-weight:700;font-size:14px}
-.seg button.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.code{width:100%;font:13px/1.4 ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:8px;background:var(--tile);color:var(--ink);word-break:break-all;resize:vertical}
-details.parent{background:rgba(255,255,255,.08);color:#e7f3f1;border-radius:16px;padding:4px 16px;margin-bottom:18px}details.parent .muted{color:#cfe7e3}details.parent[open]{padding-bottom:16px}details.parent .btn.ghost{color:#fff;border-color:rgba(255,255,255,.35)}
-summary{cursor:pointer;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
-.warn{background:var(--badbg);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}.warn b{color:var(--bad)}
-@media(max-width:420px){.trk b{font-size:15px}.trk{padding:8px}}
-.tier{display:inline-block;background:light-dark(#fff4d6,#3b3320);border:2px solid var(--sun);border-radius:999px;padding:3px 12px;font-weight:700}
-.tierbox{background:light-dark(#fff8e6,#2f2a1c);border:2px dashed var(--sun);border-radius:14px;padding:8px 12px;margin:8px 0}
-.tierbox b{margin-right:8px}.tdots{display:inline-flex;gap:6px;vertical-align:middle}
-.tdot{width:14px;height:14px;border-radius:50%;border:2px solid var(--sun);display:inline-block}.tdot.on{background:var(--sun)}
-.tiercard.up{border:3px solid var(--sun);background:light-dark(#fffaf0,#2f2a1c)}
+.seg button{min-height:40px;padding:6px 12px;border:3px solid var(--line);background:var(--tile);font-weight:800;font-size:14px}
+.seg button.on{background:var(--ok);border-color:var(--edge);color:#fff}
+textarea.code{font-size:13px;resize:vertical;user-select:text;-webkit-user-select:text}
+.parent{color:#d6ddff}.parent .muted{color:inherit;opacity:.85}.parent[open]{background:var(--paper);color:var(--ink)}.parent[open] .muted{color:var(--soft);opacity:1}
+.parent .btn.alt{font-size:18px}
+.say{float:right;margin:-4px -4px 4px 10px;min-height:44px;min-width:44px;padding:8px;border-radius:14px;background:var(--org);color:#fff;border:3px solid var(--edge);box-shadow:0 3px 0 var(--edge);display:grid;place-items:center}
+.say svg{width:24px;height:24px}.say:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.passage h3 .say{margin:0 0 0 8px}
+.passage{max-height:45vh;overflow:auto}
+.wpic{display:grid;gap:6px;margin-top:10px}
+.wpic>div{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px;align-items:center}
+.wpic .w{background:var(--paper);border:3px solid var(--edge);border-radius:12px;padding:4px 10px;font-family:"Baloo 2";font-weight:800;font-size:18px;line-height:1.25}
+.wpic .w{justify-self:start}.wpic .m{font-weight:700;font-size:16px;line-height:1.35}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffc93c"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c99510" stroke-width="2" stroke-dasharray="4 3"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ff6f59"/></svg>
-    <div class="grow"><h1>English Olympiad Adventure</h1><p>Latihan olimpiade bahasa Inggris SD kelas 4–6</p></div>
-    <span class="chip" id="starchip"></span>
+    <svg width="48" height="48" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffd84d"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c9a514" stroke-width="2" stroke-dasharray="4 3"/><text x="32" y="42" text-anchor="middle" font-size="26" font-weight="800" font-family="Baloo 2,Nunito,sans-serif" fill="#ff8a3d">Aa</text></svg>
+    <div class="grow"><h1>Petualangan Pulau Kata</h1><p>Latihan olimpiade bahasa Inggris SD</p></div>
+    <span class="chip coin" id="starchip"></span>
     <button class="icon-btn" id="snd" aria-label="Suara"></button>
   </header>
   <main id="app"><div class="card">Memuat…</div></main>
@@ -591,24 +728,80 @@ const setSync=t=>document.getElementById('sync').textContent=t;
 setSync('Hasil tersimpan di perangkat ini.');
 
 // ---------- pictures ----------
-const STAR=(on)=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffc93c':'rgba(128,128,128,.35)'}" stroke="${on?'#c99510':'none'}" stroke-width="1.2"/></svg>`;
-const OLLY=(mood)=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="74" rx="22" ry="4" fill="rgba(0,0,0,.15)"/>
- <path d="M16 30 L12 12 L28 22 Z M64 30 L68 12 L52 22 Z" fill="#7a4e2d"/><ellipse cx="40" cy="44" rx="26" ry="28" fill="#9a6a3f"/>
- <ellipse cx="40" cy="54" rx="16" ry="16" fill="#f3d9a8"/><path d="M30 50q10 6 20 0M30 58q10 6 20 0" stroke="#d9b97f" stroke-width="2" fill="none"/>
- <circle cx="29" cy="34" r="11" fill="#fff"/><circle cx="51" cy="34" r="11" fill="#fff"/>
- ${mood==='sad'?'<path d="M24 35q5-4 10 0M46 35q5-4 10 0" stroke="#173133" stroke-width="3" fill="none" stroke-linecap="round"/>':
-   mood==='happy'?'<path d="M23 36q6-7 12 0M45 36q6-7 12 0" stroke="#173133" stroke-width="3" fill="none" stroke-linecap="round"/>':
-   '<circle cx="30" cy="35" r="5" fill="#173133"/><circle cx="52" cy="35" r="5" fill="#173133"/><circle cx="32" cy="33" r="1.6" fill="#fff"/><circle cx="54" cy="33" r="1.6" fill="#fff"/>'}
- <path d="M37 42 L43 42 L40 48 Z" fill="#ffc93c"/><path d="M20 22 h40 l-4 -8 h-32z" fill="#173133"/><rect x="38" y="6" width="4" height="9" fill="#173133"/><circle cx="40" cy="6" r="3" fill="#ff6f59"/></svg>`;
-const olly=(mood,text)=>`<div class="olly">${OLLY(mood)}<div class="bubble">${text}</div></div>`;
+const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffd84d':'rgba(128,128,128,.35)'}" stroke="${on?'#c9a514':'none'}" stroke-width="1.2"/></svg>`;
+// Pipo: the same original island creature as the math app, so the child meets a familiar friend
+const ROBI=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="76" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
+ <path d="M40 16q-2-9 6-12q2 8-6 12" fill="#3dbb4a" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
+ <ellipse cx="27" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/><ellipse cx="53" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/>
+ <path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/>
+ <ellipse cx="40" cy="55" rx="16" ry="11" fill="#ffd9a8"/>
+ <circle cx="21" cy="49" r="4" fill="#ff6f8a" opacity=".7"/><circle cx="59" cy="49" r="4" fill="#ff6f8a" opacity=".7"/>
+ ${mood==='happy'?'<path d="M24 38q5-7 10 0M46 38q5-7 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 47q8 10 16 0z" fill="#8a1d2c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>':
+   mood==='sad'?'<circle cx="29" cy="39" r="5.5" fill="#1b2340"/><circle cx="51" cy="39" r="5.5" fill="#1b2340"/><circle cx="31" cy="37" r="2" fill="#fff"/><circle cx="53" cy="37" r="2" fill="#fff"/><path d="M22 31l9-4M58 31l-9-4" stroke="#1b2340" stroke-width="3" stroke-linecap="round"/><path d="M34 51q6-4 12 0" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/>':
+   '<circle cx="29" cy="39" r="6" fill="#1b2340"/><circle cx="51" cy="39" r="6" fill="#1b2340"/><circle cx="31" cy="37" r="2.2" fill="#fff"/><circle cx="53" cy="37" r="2.2" fill="#fff"/><path d="M34 48q6 5 12 0" stroke="#1b2340" stroke-width="3" fill="none" stroke-linecap="round"/>'}</svg>`;
+// Monster kata: every topic is a cute word monster to tame (original designs drawn from shapes)
+const MONNAME={voc:'Katapus',gram:'Tensoro',struct:'Artiko',conj:'Sambungo',dlg:'Halobo',sign:'Rambuni',read:'Bukubu',order:'Urutin',word:'Ejaro',idiom:'Idiomo',cloze:'Bolongo',logic:'Pikiro',syn:'Kembaro'};
+const MONCOL=['#ff7b54','#4d96ff','#9b5de5','#ffb703','#06d6a0','#ef476f','#00b4d8','#8ac926','#f15bb5','#fb8500','#3a86ff','#8338ec','#2ec4b6','#e76f51'];
+const MONSYM={voc:'ABC',gram:'-ed',struct:'a/an',conj:'&',dlg:'Hi!',sign:'!',read:'Aa',order:'1-2-3',word:'-ing',idiom:'~',cloze:'__',logic:'?',syn:'='};
+const monName=t=>MONNAME[t]||'Monster';
+const MON=(t,mood,boss)=>{const ks=Object.keys(TOPICS),i=Math.max(0,ks.indexOf(t)),c=boss?'#5b2a86':MONCOL[i%MONCOL.length],v=i%4;
+ const body=v===0?'<circle cx="40" cy="44" r="27"/>':v===1?'<rect x="13" y="18" width="54" height="52" rx="20"/>':v===2?'<path d="M40 14c20 0 28 18 28 34s-12 22-28 22-28-6-28-22 8-34 28-34z"/>':'<path d="M14 66V40a26 26 0 0 1 52 0v26l-8-6-9 6-9-6-9 6-9-6z"/>';
+ const top=v===0?`<path d="M22 24l-6-12 14 6M58 24l6-12-14 6" fill="${c}"/>`:v===1?'<line x1="40" y1="18" x2="40" y2="6"/><circle cx="40" cy="6" r="4" fill="#ffd84d"/>':v===2?`<circle cx="22" cy="22" r="8" fill="${c}"/><circle cx="58" cy="22" r="8" fill="${c}"/>`:'<path d="M30 16l4-10 6 8 6-8 4 10" fill="#ffd84d"/>';
+ const eye=i%2?(mood==='happy'?'<path d="M32 40q8-8 16 0" fill="none" stroke-width="4"/>':'<circle cx="40" cy="40" r="10" fill="#fff"/><circle cx="41" cy="41" r="5" fill="#1b2340"/><circle cx="43" cy="38.5" r="1.8" fill="#fff" stroke="none"/>'):
+  (mood==='happy'?'<path d="M24 40q5-6 10 0M46 40q5-6 10 0" fill="none" stroke-width="3.5"/>':'<circle cx="30" cy="40" r="7" fill="#fff"/><circle cx="50" cy="40" r="7" fill="#fff"/><circle cx="31" cy="41" r="3.5" fill="#1b2340"/><circle cx="51" cy="41" r="3.5" fill="#1b2340"/>');
+ const mouth=mood==='happy'?'<path d="M32 53q8 8 16 0" fill="#8a1d2c" stroke-width="2.5"/>':boss?'<path d="M30 54l4-4 3 4 3-4 3 4 3-4 4 4" fill="none" stroke-width="2.5"/>':'<path d="M34 54q6 4 12 0" fill="none" stroke-width="3" stroke-linecap="round"/>';
+ const sym=boss?'BOS':(MONSYM[t]||'');
+ return `<svg class="mnst" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="20" ry="3" fill="rgba(0,0,0,.18)"/><g stroke="#1b2340" stroke-width="3" stroke-linejoin="round">${top}<g fill="${c}">${body}</g>${eye}${mouth}</g>
+  <text x="40" y="68" text-anchor="middle" font-size="${sym.length>3?8:11}" font-weight="800" font-family="Baloo 2,sans-serif" fill="#fff" stroke="none">${esc(sym)}</text></svg>`};
+const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#1b2340" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+const PENCIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd84d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l1-5 4 4z" fill="#1b2340"/></svg>';
+function coinPop(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.className='coinpop';d.innerHTML=COIN+'+'+n;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+const robi=(mood,text)=>`<div class="robi">${ROBI(mood)}<div class="bubble">${text}</div></div>`;
+const olly=robi;
 const LOCK='<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
 const SPK=on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${on?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`;
+const SAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+
+// ---------- "Ingat dulu": one picture card per topic, shown before the jurus ----------
+// rows: [picture/word, meaning]
+const INGAT={
+ voc:['Cari kata kunci di soal, lalu bayangkan bendanya atau orangnya.',[['✂️ scissors','gunting'],['🧊 fridge','kulkas'],['🩺 vet','dokter hewan'],['👩 aunt','bibi (adik/kakak ayah atau ibu)']]],
+ gram:['Lihat kata waktunya dulu: kemarin, setiap hari, sekarang, atau besok?',[['⏪ yesterday, last week, ago','played, went, ate (bentuk lampau)'],['🔁 every day, always, often','play / plays (he, she, it + s)'],['▶️ now, look!, listen!','is / are playing'],['⏩ tomorrow, next week','will play']]],
+ struct:['Kata kecil ini penting. a/an untuk satu benda, in/on/at untuk tempat dan waktu.',[['a','bunyi konsonan: a cat, a book'],['an','bunyi vokal: an apple, an egg, an hour'],['📦 in','di dalam: in the box, in May'],['🍽️ on','di atas: on the table, on Monday'],['🏫 at','di titik: at school, at 7 o\'clock']]],
+ conj:['Kata sambung menunjukkan hubungan dua kalimat.',[['➕ and','menambah: tea and milk'],['↔️ but','berlawanan: small but strong'],['❓ because','alasan: I stayed home because it rained'],['➡️ so','akibat: It rained, so I stayed home'],['🔀 or','pilihan: tea or milk?']]],
+ dlg:['Bayangkan kamu yang diajak bicara. Jawaban apa yang sopan dan cocok?',[['👋 How are you?','I\'m fine, thank you.'],['🙏 Thank you!','You\'re welcome.'],['😔 I\'m sorry.','That\'s OK.'],['🛍️ Can I help you?','Yes, please.']]],
+ sign:['Tanda itu pendek. Pikirkan: di mana tanda ini dipasang dan apa maksudnya?',[['🚭 NO SMOKING','dilarang merokok'],['🤫 QUIET, PLEASE','harap tenang'],['🚪 EXIT','pintu keluar'],['⚠️ WET FLOOR','lantai basah, hati-hati']]],
+ read:['Jawabannya selalu ada di teks. Jangan menebak!',[['1️⃣','Baca pertanyaannya dulu'],['2️⃣','Cari kata kuncinya di teks (nama, angka, waktu)'],['3️⃣','Baca kalimat di sekitar kata itu'],['4️⃣','Pilih jawaban yang sama dengan isi teks']]],
+ order:['Susun seperti kereta: Siapa, lalu kata kerja, lalu apa, di mana, kapan.',[['👤 Siapa','My brother'],['🏃 Kerja','goes'],['📍 Di mana','to school'],['⏰ Kapan','every morning']]],
+ word:['Lihat akhir katanya. Ada aturan kecil saat menambah -ing, -ed, -s, -er.',[['-ing','run → running, make → making'],['-ed','play → played, stop → stopped'],['-s / -es','box → boxes, baby → babies'],['-er / -est','big → bigger → biggest']]],
+ idiom:['Sinonim = artinya sama. Antonim = artinya berlawanan. Idiom = ungkapan yang artinya bukan kata per kata.',[['= sinonim','big = large, happy = glad'],['↔️ antonim','hot ↔ cold, early ↔ late'],['🍰 idiom','"a piece of cake" = sangat mudah']]],
+ syn:['Ganti kata yang digaris bawah dengan pilihan jawaban. Kalimatnya masih masuk akal?',[['= sinonim','big = large, quick = fast'],['↔️ antonim','full ↔ empty, brave ↔ afraid'],['🔎 cek','taruh jawabanmu di kalimat, lalu baca lagi']]],
+ cloze:['Baca kalimat sebelum dan sesudah titik-titik. Cari petunjuk waktu dan artinya.',[['📖 Once upon a time','cerita lampau: held, went, saw'],['🔁 Every day','sekarang: goes, eats'],['🧩 Cocok?','baca ulang kalimatnya dengan jawabanmu']]],
+ logic:['Cari hubungan pasangan pertama, lalu pakai hubungan yang sama.',[['🐦 bird → nest','tempat tinggal'],['🐝 bee → hive','tempat tinggal juga'],['🔥 hot ↔ cold','lawan kata, jadi early ↔ late']]]
+};
+const ingatHTML=t=>{const g=INGAT[t];if(!g)return '';return `<div class="ingat"><div class="ih">${MON(t,'happy')}<div><b>Ingat dulu: ${esc(TOPICS[t])}</b><p>${esc(g[0])}</p></div></div><div class="wpic">${g[1].map(([a,b])=>`<div><span class="w">${esc(a)}</span><span class="m">${esc(b)}</span></div>`).join('')}</div></div>`};
+// Jurus: the explanation split into small steps, shown one at a time, answer last
+function stepsOf(e){const out=[];let cur='';const s=String(e||'');
+  for(let i=0;i<s.length;i++){cur+=s[i];if('.!?'.includes(s[i])&&s[i+1]===' '&&/[A-Z"'(“‘0-9]/.test(s[i+2]||'')&&cur.trim().length>18&&!/\b(Mr|Mrs|Ms|Dr|St|e\.g|i\.e)\.$/.test(cur.trim())){out.push(cur.trim());cur=''}}
+  if(cur.trim())out.push(cur.trim());return out}
+function stepsHTML(q,reveal,ans){const items=stepsOf(q.e).map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
+  const shown=reveal?1:items.length;
+  return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3><ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}</span></li>`).join('')}</ol>
+   ${reveal&&items.length>1?`<button class="btn alt stepbtn">Langkah berikutnya ▶ (2 dari ${items.length})</button>`:''}</div>`}
+function wireSteps(root){root.querySelectorAll('.board').forEach(b=>{const btn=b.querySelector('.stepbtn');if(!btn)return;
+  btn.onclick=()=>{const hid=[...b.querySelectorAll('li.hide')];if(!hid.length)return;b.querySelectorAll('li.cur').forEach(x=>x.classList.remove('cur'));hid[0].classList.remove('hide');hid[0].classList.add('in','cur');beep(hid.length===1?true:'step');
+   const left=hid.length-1,tot=b.querySelectorAll('li').length;if(!left){btn.remove();const d=document.createElement('p');d.className='muted';d.style.margin='10px 0 0';d.textContent='Jurus selesai! Sekarang kamu sudah tahu caranya.';b.appendChild(d)}else btn.textContent=`Langkah berikutnya ▶ (${tot-left+1} dari ${tot})`}})}
+// Read the English text aloud (built-in browser voice, works offline on iPad)
+const canSay='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+function say(text){if(!canSay)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(text).replace(/_{2,}|\.{3}|…/g,' blank ').replace(/\s*[–—-]\s*/g,', '));u.lang='en-US';u.rate=.85;
+  const v=speechSynthesis.getVoices().find(v=>/^en[-_](US|GB)/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 
 // ---------- sound & confetti ----------
 let ac=null;
-function beep(ok){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=ok?[660,880]:[220,180];
- notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ok?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.18,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.25);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.26)})}catch(e){}}
-function confetti(n){const cols=['#ffc93c','#ff6f59','#4fc1c6','#2a9d6f','#9b6bd6'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+function beep(kind){if(!sound)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const notes=kind==='step'?[520]:kind?[660,880]:[220,180];
+ notes.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=kind?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.16,ac.currentTime+i*.12);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.12+.22);o.connect(g).connect(ac.destination);o.start(ac.currentTime+i*.12);o.stop(ac.currentTime+i*.12+.24)})}catch(e){}}
+function confetti(n){const cols=['#ffd84d','#ff8a3d','#3d6ff0','#1fa774','#9b5de5'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
 const sndBtn=document.getElementById('snd');
 const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'Matikan suara':'Nyalakan suara')};drawSnd();
 sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd()};
@@ -722,48 +915,54 @@ function intro(){
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins(plan.list.length);
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Ini Latihan Bos ${T.name}! ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasan keluar di akhir.`:
-    first?`Latihan 1 ${T.name} berisi soal dari semua materi, supaya kita tahu mana yang sudah kamu kuasai.`:
-    'Latihan ini aku susun dari hasil latihan sebelumnya. Kita fokus dulu ke materi ini:';
-  app.innerHTML=`<div class="card pop">${olly('normal',esc(msg))}
-   <h2>${esc(T.name)} · Latihan ${n}${boss?' (Bos)':''}</h2>
+  const msg=boss?`Awas, Monster Bos! Kalahkan dengan ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Jurusnya keluar di akhir.`:
+    first?`Petualangan dimulai! Di Pulau Kata kamu akan ketemu banyak monster kata. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
+  const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
+  app.innerHTML=`<div class="card pop" style="text-align:center">
+   <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
+   <div class="introhero ${boss?'boss':''}">${boss?MON('',null,true):heroTs.map(t=>MON(t)).join('')}</div>
+   ${robi('normal',esc(msg))}
+   ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
    <p><span class="tier">${'★'.repeat(plan.tier)} ${esc(tierName(plan.tier))}</span></p>
-   ${plan.focus.length?`<div class="focus">${plan.focus.map(t=>`<span>${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>
-   <p class="muted">Soal yang pernah salah juga ikut diulang. Sisanya campuran materi lain${tr!=='umum'?' dengan gaya soal '+esc(T.name):''}.</p>`:''}
-   <p class="muted">${plan.list.length} soal${boss?' · '+mins+' menit':''}${T.iob?' · skor IOB: benar +5, salah −1, kosong 0':''}</p>
-   <div class="row"><button class="btn" id="go">Ayo mulai!</button><button class="btn ghost" id="back">Kembali</button></div></div>`;
+   <div class="chips" style="justify-content:center"><span>${PENCIL} ${plan.list.length} soal</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.iob?'<span>benar +5 · salah −1 · kosong 0</span>':''}</div>
+   ${canSay?`<p class="muted">Ketuk tombol ${SAY.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"')} untuk mendengar soalnya dibacakan.</p>`:''}
+   <div class="row"><button class="btn big" id="go">Ayo main!</button></div><div class="pausebar"><button id="back">Kembali ke peta</button></div></div>`;
   document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
   document.getElementById('back').onclick=home;
 }
 function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins(S.list.length)*60;
   window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
-const PRAISE=['Benar! Hebat!','Mantap!','Keren sekali!','Tepat sekali!','Pintar!'];
+const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
 function renderQ(){
-  const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam;
-  const pas=q.p?PASSAGES[q.p]:null,done=S.list.filter(x=>x.pick!==null).length;
+  const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
+  const pas=q.p?PASSAGES[q.p]:null;
   const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
+  const long=it.opts.some(o=>o.t.length>14);
+  const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,justOk=ans&&!S.exam&&it.opts[it.pick].ok;
   app.innerHTML=`<div class="card pop">
-   <div class="qhead"><span class="qnum">${S.i+1}/${S.list.length}</span>
-    <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--coral))"></i></div></div>
-    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:''}</div>
-   <span class="tag n">${esc(TRACKS[S.track].name)} · Latihan ${S.level} · ${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span>
-   ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}</h3>${esc(pas.text)}</div>`:''}
-   <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>
-   <div class="opts">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
+   <div class="qhead"><span class="qnum">Soal ${S.i+1}/${S.list.length}</span>
+    <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
+    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
+   <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
+   ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}${canSay?` <button class="say" data-say="p" aria-label="Dengarkan teks">${SAY}</button>`:''}</h3>${esc(pas.text)}</div>`:''}
+   <div class="qtext" style="margin-top:10px">${canSay?`<button class="say" data-say="q" aria-label="Dengarkan soal">${SAY}</button>`:''}${esc(q.q)}</div>
+   <div class="opts ${long?'long':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
      return `<button class="${c}" data-k="${k}" ${showFb?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>
-   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${olly(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Belum tepat, tidak apa-apa! Yuk lihat pembahasannya.')}
-     ${ok?'':`<div>Jawaban yang benar: <b>${esc(q.o[0])}</b></div>`}<div>${esc(q.e)}</div>
+   ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${robi(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Belum tepat, tidak apa-apa! Ikuti jurusnya satu per satu, ya.')}
+     ${ok?`<details class="how"><summary>Lihat kenapa benar</summary>${stepsHTML(q,false)}</details>`:ingatHTML(q.t)+stepsHTML(q,true,q.o[0])}
      <div class="src">Format soal mengikuti: ${esc(SOURCES[q.s].name)}</div></div>`})():''}
    <div class="row">
     ${S.exam&&S.i>0?`<button class="btn ghost" id="prev">Sebelumnya</button>`:''}
-    ${(ans||S.exam)?`<button class="btn" id="next" ${ans||S.exam?'':'disabled'}>${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut'}</button>`:''}
+    ${(ans||S.exam)?`<button class="btn" id="next">${S.i===S.list.length-1?'Selesai, lihat hasil':'Lanjut ▶'}</button>`:''}
    </div>
-   <div class="row"><button class="btn ghost" id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+   <div class="pausebar"><button id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+  wireSteps(app);
+  app.querySelectorAll('.say').forEach(b=>b.onclick=e=>{e.stopPropagation();say(b.dataset.say==='p'?pas.title+'. '+pas.text:q.q)});
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
-    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok)confetti(14)}renderQ()});
-  const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
+    if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(1)}}renderQ()});
+  const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(canSay)speechSynthesis.cancel();if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
   const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
-  document.getElementById('pause').onclick=()=>{clearInterval(window._tick);saveProgress();S=null;home()};
+  document.getElementById('pause').onclick=()=>{if(canSay)speechSynthesis.cancel();clearInterval(window._tick);saveProgress();S=null;home()};
 }
 function analyse(items){const byT={};for(const {q:id,ok} of items){const q=byId[id];if(!q)continue;const t=q.t;byT[t]=byT[t]||[0,0];byT[t][0]+=ok;byT[t][1]++}return byT}
 function finish(){
@@ -776,29 +975,31 @@ function finish(){
 }
 function showResult(a,fresh){
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
-  const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
   const nextPlan=fresh?buildLevel(tr,a.level+1):null,ti=tierInfo(tr),te=ti.ev[a.id];
   if(fresh){if(sr>=2||(te&&te.up))confetti(te&&te.up?120:60);beep(sr>=1)}
   const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length;
   const iobScore=5*c-(a.items.length-c-blank);
   app.innerHTML=`<div class="card pop" style="text-align:center">
-    ${olly(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara!':sr===2?'Bagus sekali! Terus semangat!':sr===1?'Lumayan! Kita latih lagi bagian yang sulit, ya.':'Tidak apa-apa, belajar itu pelan-pelan. Yuk coba lagi!'))}
-    <h2>${esc(T.name)} · Latihan ${a.level} selesai</h2><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
-    <div class="big">${c}/${a.items.length}</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.iob?` · skor IOB ${iobScore} dari ${5*a.items.length}`:''}</div></div>
-   ${te?`<div class="card tiercard ${te.up?'up':''}">${te.up?`${olly('happy',esc('Hebat! Kamu sudah paham soal '+tierName(te.tier)+'. Mulai sekarang soalnya naik ke '+tierName(te.after)+'!'))}`:''}
+    ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara Pulau Kata!':sr===2?'Bagus sekali! Monsternya kalah!':sr===1?'Lumayan! Kita latih lagi monster yang masih kuat, ya.':'Tidak apa-apa, pahlawan juga pernah kalah. Yuk coba lagi!'))}
+    <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
+    <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.iob?` · skor IOB ${iobScore} dari ${5*a.items.length}`:''}</div></div>
+   ${te?`<div class="card tiercard ${te.up?'up':''}">${te.up?`${robi('happy',esc('Hebat! Kamu sudah paham soal '+tierName(te.tier)+'. Mulai sekarang soalnya naik ke '+tierName(te.after)+'!'))}`:''}
     <h2>Tingkat soal: ${'★'.repeat(te.tier)} ${esc(tierName(te.tier))}</h2>
     ${te.n?`<p>Soal Tingkat ${te.tier} di latihan ini: <b>${te.k} dari ${te.n} benar (${te.pct}%)</b>${te.pass?' ✓':''}</p>`:''}
     ${!te.up&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
     ${te.up&&te.after>=3?'<p>Ini tingkat tertinggi. Soal Mahir setara olimpiade kelas 5–6.</p>':''}</div>`:''}
-   <div class="card"><h2>Analisis Latihan ${a.level}</h2>
-    ${strong.length?`<p><b style="color:var(--ok)">Sudah kuat:</b> ${strong.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
-    ${weak.length?`<p><b style="color:var(--bad)">Perlu dilatih:</b> ${weak.map(t=>esc(TOPICS[t])).join(', ')}</p>`:''}
-    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table>
-    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
-   ${wrong.length?`<div class="card"><h2>Pembahasan soal yang salah</h2><ol class="review">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Teks: ${esc(PASSAGES[q.p].title)}</div>`:''}<div><b>${esc(q.q)}</b></div>
-    <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div><div>Jawaban benar: <span class="y">${esc(q.o[0])}</span></div><div class="muted">${esc(q.e)}</div></li>`}).join('')}</ol></div>`:''}
-   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta</button></div>`;
-  window.scrollTo(0,0);
+   <div class="card"><h2>Hasil melawan monster</h2>
+    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';return `<div class="mon ${cl}">${MON(t,r>=0.8?'happy':null)}<span class="mn">${esc(monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
+    <details class="how"><summary>Lihat tabel</summary>
+    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
+    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(monName(t))+' ('+esc(TOPICS[t])+')').join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
+   ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari teks: ${esc(PASSAGES[q.p].title)}</div>`:''}<div class="battle">${MON(q.t)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}</span></div></div><div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${ingatHTML(q.t)}
+    <div style="margin-top:8px">Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}</li>`}).join('')}</ol></div>`:''}
+   <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
+  window.scrollTo(0,0);wireSteps(app);
+  {const lis=[...app.querySelectorAll('.review.one>li')];let k=0;const show=()=>{lis.forEach((li,j)=>li.hidden=j!==k);const n=document.getElementById('rvn');if(n)n.textContent=(k+1)+' dari '+lis.length;
+    const pv=document.getElementById('rvp'),nx=document.getElementById('rvx');if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===lis.length-1};
+   if(lis.length){show();document.getElementById('rvp').onclick=()=>{if(k>0){k--;show()}};document.getElementById('rvx').onclick=()=>{if(k<lis.length-1){k++;show()}}}}
   const nb=document.getElementById('nx');if(nb)nb.onclick=intro;
   document.getElementById('hm').onclick=home;
 }
@@ -905,32 +1106,31 @@ function wireBackup(){
 function home(){
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
-  const totalStars=store.attempts.filter(a=>a.level).reduce((s,a)=>s+stars(pctOf(a)),0);
-  document.getElementById('starchip').innerHTML=STAR(true)+' '+totalStars;
+  const totalCoins=store.attempts.filter(a=>a.level).reduce((s,a)=>s+a.items.filter(x=>x.ok).length,0);
+  const sc=document.getElementById('starchip');sc.innerHTML=COIN.replace('<svg','<svg width="22" height="22"')+' '+totalCoins;sc.setAttribute('aria-label',totalCoins+' koin');
   const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
-  const xs=[50,22,50,78];
-  const weak=Object.keys(st).filter(k=>st[k].level==='weak');
-  const greet=n===1&&!inprog?`Halo! Aku Olly. Ketuk Latihan 1 ${T.name} untuk memulai!`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Aku sudah menyiapkannya dari hasil latihanmu!`;
-  app.innerHTML=`<div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
-  <div class="card">${olly('normal',esc(greet))}
-   <p class="muted" style="margin:0 0 6px">${esc(T.sub)}</p>
+  const xs=[50,22,50,78],weak=Object.keys(st).filter(k=>st[k].level==='weak');
+  const greet=n===1&&!inprog?`Halo! Aku Pipo. Ayo berpetualang di Pulau Kata! Ketuk tombol kuning untuk mulai.`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Ada monster kata yang menunggumu!`;
+  app.innerHTML=`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  <div class="card">${robi('normal',esc(greet))}
+   <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}</p>
    ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
    ${(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
-   <div class="map" id="map"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
+   <div class="map world" id="map" style="padding-top:52px"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
-      <span class="disc">${locked?LOCK:i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
+      ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
       ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
-   <div class="row"><button class="btn" id="go" ${SYNC==='pending'?'disabled':''}>${SYNC==='pending'?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
-  <div class="card"><h2>Peta kemampuan</h2>
-   ${weak.length?`<p><b style="color:var(--bad)">Masih perlu dilatih:</b> ${weak.map(k=>esc(TOPICS[k])+' ('+st[k].pct+'%)').join(', ')}</p>`:store.attempts.length?'<p class="muted">Belum ada materi yang lemah. Mantap!</p>':'<p class="muted">Selesaikan Latihan 1 untuk melihat kemampuanmu di tiap materi.</p>'}
-   <div class="stamps">${Object.keys(TOPICS).map(k=>{const s=st[k];const col=s.level==='weak'?'var(--coral)':s.level==='good'?'var(--ok)':'var(--sun)';
-    return `<div class="stamp ${s.level}"><span class="nm">${esc(TOPICS[k])}</span><span class="pc">${s.pct===null?'–':s.pct+'%'}</span>
+   <div class="row"><button class="btn big" id="go" ${SYNC==='pending'?'disabled':''}>${SYNC==='pending'?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  ${(()=>{const ks=Object.keys(TOPICS),tamed=ks.filter(k=>st[k].level==='good').length;return `<details class="fold"><summary>${MON(weak[0]||'voc','happy')}<span>Koleksi Monster Kata<br><span class="sm">${tamed} dari ${ks.length} sudah kamu kalahkan${weak.length?' · '+weak.length+' masih kuat':''}</span></span></summary>
+   <p class="muted" style="margin:0">Setiap materi punya monsternya. Jawab benar terus sampai monsternya kalah!</p>
+   <div class="mons">${ks.map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
+    return `<div class="mon ${s.level}">${MON(k,s.level==='good'?'happy':null)}<span class="mn">${esc(monName(k))}</span><span class="mt">${esc(TOPICS[k])}</span>
      <div class="bar"><i style="width:${s.pct||0}%;background:${col}"></i></div>
-     ${s.level==='new'?`<span class="tag n">${s.n?'perlu lebih banyak soal':'belum dicoba'}</span>`:s.level==='weak'?'<span class="tag w">lemah</span>':s.level==='good'?'<span class="tag g">dikuasai</span>':'<span class="tag n">cukup</span>'}</div>`}).join('')}</div>
-   <p class="muted">Gabungan semua jalur latihan. Persen dihitung dari 20 jawaban terakhir di tiap materi.</p></div>
-  ${store.attempts.some(a=>a.level)?`<div class="card"><h2>Riwayat latihan</h2><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
+     <span class="tag ${s.level==='weak'?'w':s.level==='good'?'g':'n'}">${s.level==='new'?(s.n?'baru ketemu':'belum ketemu'):s.level==='weak'?'masih kuat '+s.pct+'%':s.level==='good'?'kalah! '+s.pct+'%':'hampir '+s.pct+'%'}</span></div>`}).join('')}</div>
+   <p class="muted">Persen dihitung dari 20 jawaban terakhir di tiap materi, dari semua pulau.</p></details>`})()}
+  ${store.attempts.some(a=>a.level)?`<details class="fold"><summary>${STAR(true)}<span>Riwayat latihan</span></summary><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${c}/${a.items.length}</td></tr>`}).join('')}</table>
-   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></div>`:''}
+   <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat hasil dan jurusnya lagi.</p></details>`:''}
   ${backupCard()}`;
   document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};
   wireBackup();
@@ -943,8 +1143,8 @@ function home(){
     trail.innerHTML=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>`};
   draw();window._ro&&window._ro.disconnect();window._ro=new ResizeObserver(draw);window._ro.observe(map);
 }
-document.getElementById('foot').innerHTML=`<p>Soal disusun mengikuti format, materi dan tingkat kesulitan olimpiade bahasa Inggris berikut (bukan salinan kata per kata). Contoh soal dan info lombanya bisa dibuka di:</p>
- <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>`;
+document.getElementById('foot').innerHTML=`<details><summary>Sumber soal</summary><p>Soal disusun mengikuti format, materi dan tingkat kesulitan olimpiade bahasa Inggris berikut (bukan salinan kata per kata). Contoh soal dan info lombanya bisa dibuka di:</p>
+ <ul>${Object.values(SOURCES).map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul></details>`;
 if(!checkHash())home();
 
 // ---------- account sync: every answer, every finished Latihan ----------
