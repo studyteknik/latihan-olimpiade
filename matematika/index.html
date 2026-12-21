@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
 <script src="../notify.js?v=5"></script>
+<script src="../music.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
 <meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, OMNAS-16 Level 2, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
@@ -238,6 +239,10 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .spic{display:block;margin-top:8px;background:var(--paper);border-radius:10px;padding:6px}.spic svg{display:block;width:100%;height:auto;margin:0 auto;max-height:200px}
 .ingat{background:light-dark(#eef6ff,#1d2a63);border:3px solid light-dark(#b9d6ff,#33407a);border-radius:16px;padding:10px 12px;margin-top:10px}
 .ingat .ih{display:flex;gap:10px;align-items:flex-start}.ingat .ih svg{width:52px;height:52px;flex:none}.ingat b{font-family:"Baloo 2";font-size:18px}.ingat p{margin:2px 0 0;font-weight:700;font-size:16px;line-height:1.45}
+.mus{min-height:40px;min-width:40px;padding:6px;border-radius:12px;background:var(--tile);border:3px solid var(--line);color:var(--soft);display:grid;place-items:center;position:relative}
+.mus.on{background:#9b5de5;border-color:var(--edge);color:#fff}
+.mus:not(.on):after{content:"";position:absolute;left:8px;right:8px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+@media(prefers-reduced-motion:no-preference){.mus.on svg{animation:mbob 1s ease-in-out infinite}@keyframes mbob{50%{transform:translateY(-2px) rotate(-6deg)}}}
 </style>
 </head>
 <body>
@@ -836,7 +841,7 @@ function beep(kind){if(!sound)return;try{ac=ac||new (window.AudioContext||window
 function confetti(n){const cols=['#ffd84d','#ff8a3d','#3d6ff0','#1fa774','#9b5de5'];for(let i=0;i<n;i++){const d=document.createElement('div');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cols[i%5];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
 const sndBtn=document.getElementById('snd');
 const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',sound?'Matikan suara':'Nyalakan suara')};drawSnd();
-sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd()};
+sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd();if(window.bgm){if(!sound)bgm.stop();else if(S)musicQ()}};
 
 // ---------- tracks ----------
 const TRACKS={
@@ -917,7 +922,7 @@ function saveProgress(){if(S)ST.progress[S.track]={upd:Date.now(),level:S.level,
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
   const list=p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}});if(!list.length)return null;
   return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),list}}
-function intro(){
+function intro(){window.bgm&&bgm.stop();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
@@ -942,13 +947,19 @@ function intro(){
 function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins()*60;
   window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
 const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
+// background music while answering (music.js); the purple note button switches it on or off
+const MNOTE='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="16.5" cy="16" r="3" fill="currentColor"/></svg>';
+function musicQ(){if(!window.bgm)return;const m=document.getElementById('mus');const on=sound&&bgm.enabled();
+  if(on)bgm.start(S&&S.exam?'boss':'main');else bgm.stop();
+  if(m){m.classList.toggle('on',on);m.setAttribute('aria-label',on?'Matikan musik':'Nyalakan musik');
+   m.onclick=()=>{if(!sound){sound=true;try{localStorage.setItem(SKEY,'1')}catch(e){}drawSnd();if(!bgm.enabled())bgm.toggle()}else bgm.toggle();musicQ()}}}
 function renderQ(){
   const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
   const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
   const long=it.opts.some(o=>o.t.length>14);
   const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,justOk=ans&&!S.exam&&it.opts[it.pick].ok;
   app.innerHTML=`<div class="card pop">
-   <div class="qhead"><span class="qnum">Soal ${S.i+1}/${S.list.length}</span>
+   <div class="qhead"><span class="qnum">Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
    <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}${q.lv>1?' · materi kelas '+(q.lv+3):''}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
@@ -967,6 +978,7 @@ function renderQ(){
    </div>
    <div class="pausebar"><button id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
   wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,renderQ));
+  musicQ();
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
     if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(1)}}renderQ()});
   const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
@@ -982,7 +994,7 @@ function finish(){
   delete ST.progress[S.track];S=null;saveST();
   showResult(a,true);
 }
-function showResult(a,fresh,quiet){
+function showResult(a,fresh,quiet){window.bgm&&bgm.stop();
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
   const strong=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]>=0.8),weak=Object.keys(byT).filter(t=>byT[t][0]/byT[t][1]<0.6);
   const nextPlan=fresh?buildLevel(tr,a.level+1):null;
@@ -1105,7 +1117,7 @@ function openFromHash(){const h=location.hash||'';if(!h.startsWith('#lihat-'))re
 window.addEventListener('hashchange',()=>{if(!S)openFromHash()});
 
 // ---------- home / map ----------
-function home(){
+function home(){window.bgm&&bgm.stop();
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
   const totalCoins=store.attempts.filter(a=>a.level).reduce((s,a)=>s+(a.items.length?a.items.filter(x=>x.ok).length:Math.round((a.pct||0)/5)),0);
