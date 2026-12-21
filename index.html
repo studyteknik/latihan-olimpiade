@@ -74,6 +74,10 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 .shop .it button{font:800 15px Nunito,sans-serif;border:3px solid var(--edge);border-radius:12px;padding:6px 10px;min-height:42px;width:100%;cursor:pointer;background:var(--sun);color:#3d2f00;display:flex;align-items:center;justify-content:center;gap:4px}
 .shop .it button svg{width:18px;height:18px}.shop .it button:disabled{background:#e4e7f2;color:#8a91b4;cursor:default}.shop .it button.w{background:#fff}.shop .it button.w.on{background:var(--ok);color:#fff}
 .mirror{display:flex;align-items:center;gap:12px;margin-bottom:10px}.mirror svg{width:110px;height:110px;flex:none}
+.mus{flex:none;min-height:44px;min-width:44px;padding:8px;border-radius:14px;border:3px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;position:relative;cursor:pointer}
+.mus.on{background:#9b5de5}
+.mus:not(.on):after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;background:currentColor;transform:rotate(-40deg);border-radius:2px}
+@media(prefers-reduced-motion:no-preference){.mus.on svg{animation:mbob 1s ease-in-out infinite}@keyframes mbob{50%{transform:translateY(-2px) rotate(-6deg)}}}
 </style>
 </head>
 <body>
@@ -82,6 +86,7 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
   <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffd84d"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c9a514" stroke-width="2" stroke-dasharray="4 3"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ff8a3d"/></svg>
   <h1>Petualangan Juara</h1>
   <span class="coin" id="coins" aria-label="koin"></span>
+  <button class="mus" id="mus" aria-label="Musik"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="3" fill="currentColor"/><circle cx="16.5" cy="16" r="3" fill="currentColor"/></svg></button>
 </header>
 
 <div class="hello"><svg id="pipo" viewBox="0 0 80 80" aria-hidden="true"></svg><div class="bubble" id="greet">Halo, juara! Mau ke pulau mana hari ini?</div></div>
@@ -142,6 +147,13 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 </main>
 <script src="notify.js?v=6"></script>
 <script src="hadiah.js?v=1"></script>
+<script src="music.js?v=2"></script>
+<script>
+// Home page tune "Petualangan Juara" from the first tap; the purple note button switches music on or off
+(function(){var b=document.getElementById('mus');if(!window.bgm){b.hidden=true;return}
+  var draw=function(){var on=bgm.enabled();b.classList.toggle('on',on);b.setAttribute('aria-label',on?'Matikan musik':'Nyalakan musik')};
+  bgm.start('home');draw();b.onclick=function(){bgm.toggle();draw()}})();
+</script>
 <script>
 (function(){
   // Pipo, the same original island creature as in both games
