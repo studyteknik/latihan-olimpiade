@@ -11,6 +11,7 @@
 <link rel="manifest" href="../manifest.webmanifest">
 <script src="../notify.js?v=6"></script>
 <script src="../music.js?v=1"></script>
+<script src="../hadiah.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
 <meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, OMNAS-16 Level 2, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
@@ -675,7 +676,7 @@ setSync('Hasil tersimpan di perangkat ini.');
 // ---------- pictures ----------
 const STAR=on=>`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="${on?'#ffd84d':'rgba(128,128,128,.35)'}" stroke="${on?'#c9a514':'none'}" stroke-width="1.2"/></svg>`;
 // Pipo: our own little island creature (original character)
-const ROBI=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="76" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
+const ROBI_=mood=>`<svg viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="76" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/>
  <path d="M40 16q-2-9 6-12q2 8-6 12" fill="#3dbb4a" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
  <ellipse cx="27" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/><ellipse cx="53" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/>
  <path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/>
@@ -701,6 +702,8 @@ const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" 
 const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#1b2340" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const PENCIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd84d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l1-5 4 4z" fill="#1b2340"/></svg>';
 function coinPop(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const d=document.createElement('div');d.className='coinpop';d.innerHTML=COIN+'+'+n;document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+// Pipo wears the outfit bought in Toko Pipo (hadiah.js)
+const ROBI=m=>window.HADIAH?HADIAH.dress(ROBI_(m)):ROBI_(m);
 const robi=(mood,text)=>`<div class="robi">${ROBI(mood)}<div class="bubble">${text}</div></div>`;
 const LOCK='<svg width="28" height="28" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>';
 const SPK=on=>`<svg width="24" height="24" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="#fff"/>${on?'<path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="#fff" stroke-width="2" fill="none"/>':'<path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2"/>'}</svg>`;
@@ -1148,7 +1151,7 @@ function renderQ(){
    <div class="pausebar"><button id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
   wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,renderQ));
   musicQ();
-  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;it.pick=+b.dataset.k;saveProgress();
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(!S.exam&&it.pick!==null)return;if(it.pick===null&&window.HADIAH)HADIAH.mark();it.pick=+b.dataset.k;saveProgress();
     if(!S.exam){const ok=it.opts[it.pick].ok;beep(ok);if(ok){confetti(14);coinPop(1)}}renderQ()});
   const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(S.i<S.list.length-1){S.i++;saveProgress();renderQ();window.scrollTo(0,0)}else finish()};
   const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i--;saveProgress();renderQ()};
@@ -1162,6 +1165,7 @@ function finish(){
   store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Matematika: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
   delete ST.progress[S.track];S=null;saveST();
   showResult(a,true);
+  try{window.HADIAH&&HADIAH.celebrate()}catch(e){}
 }
 function showResult(a,fresh,quiet){window.bgm&&bgm.stop();
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
@@ -1290,7 +1294,7 @@ function home(){window.bgm&&bgm.stop();
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
   const totalCoins=store.attempts.filter(a=>a.level).reduce((s,a)=>s+(a.items.length?a.items.filter(x=>x.ok).length:Math.round((a.pct||0)/5)),0);
-  const sc=document.getElementById('starchip');sc.innerHTML=COIN.replace('<svg','<svg width="22" height="22"')+' '+totalCoins;sc.setAttribute('aria-label',totalCoins+' koin');
+  const wal=window.HADIAH?HADIAH.balance():totalCoins;const sc=document.getElementById('starchip');sc.style.cursor='pointer';sc.onclick=()=>{location.href='../#toko'};sc.innerHTML=COIN.replace('<svg','<svg width="22" height="22"')+' '+wal;sc.setAttribute('aria-label',wal+' koin, buka Toko Pipo');
   const shown=[];for(let i=1;i<=n+2;i++)shown.push(i);
   const xs=[50,22,50,78],weak=Object.keys(st).filter(k=>st[k].level==='weak');
   const greet=n===1&&!inprog?`Halo! Aku Pipo. Ayo berpetualang di Pulau Angka! Ketuk tombol kuning untuk mulai.`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Ada monster yang menunggumu!`;
