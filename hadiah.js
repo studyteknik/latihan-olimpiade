@@ -72,6 +72,8 @@
    ,flag:'<path d="M30 16v64" stroke="#1b2340" stroke-width="4" stroke-linecap="round"/><path d="M32 20q20-6 40 0v16q-20-6-40 0z" fill="#e63946" stroke="#1b2340" stroke-width="2.5"/><path d="M32 36q20-6 40 0v16q-20-6-40 0z" fill="#fff" stroke="#1b2340" stroke-width="2.5"/>'
    ,heart:'<path d="M50 78Q18 56 18 36q0-14 14-16q12 0 18 12q6-12 18-12q14 2 14 16q0 20-32 42z" fill="#ef476f" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M30 34q2-6 8-6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>'
    ,shield:'<path d="M50 16l28 10v20q0 22-28 34q-28-12-28-34V26z" fill="#4d96ff" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M50 30l5 10 11 2-8 7 2 11-10-5-10 5 2-11-8-7 11-2z" fill="#ffd84d" stroke="#1b2340" stroke-width="2"/>'
+   ,house:'<path d="M22 50L50 24l28 26" fill="#e63946" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><rect x="28" y="48" width="44" height="30" fill="#fff6e0" stroke="#1b2340" stroke-width="3"/><rect x="44" y="58" width="12" height="20" rx="2" fill="#8a5a2b" stroke="#1b2340" stroke-width="2.5"/><rect x="32" y="54" width="9" height="9" fill="#9fd8ff" stroke="#1b2340" stroke-width="2"/><rect x="59" y="54" width="9" height="9" fill="#9fd8ff" stroke="#1b2340" stroke-width="2"/>'
+   ,pond:'<ellipse cx="50" cy="60" rx="32" ry="14" fill="#4d96ff" stroke="#1b2340" stroke-width="3"/><path d="M26 56a26 22 0 0 1 48 0" fill="none" stroke="#8a5a2b" stroke-width="6"/><path d="M26 56a26 22 0 0 1 48 0" fill="none" stroke="#c98a3c" stroke-width="3"/><circle cx="36" cy="64" r="4" fill="#8ac926"/><path d="M60 30q4-10 8-4" stroke="#5bc236" stroke-width="3" fill="none"/>'
    ,bolt:'<path d="M56 14L26 54h20l-6 32 32-42H52z" fill="#ffd84d" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/>'
    ,target:'<circle cx="50" cy="50" r="28" fill="#fff" stroke="#1b2340" stroke-width="3"/><circle cx="50" cy="50" r="20" fill="#ef476f"/><circle cx="50" cy="50" r="12" fill="#fff"/><circle cx="50" cy="50" r="5" fill="#ef476f"/><path d="M50 50L80 20" stroke="#1b2340" stroke-width="3"/><path d="M80 20l-8 0 0-6M80 20l0 8 6 0" stroke="#1b2340" stroke-width="2.5" fill="none"/>'
    ,medal:'<path d="M36 14l14 26 14-26" fill="none" stroke="#4d96ff" stroke-width="8"/><circle cx="50" cy="56" r="20" fill="#ffd84d" stroke="#1b2340" stroke-width="3"/><path d="M50 44l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffb703" stroke="#1b2340" stroke-width="1.5"/>'
@@ -280,7 +282,8 @@
   function mark(){var k=dkey(Date.now());H.days[k]=(H.days[k]||0)+1;
     for(var d in H.days)if(Date.now()-new Date(d.replace(/-/g,'/')).getTime()>400*864e5)delete H.days[d];save()}
 
-  window.HADIAH={stats:stats,balance:function(){return stats().balance},streak:function(){return stats().streak},dress:dress,PIPO:PIPO,
+  function addExtra(st){if(hasExtra(st.id))return false;var x={at:Date.now()};for(var q in st)x[q]=st[q];H.extra.push(x);save();return true}
+  window.HADIAH={state:function(){return H},save:save,addExtra:addExtra,okN:okN,pct:pct,wkOf:wkOf,dkey:dkey,stats:stats,balance:function(){return stats().balance},streak:function(){return stats().streak},dress:dress,PIPO:PIPO,
     SHOP:SHOP,STK:STK,stickerSVG:stickerSVG,earned:earnedList,got:function(){return H.got},owned:function(){return H.owned.slice()},wear:function(){return H.wear},
     buy:buy,wearToggle:wearToggle,limited:limited,reqOK:reqOK,reqName:reqName,weekly:weekly,event:event,nextEvent:nextEvent,eventFor:eventFor,eventDone:eventDone,eventBanner:eventBanner,eventResultHTML:eventResultHTML,celebrate:celebrate,mark:mark,show:show,nextStreakGoal:nextStreakGoal,css:addCss};
 })();

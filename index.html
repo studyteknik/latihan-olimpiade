@@ -33,6 +33,7 @@ main{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top))
 .hello svg{flex:none;width:84px;height:84px}
 .bubble{position:relative;background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 14px;font-weight:800;font-size:18px;line-height:1.35}
 .bubble:before{content:"";position:absolute;left:-10px;bottom:18px;width:14px;height:14px;background:#fff;border-left:3px solid var(--edge);border-bottom:3px solid var(--edge);transform:rotate(45deg)}
+.dark-t .label{color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4)}
 .label{font:800 18px "Baloo 2",sans-serif;color:var(--edge);margin:14px 0 8px 4px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .islands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:520px){.islands{grid-template-columns:minmax(0,1fr)}}
@@ -100,6 +101,8 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 
 <div class="hello"><svg id="pipo" viewBox="0 0 80 80" aria-hidden="true"></svg><div class="bubble" id="greet">Halo, juara! Mau ke pulau mana hari ini?</div></div>
 
+<div id="taman"></div>
+
 <div class="label">Pilih pulau:</div>
 <div class="islands">
   <a class="isl m" href="matematika/" aria-label="Pulau Angka, latihan Matematika">
@@ -157,7 +160,8 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 </details>
 </main>
 <script src="notify.js?v=6"></script>
-<script src="hadiah.js?v=2"></script>
+<script src="hadiah.js?v=3"></script>
+<script src="taman.js?v=1"></script>
 <script src="music.js?v=2"></script>
 <script>
 // Home page tune "Petualangan Juara" from the first tap; the purple note button switches music on or off
@@ -201,6 +205,8 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
   document.getElementById('tes').onclick=function(){var t=document.getElementById('tesmsg');t.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();t.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
   // ---------- rewards: streak, Toko Pipo, Album Stiker ----------
   function rewards(){if(!window.HADIAH)return;var R=HADIAH,s=R.stats(),g=R.nextStreakGoal(s);
+    // Taman Pipo and this week's theme (taman.js)
+    if(window.TAMAN){TAMAN.render(document.getElementById('taman'));TAMAN.onchange=rewards;var tp=TAMAN.tema().page;document.body.style.background='linear-gradient(180deg,'+tp[0]+' 0%,'+tp[1]+' 100%) fixed';document.body.classList.toggle('dark-t',!!TAMAN.tema().dark)}
     wallet=s.balance;document.getElementById('coins').innerHTML=COIN+wallet;
     ['pipo','pipoM','pipoE','tokoPipo','mirror'].forEach(function(id){document.getElementById(id).innerHTML=DP()});
     // last 7 days, today last
