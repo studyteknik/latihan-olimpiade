@@ -28,6 +28,12 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
   (gambar dibuat otomatis dari teks langkah). `tr:"osn"`/`"omnas"`/`"iob"` untuk soal khusus
   jalur lomba, `lv:2` (kelas 5) atau `lv:3` (kelas 6). Soal materi kelas 4 semester 2 ke atas
   juga didaftarkan di `UNIT_OF` (baris "pembaruan" di bawah `UNIT_OF`), lihat daftar `UNITS`.
+  Soal jalur IOB Matematika wajib punya `ib` (tahap): 1 Rising Star (teka-teki ringan bergambar),
+  2 Preliminary, 3 Challenge (paling sulit). Anak naik tahap setelah 2 latihan IOB berturut-turut
+  bernilai 70 ke atas. Soal isian singkat dari sumber diubah menjadi pilihan ganda.
+- **Bahasa Inggris jalur IOB:** gaya soal resmi Grade 4 = kolokasi (take a nap), idiom, phrasal verb,
+  preposisi, question tag, past tense, tanda baca, teks pendek (menu, pesan, laporan), inferensi,
+  ungkapan sopan sesuai situasi, pasangan kata. Pakai `tr:"iob"`.
 - **Bahasa Inggris:** `e` = penjelasan dalam bahasa Indonesia, kalimat pendek. Wajib isi
   `d` (1 Dasar kelas 3, 2 Menengah kelas 4–5, 3 Mahir kelas 5–6). Soal sinonim/antonim
   OMNAS pakai `t:"syn",tr:"omnas",lv:2`.
@@ -45,3 +51,5 @@ Tambahkan baris di bawah setiap kali pembaruan, supaya minggu depan tahu mana ya
 |---|---|---|---|
 | 2026-12-21 | Matematika | blog.itera.ac.id contoh-soal-osn-matematika-sd-2026; tirto.id latihan-soal-osn-k-sd-2026 | x001–x014 |
 | 2026-12-21 | Inggris | idntimes soal-olimpiade-bahasa-inggris-sd (Jun 2025); haibunda 50 soal bahasa inggris kelas 4 (Sep 2026) | x001–x014 |
+| 2026-12-21 | Inggris IOB | Contoh soal IOB Rising Star English Grade 4 (Sep 2026), dari orang tua | x015–x042 |
+| 2026-12-21 | Matematika IOB | Contoh soal IOB Rising Star (Sep 2026), Preliminary 1, Challenge (Agu 2026) Kelas 4, dari orang tua | x015–x046 |
