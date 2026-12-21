@@ -53,3 +53,17 @@ Tambahkan baris di bawah setiap kali pembaruan, supaya minggu depan tahu mana ya
 | 2026-12-21 | Inggris | idntimes soal-olimpiade-bahasa-inggris-sd (Jun 2025); haibunda 50 soal bahasa inggris kelas 4 (Sep 2026) | x001–x014 |
 | 2026-12-21 | Inggris IOB | Contoh soal IOB Rising Star English Grade 4 (Sep 2026), dari orang tua | x015–x042 |
 | 2026-12-21 | Matematika IOB | Contoh soal IOB Rising Star (Sep 2026), Preliminary 1, Challenge (Agu 2026) Kelas 4, dari orang tua | x015–x046 |
+
+## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
+
+Toko dan stiker sudah berganti sendiri setiap Senin (`hadiah.js`): 3 barang "Edisi minggu ini"
+dari daftar barang `lim:1`, dan satu tantangan mingguan dengan stiker bertema dari `THEMES`.
+Event muncul sendiri di hari Sabtu/Minggu, Rabu, dan hari spesial (`SPECIAL`).
+Kalau mau menambah variasi:
+
+- Barang baru: tambahkan di **akhir** `SHOP` dengan `id` baru yang unik, `lim:1`, harga 50–150,
+  dan gambar SVG sendiri (koordinat Pipo 80×80). Jangan ubah atau hapus `id` lama, karena barang
+  yang sudah dibeli disimpan dengan `id`.
+- Tema stiker mingguan baru: tambahkan di **akhir** `THEMES` (ikon dari `I`, atau ikon baru di `I`).
+- Gambar harus orisinal, bukan karakter game atau kartun yang sudah ada.
+- Naikkan `hadiah.js?v=N` di `index.html`, `matematika/index.html`, dan `inggris/index.html`.
