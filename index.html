@@ -58,6 +58,22 @@ details.parent{margin-top:26px;background:var(--edge);color:#d6ddff;border-radiu
 details.parent[open]{background:#fff;color:var(--ink);border:4px solid var(--edge);padding-bottom:14px}
 details.parent summary{cursor:pointer;font-weight:800;min-height:46px;display:flex;align-items:center}
 details.parent button{font:inherit;font-weight:800;border:3px solid var(--edge);background:var(--sun);color:#3d2f00;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
+/* rewards: streak, Toko Pipo, Album Stiker (hadiah.js) */
+.streak{display:flex;align-items:center;gap:12px;background:#fff;border:4px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);padding:10px 14px;margin:18px 0 0}
+.streak .fl{font-size:40px;line-height:1}.streak b{font:800 22px/1.1 "Baloo 2",sans-serif;color:#d9480f;display:block}.streak span{font-weight:700;color:var(--soft);font-size:15px}
+.week{display:flex;gap:5px;margin-top:6px}.week i{width:26px;height:26px;border-radius:50%;border:2.5px solid var(--edge);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;background:#eef1ff;color:var(--soft)}.week i.on{background:#ff8a3d;color:#fff}.week i.t{outline:3px solid var(--sun)}
+details.box{background:#fff;border:4px solid var(--edge);border-radius:22px;box-shadow:0 6px 0 var(--edge);margin-top:18px;padding:4px 14px}
+details.box[open]{padding-bottom:14px}details.box summary{cursor:pointer;display:flex;align-items:center;gap:10px;min-height:64px;font:800 21px/1.15 "Baloo 2",sans-serif;list-style:none}
+details.box summary::-webkit-details-marker{display:none}details.box summary svg{width:52px;height:52px;flex:none}details.box summary small{display:block;font:700 14px Nunito,sans-serif;color:var(--soft)}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.stk button{background:none;border:0;padding:4px;display:flex;flex-direction:column;align-items:center;gap:2px;font:800 12px/1.2 Nunito,sans-serif;color:var(--ink);cursor:pointer;text-align:center}
+.stk button svg{width:78px;height:78px}.stk button.lock svg{filter:grayscale(1) opacity(.28)}.stk button.lock{color:var(--soft);font-weight:700}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.shop .it{border:3px solid var(--edge);border-radius:18px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-weight:800;font-size:14px;background:#f6f8ff}
+.shop .it.on{background:#fff6cf;border-color:#b98b00}.shop .it svg.pv{width:84px;height:84px}
+.shop .it button{font:800 15px Nunito,sans-serif;border:3px solid var(--edge);border-radius:12px;padding:6px 10px;min-height:42px;width:100%;cursor:pointer;background:var(--sun);color:#3d2f00;display:flex;align-items:center;justify-content:center;gap:4px}
+.shop .it button svg{width:18px;height:18px}.shop .it button:disabled{background:#e4e7f2;color:#8a91b4;cursor:default}.shop .it button.w{background:#fff}.shop .it button.w.on{background:var(--ok);color:#fff}
+.mirror{display:flex;align-items:center;gap:12px;margin-bottom:10px}.mirror svg{width:110px;height:110px;flex:none}
 </style>
 </head>
 <body>
@@ -106,12 +122,25 @@ details.parent button{font:inherit;font-weight:800;border:3px solid var(--edge);
   </a>
 </div>
 
+<div class="streak" id="streak"></div>
+
+<details class="box" id="toko"><summary><svg id="tokoPipo" viewBox="0 0 80 80" aria-hidden="true"></svg><span>Toko Pipo<small id="tokoSub">Pakai koinmu untuk mendandani Pipo</small></span></summary>
+  <div class="mirror"><svg id="mirror" viewBox="0 0 80 80" aria-hidden="true"></svg><div id="mirrorTxt" style="font-weight:800"></div></div>
+  <div class="shop" id="shop"></div>
+</details>
+
+<details class="box" id="album"><summary><svg id="albumIc" viewBox="-4 -4 108 108" aria-hidden="true"></svg><span>Album Stiker<small id="albumSub"></small></span></summary>
+  <p style="margin:0 0 10px;font-weight:700;color:var(--soft)">Stiker datang sendiri dari latihan biasa. Ketuk stiker untuk melihatnya atau mengirimnya ke Ibu.</p>
+  <div class="stk" id="stk"></div>
+</details>
+
 <details class="parent"><summary>Untuk orang tua</summary>
   <p id="tip">Progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
   <button id="tes">Tes notifikasi email</button><div id="tesmsg" style="margin-top:8px"></div>
 </details>
 </main>
 <script src="notify.js?v=5"></script>
+<script src="hadiah.js?v=1"></script>
 <script>
 (function(){
   // Pipo, the same original island creature as in both games
@@ -120,7 +149,8 @@ details.parent button{font:inherit;font-weight:800;border:3px solid var(--edge);
    '<path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/><ellipse cx="40" cy="55" rx="16" ry="11" fill="#ffd9a8"/>'+
    '<circle cx="21" cy="49" r="4" fill="#ff6f8a" opacity=".7"/><circle cx="59" cy="49" r="4" fill="#ff6f8a" opacity=".7"/>'+
    '<path d="M24 38q5-7 10 0M46 38q5-7 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 47q8 10 16 0z" fill="#8a1d2c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>';
-  document.getElementById('pipo').innerHTML=PIPO;document.getElementById('pipoM').innerHTML=PIPO;document.getElementById('pipoE').innerHTML=PIPO;
+  var DP=function(){return window.HADIAH?HADIAH.dress(PIPO):PIPO};
+  document.getElementById('pipo').innerHTML=DP();document.getElementById('pipoM').innerHTML=DP();document.getElementById('pipoE').innerHTML=DP();
   var COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
   var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd84d" stroke="#c9a514" stroke-width="1.2"/></svg>';
   var NAMES={umum:'Umum',omnas:'OMNAS-16',iob:'IOB',osn:'OSN SD'};
@@ -134,16 +164,44 @@ details.parent button{font:inherit;font-weight:800;border:3px solid var(--edge);
   var m=info('mat-olymp-v1','mat-olymp-state-v1','omnas'),e=info('eng-olymp-v1','eng-olymp-state-v2','omnas');
   function stats(x){return '<span>'+COIN+x.coins+'</span><span>'+STAR+x.track+' · Latihan '+x.next+'</span>'+(x.going?'<span style="background:#fff3e8;border-color:#ff8a3d">belum selesai</span>':'')}
   document.getElementById('sm').innerHTML=stats(m);document.getElementById('se').innerHTML=stats(e);
-  document.getElementById('coins').innerHTML=COIN+(m.coins+e.coins);
+  var wallet=window.HADIAH?HADIAH.balance():m.coins+e.coins;document.getElementById('coins').innerHTML=COIN+wallet;
   var h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',g;
   if(m.going||e.going)g=sal+', juara! Ada latihan yang belum selesai di '+(m.going&&e.going?'dua pulau':m.going?'Pulau Angka':'Pulau Kata')+'. Yuk lanjutkan!';
   else if(!m.done&&!e.done)g='Halo, juara! Aku Pipo. Pilih pulau untuk mulai petualangan!';
   else if(m.done&&!e.done)g=sal+'! Pulau Kata belum kamu jelajahi. Mau coba?';
   else if(e.done&&!m.done)g=sal+'! Pulau Angka belum kamu jelajahi. Mau coba?';
-  else g=sal+', juara! Koinmu sudah '+(m.coins+e.coins)+'. Mau ke pulau mana hari ini?';
+  else g=sal+', juara! Koinmu ada '+wallet+'. Mau ke pulau mana hari ini?';
   document.getElementById('greet').textContent=g;
   if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab. Koin di halaman ini dihitung dari kedua pulau.';
   document.getElementById('tes').onclick=function(){var t=document.getElementById('tesmsg');t.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();t.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
+  // ---------- rewards: streak, Toko Pipo, Album Stiker ----------
+  function rewards(){if(!window.HADIAH)return;var R=HADIAH,s=R.stats(),g=R.nextStreakGoal(s);
+    wallet=s.balance;document.getElementById('coins').innerHTML=COIN+wallet;
+    ['pipo','pipoM','pipoE','tokoPipo','mirror'].forEach(function(id){document.getElementById(id).innerHTML=DP()});
+    // last 7 days, today last
+    var DN=['Min','Sen','Sel','Rab','Kam','Jum','Sab'],w='',d0=new Date(),i;
+    var on={};(function(){var z=new Date();z.setHours(12);if(!s.today)z.setDate(z.getDate()-1);for(i=0;i<s.streak;i++){on[z.toDateString()]=1;z.setDate(z.getDate()-1)}})();
+    for(i=6;i>=0;i--){var x=new Date(d0);x.setDate(x.getDate()-i);x.setHours(12);w+='<i class="'+(on[x.toDateString()]?'on':'')+(i===0?' t':'')+'">'+DN[x.getDay()].slice(0,2)+'</i>'}
+    document.getElementById('streak').innerHTML='<span class="fl" aria-hidden="true">'+(s.streak?'🔥':'🌱')+'</span><div><b>'+(s.streak?s.streak+' hari berturut-turut':'Mulai apimu hari ini!')+'</b><span>'+
+      (s.streak&&!s.today?'Latihan hari ini supaya apinya tetap menyala. ':s.today?'Hari ini sudah latihan. Hebat! ':'Selesaikan 1 latihan atau jawab 5 soal. ')+(g?'Stiker berikutnya di hari ke-'+g+'.':'')+'</span><div class="week">'+w+'</div></div>';
+    // shop
+    var own=R.owned(),wear=R.wear();
+    document.getElementById('tokoSub').textContent='Koinmu: '+wallet+' · '+own.length+' barang';
+    document.getElementById('mirrorTxt').textContent=own.length?'Ketuk "Pakai" untuk ganti gaya Pipo.':'Beli barang pertama untuk Pipo! Koin didapat dari setiap jawaban benar.';
+    document.getElementById('shop').innerHTML=R.SHOP.map(function(it){var o={};o[it.slot]=it.id;var has=own.indexOf(it.id)>=0,worn=wear[it.slot]===it.id;
+      return '<div class="it'+(worn?' on':'')+'"><svg class="pv" viewBox="0 0 80 80" aria-hidden="true">'+R.dress(PIPO,o).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>'+it.n+
+       (has?'<button class="w'+(worn?' on':'')+'" data-w="'+it.id+'">'+(worn?'Dipakai ✓':'Pakai')+'</button>':'<button data-b="'+it.id+'"'+(wallet<it.p?' disabled':'')+'>'+COIN+it.p+'</button>')+'</div>'}).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#shop [data-b]'),function(b){b.onclick=function(){if(R.buy(b.dataset.b)){rewards();try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),gn=c.createGain();o.frequency.value=880;gn.gain.value=.08;o.connect(gn);gn.connect(c.destination);o.start();o.frequency.setValueAtTime(1320,c.currentTime+.1);o.stop(c.currentTime+.25)}catch(e){}}}});
+    Array.prototype.forEach.call(document.querySelectorAll('#shop [data-w]'),function(b){b.onclick=function(){R.wearToggle(b.dataset.w);rewards()}});
+    // album
+    var got=R.got(),earned=R.earned().map(function(x){return x.id});
+    document.getElementById('albumSub').textContent=earned.length+' dari '+R.STK.length+' stiker';
+    var first=R.STK.filter(function(x){return earned.indexOf(x.id)>=0})[0]||R.STK[1];document.getElementById('albumIc').innerHTML=R.stickerSVG(first).replace(/^<svg[^>]*>|<\/svg>$/g,'');
+    document.getElementById('stk').innerHTML=R.STK.map(function(x,k){var has=earned.indexOf(x.id)>=0;return '<button class="'+(has?'':'lock')+'" data-k="'+k+'" aria-label="'+x.n+(has?'':' (belum didapat)')+'">'+R.stickerSVG(x)+(has?x.n:x.why)+'</button>'}).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#stk button'),function(b){b.onclick=function(){var x=R.STK[+b.dataset.k];if(earned.indexOf(x.id)>=0)R.show([x],0,true)}});
+  }
+  rewards();if(window.HADIAH){HADIAH.onload=rewards;if(HADIAH.celebrate(true))setTimeout(rewards,1200)}
+  if(location.hash==='#toko'){document.getElementById('toko').open=true;setTimeout(function(){document.getElementById('toko').scrollIntoView({behavior:'smooth'})},300)}
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   addEventListener('pageshow',function(ev){if(ev.persisted)location.reload()});
 })();
