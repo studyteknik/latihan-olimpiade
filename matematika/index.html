@@ -238,6 +238,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .review.one{list-style:none;padding:0}
 .spic{display:block;margin-top:8px;background:var(--paper);border-radius:10px;padding:6px}.spic svg{display:block;width:100%;height:auto;margin:0 auto;max-height:200px}
 .ingat{background:light-dark(#eef6ff,#1d2a63);border:3px solid light-dark(#b9d6ff,#33407a);border-radius:16px;padding:10px 12px;margin-top:10px}
+.ingat .contoh{margin-top:10px;background:var(--paper);border-radius:12px;padding:8px 10px;border:2px dashed light-dark(#b9d6ff,#33407a)}.ingat .contoh b{font-size:16px}.ingat .contoh p{margin:2px 0 0;font-weight:700;font-size:16px;line-height:1.45}.ingat .contoh .spic{background:transparent;padding:0}
 .ingat .ih{display:flex;gap:10px;align-items:flex-start}.ingat .ih svg{width:52px;height:52px;flex:none}.ingat b{font-family:"Baloo 2";font-size:18px}.ingat p{margin:2px 0 0;font-weight:700;font-size:16px;line-height:1.45}
 .mus{min-height:40px;min-width:40px;padding:6px;border-radius:12px;background:var(--tile);border:3px solid var(--line);color:var(--soft);display:grid;place-items:center;position:relative}
 .mus.on{background:#9b5de5;border-color:var(--edge);color:#fff}
@@ -760,6 +761,117 @@ const PIC={
  clocks(ts){const n=Math.min(ts.length,3);let o='';ts.slice(0,n).forEach(([h,m],i)=>{o+=`<g transform="translate(${i*190},0)">${VIZ.clock({h,m}).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</g>${T(i*190+80,178,String(h).padStart(2,'0')+'.'+String(m).padStart(2,'0'))}`;
    if(i)o+=`<path d="M${i*190-24},80h18m-7,-7l7,7l-7,7" stroke="${PAL[1]}" stroke-width="4" fill="none"/>`});return svgW(n*190-30,186,o,n*150)}
 };
+// ---------- everyday things for the pictures: apples, candy, cookies, marbles... (a small child counts real things, not dots) ----------
+const OBJ_WORDS=[['kelereng','kelereng'],['apel','apel'],['jeruk|mangga','jeruk'],['permen|cokelat|coklat','permen'],['kue|donat|roti|biskuit','kue'],['telur','telur'],['buku','buku'],['pensil','pensil'],['bola','bola'],['uang|rp|koin|rupiah','koin'],['kartu|stiker','kartu'],['ayam|burung','ayam'],['bunga','bunga']];
+const OBJ_DEF=['apel','permen','kue','jeruk','kelereng','bunga'];
+let PICOBJ='apel';
+function pickObj(q){const txt=((q.st||[]).join(' ')+' '+(q.q||'')).toLowerCase();for(const [re,k] of OBJ_WORDS)if(new RegExp('(?:^|[^a-z])(?:'+re+')').test(txt))return k;
+ let h=0;for(const ch of String(q.id||q.q||(q.st||[]).join('')))h=(h*31+ch.charCodeAt(0))>>>0;return OBJ_DEF[h%OBJ_DEF.length]}
+const INK='#1b2340';
+const ICO=(k,x,y,r,i=0)=>{const g=b=>`<g transform="translate(${x},${y}) scale(${r/10})">${b}</g>`,c=PAL[i%8];
+ switch(k){
+ case 'apel':return g(`<path d="M0,-6C-4,-10 -10,-9 -10,-1C-10,6 -5,10 0,8C5,10 10,6 10,-1C10,-9 4,-10 0,-6Z" fill="${['#e5484d','#7bc043','#ffb703'][i%3]}" stroke="${INK}" stroke-width="1.2"/><path d="M0,-6L1,-11" stroke="#7a4a1e" stroke-width="1.6"/><path d="M1,-9C4,-12 7,-11 7,-9C5,-8 3,-8 1,-9Z" fill="#3fa34d"/><ellipse cx="-5" cy="-2" rx="1.6" ry="3" fill="#fff" opacity=".55"/>`);
+ case 'jeruk':return g(`<circle r="9.5" fill="${['#ff9f1c','#ffd23f','#ff7b54'][i%3]}" stroke="${INK}" stroke-width="1.2"/><circle cx="-3" cy="-3" r="1.2" fill="#fff" opacity=".6"/><circle cx="3" cy="2" r=".8" fill="#c96f00"/><circle cx="-2" cy="4" r=".8" fill="#c96f00"/><path d="M0,-9C2,-13 6,-12 7,-10C5,-9 2,-9 0,-9Z" fill="#3fa34d"/>`);
+ case 'permen':return g(`<path d="M-5,0L-10,-6L-10,6Z M5,0L10,-6L10,6Z" fill="${c}" stroke="${INK}" stroke-width="1" stroke-linejoin="round"/><circle r="6" fill="${c}" stroke="${INK}" stroke-width="1.2"/><path d="M-3,-4Q0,0 -3,4M1,-5Q4,0 1,5" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/>`);
+ case 'kue':return g(`<circle r="9.5" fill="${['#d9a066','#b5794a','#e8c07a'][i%3]}" stroke="${INK}" stroke-width="1.2"/><circle cx="-4" cy="-3" r="1.6" fill="#5a3418"/><circle cx="3" cy="-4" r="1.4" fill="#5a3418"/><circle cx="4" cy="3" r="1.7" fill="#5a3418"/><circle cx="-2" cy="4" r="1.3" fill="#5a3418"/>`);
+ case 'kelereng':return g(`<circle r="9" fill="${c}" stroke="${INK}" stroke-width="1.2"/><path d="M-6,2Q-1,-6 6,-2" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/><circle cx="-3.5" cy="-4" r="2" fill="#fff" opacity=".85"/>`);
+ case 'telur':return g(`<ellipse rx="7.5" ry="9.5" fill="#fff7e6" stroke="${INK}" stroke-width="1.2"/><ellipse cx="-3" cy="-3" rx="1.5" ry="2.5" fill="#fff"/>`);
+ case 'buku':return g(`<rect x="-8" y="-10" width="16" height="20" rx="2" fill="${c}" stroke="${INK}" stroke-width="1.2"/><rect x="-8" y="-10" width="3.5" height="20" fill="rgba(0,0,0,.25)"/><rect x="-2" y="-6" width="7" height="3" rx="1" fill="#fff"/>`);
+ case 'pensil':return g(`<g transform="rotate(-45)"><rect x="-3.5" y="-11" width="7" height="16" fill="#ffd84d" stroke="${INK}" stroke-width="1.1"/><rect x="-3.5" y="-13" width="7" height="3" fill="#f78fb3" stroke="${INK}" stroke-width="1.1"/><path d="M-3.5,5L0,12L3.5,5Z" fill="#f5d0a0" stroke="${INK}" stroke-width="1.1"/><path d="M-1,10L0,12L1,10Z" fill="${INK}"/></g>`);
+ case 'bola':return g(`<circle r="9.5" fill="#fff" stroke="${INK}" stroke-width="1.2"/><path d="M0,-4L3.8,-1.2L2.4,3.2H-2.4L-3.8,-1.2Z" fill="${INK}"/><path d="M0,-4V-9.5M3.8,-1.2L9,-3M2.4,3.2L5.5,7.7M-2.4,3.2L-5.5,7.7M-3.8,-1.2L-9,-3" stroke="${INK}" stroke-width="1"/>`);
+ case 'koin':return g(`<circle r="9.5" fill="#ffc928" stroke="#b98b00" stroke-width="1.6"/><circle r="6.5" fill="none" stroke="#e0a800" stroke-width="1.2"/><text y="3.2" text-anchor="middle" font-size="8" font-weight="800" fill="#9a6b00" font-family="Baloo 2,sans-serif">Rp</text>`);
+ case 'kartu':return g(`<rect x="-7.5" y="-10" width="15" height="20" rx="2.5" fill="#fff" stroke="${INK}" stroke-width="1.2"/><path d="M0,-5L1.8,-1.4L5.6,-1L2.8,1.6L3.5,5.4L0,3.6L-3.5,5.4L-2.8,1.6L-5.6,-1L-1.8,-1.4Z" fill="${c}"/>`);
+ case 'ayam':return g(`<circle r="8.5" cy="1" fill="#ffd84d" stroke="${INK}" stroke-width="1.2"/><circle cx="2.5" cy="-2" r="1.4" fill="${INK}"/><path d="M7,0L11,1.5L7,3Z" fill="#ff8a3d" stroke="${INK}" stroke-width=".8"/><path d="M-6,1Q-3,5 0,2" stroke="#e0a800" stroke-width="1.4" fill="none"/>`);
+ case 'bunga':return g(`${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5.5" rx="4" ry="5" fill="${PAL[(i+4)%8]}" stroke="${INK}" stroke-width=".9" transform="rotate(${a})"/>`).join('')}<circle r="3.6" fill="#ffd84d" stroke="${INK}" stroke-width=".9"/>`);
+ }return ''};
+const KID=(x,y,i)=>`<g transform="translate(${x},${y})"><circle r="11" fill="${['#f1c27d','#e0ac69','#c68642','#ffdbac'][i%4]}" stroke="${INK}" stroke-width="1.3"/><path d="M-11,-2Q-10,-13 0,-12Q10,-13 11,-2Q6,-8 0,-7Q-6,-8 -11,-2Z" fill="${['#3b2416','#1b1b1b','#6b3e1f','#2a1a10'][i%4]}"/><circle cx="-4" cy="0" r="1.5" fill="${INK}"/><circle cx="4" cy="0" r="1.5" fill="${INK}"/><path d="M-4,5Q0,8 4,5" stroke="${INK}" stroke-width="1.4" fill="none"/></g>`;
+const pop=(i,s)=>`<g class="pp" style="animation-delay:${i*45}ms">${s}</g>`;
+Object.assign(PIC,{
+ dotsAdd(parts){const k=PICOBJ,g=24,tot=parts.reduce((a,b)=>a+b,0);let o='',x=4,n=0;
+  parts.forEach((p,i)=>{if(i){o+=T(x+9,32,'+',{s:24});x+=20}const w=Math.max(p,1)*g+6;
+   o+=`<rect x="${x}" y="6" width="${w}" height="38" rx="12" fill="${PAL[i%8]}" fill-opacity=".13" stroke="${PAL[i%8]}" stroke-width="2"/>`;
+   for(let j=0;j<p;j++)o+=pop(n++,ICO(k,x+3+g/2+j*g,25,10.5,i));o+=T(x+w/2,64,p,{f:PAL[i%8],s:17});x+=w+4});
+  o+=T(x+12,32,'=',{s:24})+T(x+40,33,tot,{s:24,f:PAL[3]});x+=62;
+  return svgW(x,90,o+T(x/2,86,'Hitung semua: '+parts.join(' + ')+' = '+tot,{s:14}),Math.min(480,x*1.15))},
+ dotsSub(a,b){const k=PICOBJ,g=24,w=a*g+8;let o='';
+  for(let j=0;j<a;j++){const gone=j>=a-b,x=4+g/2+j*g;o+=gone?`<g opacity=".35">${ICO(k,x,34,10.5)}</g><path class="draw" style="animation-delay:${400+(j-a+b)*120}ms" d="M${x-8},26l16,16M${x+8},26l-16,16" stroke="${PAL[4]}" stroke-width="3" stroke-linecap="round"/>`:pop(j,ICO(k,x,34,10.5))}
+  if(b){const x0=4+(a-b)*g,x1=4+a*g;o+=`<path d="M${x0+2},16v-5h${x1-x0-4}v5" fill="none" stroke="${PAL[4]}" stroke-width="2"/>`+T((x0+x1)/2,9,'diambil '+b,{s:12,f:PAL[4]})}
+  if(a-b>0)o+=T(4+(a-b)*g/2,64,'sisa '+(a-b),{s:13,f:PAL[3]});
+  const W=Math.max(w,150);return svgW(W,90,o+T(W/2,86,a+' − '+b+' = '+(a-b),{s:15}),Math.min(480,W*1.15))},
+ array(r,c){const k=PICOBJ,s=Math.min(28,300/c,200/r);let o=`<rect x="34" y="2" width="${c*s+8}" height="${r*s+8}" rx="10" fill="${PAL[6]}" fill-opacity=".15" stroke="${PAL[6]}" stroke-width="2"/>`,n=0;
+  for(let y=0;y<r;y++){o+=T(28,6+y*s+s/2+5,c,{a:'end',s:Math.min(14,s*.7),f:PAL[y%2?1:0]});for(let x=0;x<c;x++)o+=pop(n++/3,ICO(k,38+x*s+s/2,6+y*s+s/2,s*.42,y))}
+  const H=r*s+12;return svgW(42+c*s+10,H+24,o+T(38+c*s/2,H+16,r+' baris, tiap baris '+c+' → '+r+' × '+c+' = '+(r*c),{s:13}),Math.min(420,(52+c*s)*1.3))},
+ groups(a,b,c,unit){const k=PICOBJ,n=Math.min(a,10),bw=58,g=8,W0=n*(bw+g),W=Math.max(W0,260),x0=(W-W0)/2;let o='';
+  for(let i=0;i<n;i++){const x=x0+i*(bw+g);o+=pop(i*2,`<path d="M${x+6},16h${bw-12}l6,38h${-bw}z" fill="${PAL[i%2?1:0]}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x+bw/2-9},16q0,-12 9,-12q9,0 9,12" fill="none" stroke="${INK}" stroke-width="2"/>${ICO(k,x+bw/2,26,6)}${T(x+bw/2,48,short(b),{f:'#fff',s:short(b).length>5?11:14})}`)}
+  o+=T(W/2,74,a+' kantong, tiap kantong '+short(b)+' → '+a+' × '+short(b)+' = '+short(c)+(unit||''),{s:13});return svgW(W,80,o,Math.min(440,W*1.2))},
+ share(a,b,c){const k=PICOBJ,n=b,small=c<=12&&n*c<=60,cols=Math.min(c,3),rr=Math.ceil(c/cols),bw=Math.max(60,cols*18+18),W=n*(bw+8);
+  let o=T(W/2,14,short(a)+' dibagi rata ke '+n+' anak',{s:16});
+  for(let i=0;i<n;i++){const x=i*(bw+8),cx=x+bw/2;o+=KID(cx,36,i);
+   if(small){const s=18,ph=rr*s+12;o+=`<ellipse cx="${cx}" cy="${52+ph/2+2}" rx="${bw/2}" ry="${ph/2+4}" fill="#fff" stroke="#9aa3c7" stroke-width="2"/>`;
+    for(let j=0;j<c;j++)o+=pop(i*c+j,ICO(k,cx-(cols-1)*s/2+(j%cols)*s,58+s/2+Math.floor(j/cols)*s,s*.45,i))}
+   else o+=`<ellipse cx="${cx}" cy="${72}" rx="${bw/2}" ry="18" fill="#fff" stroke="#9aa3c7" stroke-width="2"/>${ICO(k,cx-14,72,8,i)}${T(cx+8,77,short(c),{s:13,f:INK})}`}
+  const H=small?56+rr*18+22:96;
+  return svgW(W,H+22,o+T(W/2,H+16,'Tiap anak dapat '+short(c),{s:17,f:PAL[3]}),Math.min(440,W*1.15))},
+ pie(n,d,cx,cy,R){let o=`<circle cx="${cx}" cy="${cy}" r="${R+4}" fill="#e8a54b" stroke="${INK}" stroke-width="1.5"/>`;
+  if(d===1)return o+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${n?'#ffd36b':'#fff3dc'}"/>`;
+  for(let j=0;j<d;j++){const a0=-Math.PI/2+j*2*Math.PI/d,a1=a0+2*Math.PI/d,on=j<n,P=a=>(cx+R*Math.cos(a)).toFixed(1)+','+(cy+R*Math.sin(a)).toFixed(1);
+   o+=`<path ${on?`class="pp" style="animation-delay:${j*120}ms"`:''} d="M${cx},${cy}L${P(a0)}A${R},${R} 0 0 1 ${P(a1)}Z" fill="${on?'#ffd36b':'#fff6e6'}" stroke="#b5651d" stroke-width="1.5"/>`;
+   if(on){const am=(a0+a1)/2;o+=`<circle cx="${(cx+R*.62*Math.cos(am)).toFixed(1)}" cy="${(cy+R*.62*Math.sin(am)).toFixed(1)}" r="${Math.max(2.5,R/(d>6?8:5.5))}" fill="#e5484d"/>`}}
+  return o},
+ pies(fr){const R=42,cw=120,W=fr.length*cw;let o='';fr.forEach(([n,d],i)=>{o+=PIC.pie(n,d,i*cw+cw/2,R+8,R)+T(i*cw+cw/2,R*2+34,n+'/'+d,{s:20})+T(i*cw+cw/2,R*2+52,n+' dari '+d+' potong',{s:12})});
+  return svgW(W,R*2+60,o,Math.min(380,W*1.1))},
+ // scenes for the "Contoh sehari-hari" cards
+ plates(p,c,k){const pw=Math.max(72,c*15+22),W=p*(pw+10);let o='';for(let i=0;i<p;i++){const x=i*(pw+10)+pw/2+5;
+   o+=`<ellipse cx="${x}" cy="32" rx="${pw/2}" ry="17" fill="#fff" stroke="#9aa3c7" stroke-width="2"/><ellipse cx="${x}" cy="32" rx="${pw/2-9}" ry="10" fill="none" stroke="#dfe3f5" stroke-width="1.5"/>`;
+   for(let j=0;j<c;j++)o+=pop(i*c+j,ICO(k,x-(c-1)*8+j*16,29+(j%2)*5,9.5));o+=T(x,66,'piring '+(i+1),{s:12})}
+  return svgW(W+10,74,o,Math.min(420,W*1.1))},
+ bundles(h,t,s){let o='',x=6;const col=(lab,d,w,draw)=>{let r='';for(let i=0;i<d;i++)r+=pop(i,draw(x+i*w));r+=T(x+d*w/2-4,96,d,{s:26,f:PAL[1]})+T(x+d*w/2-4,114,lab,{s:12});x+=d*w+22;return r};
+  o+=col('ratusan',h,48,X=>`<rect x="${X}" y="22" width="42" height="40" rx="4" fill="#c8945a" stroke="${INK}" stroke-width="1.5"/><path d="M${X},30h42" stroke="${INK}" stroke-width="1.2"/>${T(X+21,52,'100',{s:13,f:'#fff'})}`);
+  o+=col('puluhan',t,26,X=>`<rect x="${X}" y="28" width="20" height="34" rx="5" fill="${PAL[2]}" stroke="${INK}" stroke-width="1.3"/>${T(X+10,50,'10',{s:11,f:'#fff'})}`);
+  o+=col('satuan',s,26,X=>ICO('permen',X+11,46,11,Math.round(X/26)));
+  return svgW(x,120,o,Math.min(420,x*1.2))},
+ beads(cs){const n=cs.length,g=34,W=n*g+20;let o=`<path d="M10,30Q${W/2},58 ${W-10},30" fill="none" stroke="#9aa3c7" stroke-width="2"/>`;
+  cs.forEach((c,i)=>{const x=20+i*g,y=30+Math.sin(Math.PI*(x-10)/(W-20))*14;o+=c==='?'?`<circle cx="${x}" cy="${y}" r="13" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="4 3"/>${T(x,y+6,'?',{s:18})}`:pop(i,`<circle cx="${x}" cy="${y}" r="13" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${x-4}" cy="${y-4}" r="3" fill="#fff" opacity=".7"/>`)});
+  return svgW(W,64,o,Math.min(420,W*1.1))},
+ cal(a,b,n){const cw=30,W=n*cw+10;let o='';for(let d=1;d<=n;d++){const x=5+(d-1)*cw,A=d%a===0,B=d%b===0,both=A&&B;
+   o+=`<rect x="${x+2}" y="22" width="${cw-4}" height="30" rx="6" fill="${both?'#ffd84d':'#fff'}" stroke="${both?'#e0a800':'#9aa3c7'}" stroke-width="${both?3:1.5}"/>${T(x+cw/2,42,d,{s:13,f:INK})}`;
+   if(A)o+=`<circle cx="${x+cw/2-(B?6:0)}" cy="64" r="5" fill="${PAL[0]}"/>`;if(B)o+=`<circle cx="${x+cw/2+(A?6:0)}" cy="64" r="5" fill="${PAL[1]}"/>`;if(both)o+=T(x+cw/2,15,'★',{s:16,f:'#e0a800'})}
+  o+=`<circle cx="12" cy="86" r="5" fill="${PAL[0]}"/>`+T(22,91,'Kakak (tiap '+a+' hari)',{a:'start',s:12})+`<circle cx="${W/2+12}" cy="86" r="5" fill="${PAL[1]}"/>`+T(W/2+22,91,'Adik (tiap '+b+' hari)',{a:'start',s:12});
+  return svgW(W,98,o,Math.min(440,W*1.1))},
+ ruler(len){const u=30,W=10*u+40;let o=`<rect x="20" y="50" width="${10*u}" height="34" rx="4" fill="#ffe9a0" stroke="${INK}" stroke-width="1.5"/>`;
+  for(let i=0;i<=10;i++)o+=`<path d="M${20+i*u},50v12" stroke="${INK}" stroke-width="1.5"/>`+T(20+i*u,78,i,{s:12,f:INK});for(let i=0;i<10;i++)o+=`<path d="M${20+i*u+u/2},50v6" stroke="${INK}"/>`;
+  o+=`<g class="grow"><rect x="20" y="20" width="${len*u-14}" height="18" fill="#ffd84d" stroke="${INK}" stroke-width="1.5"/><rect x="20" y="20" width="10" height="18" fill="#f78fb3" stroke="${INK}" stroke-width="1.5"/><path d="M${20+len*u-14},20L${20+len*u},29L${20+len*u-14},38Z" fill="#f5d0a0" stroke="${INK}" stroke-width="1.5"/></g>`;
+  o+=T(20+10*u+14,78,'cm',{a:'start',s:12})+T(20+len*u+10,34,'= '+len+' cm',{a:'start',s:14,f:PAL[1]});return svgW(W+40,92,o,380)},
+ tiles(w,h){const s=34;let o='',n=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)o+=pop(n++,`<rect x="${24+x*s}" y="${18+y*s}" width="${s-2}" height="${s-2}" rx="3" fill="${(x+y)%2?'#ffd84d':'#ffe9a0'}"/>`);
+  o+=`<rect x="${18}" y="${12}" width="${w*s+10}" height="${h*s+10}" rx="4" fill="none" stroke="${PAL[1]}" stroke-width="4" stroke-dasharray="8 5"/>`;
+  o+=T(24+w*s/2,h*s+42,'pagar = keliling',{s:13,f:PAL[1]})+T(24+w*s+20,18+h*s/2,'ubin = luas',{a:'start',s:13,f:'#c79a00'});
+  return svgW(w*s+150,h*s+50,o,360)},
+ picto(rows,k){let o='';rows.forEach(([l,v],i)=>{const y=i*34;o+=T(0,y+24,l,{a:'start',s:14});for(let j=0;j<v;j++)o+=pop(i*6+j,ICO(k,80+j*26,y+18,11,i))});return svgW(80+26*Math.max(...rows.map(r=>r[1]))+10,rows.length*34+4,o,360)},
+ thermo(t){const y0=16,u=17,Y=v=>y0+(4-v)*u;let o=`<rect x="40" y="${y0-10}" width="22" height="${8*u+20}" rx="11" fill="#fff" stroke="${INK}" stroke-width="2"/><circle cx="51" cy="${Y(-4)+24}" r="17" fill="${PAL[0]}" stroke="${INK}" stroke-width="2"/>`;
+  o+=`<rect class="pp" x="46" y="${Y(t)}" width="12" height="${Y(-4)+24-Y(t)}" fill="${PAL[0]}"/>`;
+  for(let v=-4;v<=4;v++)o+=`<path d="M62,${Y(v)}h10" stroke="${INK}" stroke-width="${v?1.5:3}"/>`+T(78,Y(v)+5,v>0?v:v<0?'−'+(-v):'0',{a:'start',s:v?14:16,f:v<0?PAL[0]:v>0?PAL[4]:INK});
+  o+=`<path d="M100,${Y(t)}h20" stroke="${PAL[0]}" stroke-width="2"/>`+T(124,Y(t)+5,'freezer: −'+(-t)+'°',{a:'start',s:16,f:PAL[0]})+T(124,Y(3)+5,'di luar: 3°',{a:'start',s:16,f:PAL[4]})+T(124,Y(0)+5,'0°: air jadi es',{a:'start',s:15});
+  return svgW(250,Y(-4)+46,o,320)},
+ glasses(a,b){const g=44;let o='';const gl=(x,c,lab)=>`<path d="M${x},14h32l-4,48h-24z" fill="${c}" stroke="${INK}" stroke-width="1.5"/><path d="M${x},14h32" stroke="${INK}" stroke-width="2"/>`;
+  for(let i=0;i<a;i++)o+=pop(i,gl(6+i*g,'#e5484d'));const x2=6+a*g+30;o+=T(x2-14,46,':',{s:28});
+  for(let i=0;i<b;i++)o+=pop(a+i,gl(x2+i*g,'#bfe3ff'));const W=x2+b*g;
+  o+=T(6+a*g/2-6,82,a+' sirup',{s:13,f:'#e5484d'})+T(x2+b*g/2-6,82,b+' air',{s:13,f:PAL[0]});return svgW(W,90,o,Math.min(400,W*1.2))},
+ stacks(before,after,k){const g=40;let o='';const st=(arr,x0,lab)=>{let r='';arr.forEach((v,i)=>{for(let j=0;j<v;j++)r+=pop(i*6+j,ICO(k,x0+i*g+16,112-j*16,9,i));r+=`<path d="M${x0+i*g},122h32" stroke="${INK}" stroke-width="2"/>`});return r+T(x0+arr.length*g/2-4,140,lab,{s:12})};
+  o+=st(before,6,'sebelum');const x2=6+before.length*g+40;o+=`<path d="M${x2-34},70h22m-7,-7l7,7l-7,7" stroke="${PAL[1]}" stroke-width="3" fill="none"/>`+st(after,x2,'sama rata');
+  return svgW(x2+after.length*g,146,o,Math.min(400,(x2+after.length*g)*1.2))},
+ cubes(w,d,h){const s=22,a=s*.87,b=s*.5,ox=d*a+6,oy=10+h*s;let o='';const p=(i,j,k)=>(ox+(i-j)*a).toFixed(1)+','+(oy+(i+j)*b-k*s).toFixed(1),n=[0];
+  for(let i=0;i<w;i++)for(let j=0;j<d;j++)for(let k=0;k<h;k++){const c=k%2?'#16a3a3':'#3d6ff0';o+=pop(n[0]++,`<path d="M${p(i,j,k+1)}L${p(i+1,j,k+1)}L${p(i+1,j+1,k+1)}L${p(i,j+1,k+1)}Z" fill="${k%2?'#9ee6e6':'#a9c1ff'}" stroke="${INK}" stroke-width="1"/><path d="M${p(i+1,j,k)}L${p(i+1,j+1,k)}L${p(i+1,j+1,k+1)}L${p(i+1,j,k+1)}Z" fill="${c}" stroke="${INK}" stroke-width="1"/><path d="M${p(i,j+1,k)}L${p(i+1,j+1,k)}L${p(i+1,j+1,k+1)}L${p(i,j+1,k+1)}Z" fill="${k%2?'#118080':'#2a55c8'}" stroke="${INK}" stroke-width="1"/>`)}
+  const W=(w+d)*a+12,H=oy+(w+d)*b+8;return svgW(W+130,H,o+T(W+8,H/2,w+' × '+d+' × '+h+' = '+(w*d*h)+' kotak',{a:'start',s:13}),320)},
+ outfits(a,b){const sc=['#e5484d','#3d6ff0','#1fa774','#ffb703'],pc=['#3b3f5c','#8a5a2b','#16a3a3'],cw=56;let o='',n=0;
+  for(let j=0;j<b;j++)for(let i=0;i<a;i++){const x=i*cw+10,y=j*86;o+=pop(n++,`<path d="M${x+8},${y+8}l8,-6h12l8,6l6,10l-8,4v14h-24v-14l-8,-4z" fill="${sc[i%4]}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x+12},${y+38}h24l2,34h-11l-2,-22l-2,22h-11z" fill="${pc[j%3]}" stroke="${INK}" stroke-width="1.3" stroke-linejoin="round"/>`)}
+  return svgW(a*cw+20,b*86,o,Math.min(360,(a*cw+20)*1.3))},
+ gift(x,add,k){let o=`<rect class="pp" x="6" y="18" width="52" height="42" rx="4" fill="${PAL[2]}" stroke="${INK}" stroke-width="1.5"/><rect x="2" y="12" width="60" height="12" rx="3" fill="${PAL[7]}" stroke="${INK}" stroke-width="1.5"/><path d="M32,12v48" stroke="#ffd84d" stroke-width="6"/><path d="M32,12q-12,-12 -14,0M32,12q12,-12 14,0" fill="none" stroke="#ffd84d" stroke-width="3"/><circle cx="32" cy="41" r="12" fill="#fff" stroke="${INK}" stroke-width="1.5"/>${T(32,48,'?',{s:20,f:INK})}`;
+  o+=T(76,44,'+',{s:24});for(let i=0;i<add;i++)o+=pop(i,ICO(k,100+i*25,38,11,i));const x2=100+add*25+4;o+=T(x2,44,'=',{s:24})+T(x2+28,45,x+add,{s:24,f:PAL[3]})+T(x2+28,62,k,{s:12});
+  return svgW(x2+60,72,o,Math.min(420,(x2+60)*1.15))},
+ money(){const note=(x,v,c)=>`<rect x="${x}" y="18" width="78" height="38" rx="5" fill="${c}" stroke="${INK}" stroke-width="1.5"/><circle cx="${x+16}" cy="37" r="9" fill="rgba(255,255,255,.45)"/>${T(x+50,42,v,{s:13,f:INK})}`;
+  let o=note(4,'10.000','#c9a7ff')+T(98,42,'−',{s:26})+`<g>${ICO('kue',134,36,16,2)}</g>`+T(134,72,'kue 4.000',{s:12})+T(170,42,'=',{s:26})+note(190,'5.000','#ffb7a0')+note(196+78,'1.000','#b9e6a0');
+  return svgW(356,80,o+T(229+39,72,'kembalian 6.000',{s:12,f:PAL[3]}),400)}
+});
 function stepPic(s){
  const txt=String(s);
  // 1. clock times
@@ -794,7 +906,7 @@ function stepPic(s){
  if(cv&&cv[2]!==cv[4])return PIC.words([short(toN(cv[1]))+' '+cv[2],'=',short(toN(cv[3]))+' '+cv[4]].filter(w=>w!=='=')).replace(/<path d="M[^"]*h18m-6,-5l6,5l-6,5"[^>]*\/>/,m=>m.replace(/d="M([\d.]+),23h18m-6,-5l6,5l-6,5"/,'d="M$1,19h16M$1,27h16"'));
  // 4. a fraction a/b
  if(!/bukan/i.test(txt)){const fr=[...new Set([...txt.matchAll(/(?<![\d,.\/])(\d{1,2})\/(\d{1,2})(?![\d\/])/g)].filter(m=>+m[2]>=2&&+m[2]<=12&&+m[1]<=+m[2]).map(m=>m[1]+'/'+m[2]))].slice(0,3);
-  if(fr.length)return VIZ.fbar({f:fr.map(x=>x.split('/').map(Number))}).replace('<svg ','<svg style="max-width:340px" ')}
+  if(fr.length)return PIC.pies(fr.map(x=>x.split('/').map(Number)))}
  // 5. arrow chain X → Y → Z
  if(txt.includes('→')){const ws=txt.replace(/^.*?:\s*/,'').split('→').map(w=>w.trim().replace(/[.,]$/,''));if(ws.length>=2&&ws.length<=5&&ws.every(w=>w&&w.length<=12))return PIC.words(ws)}
  return '';
@@ -802,31 +914,31 @@ function stepPic(s){
 // ---------- "Ingat dulu": the idea of each topic in simple words + a picture, for a child who does not know it yet ----------
 PIC.place=ds=>{const n=ds.length,cw=78,W=n*cw;let o='';ds.forEach(([d,l],i)=>{o+=`<rect class="pp" style="animation-delay:${i*120}ms" x="${i*cw+4}" y="4" width="${cw-8}" height="46" rx="10" fill="${PAL[i%8]}"/>${T(i*cw+cw/2,38,d,{f:'#fff',s:26})}${T(i*cw+cw/2,70,l,{s:12})}`});return svgW(W,78,o,Math.min(380,W*1.2))};
 const INGAT={
- hit:['Tambah = menggabungkan. Kurang = mengambil. Kali = tambah berulang: 3 × 4 artinya 4 + 4 + 4. Bagi = membagi sama rata.',()=>PIC.array(3,4)],
- nilai:['Setiap angka punya rumah. Di 3.468: angka 3 di rumah ribuan, 4 ratusan, 6 puluhan, 8 satuan. Jadi angka 4 bernilai 400.',()=>PIC.place([['3','ribuan'],['4','ratusan'],['6','puluhan'],['8','satuan']])],
- pola:['Pola = aturan yang berulang. Lihat dua angka yang berdekatan: tambah berapa? atau kali berapa? Lalu teruskan aturannya.',()=>PIC.chips([3,6,9,12,'…'],'+3')],
- frac:['Pecahan = bagian dari satu benda yang dipotong sama besar. 3/4 artinya dipotong jadi 4, lalu diambil 3.',()=>VIZ.fbar({f:[[3,4]]}).replace('<svg ','<svg style="max-width:340px" ')],
- kpk:['Kelipatan = loncat terus dengan angka yang sama (4, 8, 12, …). KPK = kelipatan sama yang paling kecil. FPB = angka terbesar yang bisa membagi habis keduanya.',()=>PIC.chips([4,8,12,16,'…'],'+4')],
- ukur:['Satuan besar bisa dipecah jadi satuan kecil: 1 m = 100 cm, 1 kg = 1.000 g. Samakan dulu satuannya, baru dihitung.',()=>PIC.words(['1 m','100 cm'])],
- waktu:['Jarum pendek = jam, jarum panjang = menit. 1 jam = 60 menit. 1 minggu = 7 hari, setelah 7 hari harinya kembali sama.',()=>VIZ.clock({h:3,m:15})],
- geo:['Keliling = panjang pinggiran, seperti pagar kebun. Luas = banyaknya kotak yang menutupi bagian dalam.',()=>VIZ.rect({w:4,h:3})],
- cerita:['Baca pelan-pelan. Cari apa yang diketahui dan apa yang ditanya. Lalu pilih: tambah, kurang, kali, atau bagi.',()=>PIC.words(['Diketahui','Ditanya','Hitung'])],
- logika:['Teka-teki dikerjakan seperti detektif: coba satu per satu, tulis daftarnya, atau gambar dulu supaya kelihatan.',()=>PIC.words(['Coba','Cek','Ketemu!'])],
- data:['Baca dulu judul tabel atau diagramnya. Cari baris yang ditanya, lalu bandingkan angkanya.',()=>VIZ.bars({rows:[['Senin',3],['Selasa',5],['Rabu',2]]})],
- bulat:['Bilangan negatif ada di sebelah kiri 0, seperti suhu di bawah nol. Makin ke kiri, makin kecil.',()=>PIC.chips([-3,-2,-1,0,1,2,3],'+1')],
- rasio:['Perbandingan 2 : 3 artinya setiap 2 bagian A ada 3 bagian B, jadi semuanya 5 bagian. Persen artinya per seratus.',()=>PIC.bar([2,3],5,'+')],
- stat:['Rata-rata = jumlahkan semua, lalu bagi dengan banyak data. Modus = yang paling sering muncul. Median = yang di tengah setelah diurutkan.',()=>PIC.chips([2,4,5,7,9])],
- ruang:['Volume = banyaknya kubus kecil yang mengisi bangun. Kubus: sisi × sisi × sisi.',()=>VIZ.rect({w:3,h:3})],
- komb:['Mencacah = menghitung semua kemungkinan dengan rapi. Kalau ada 3 baju dan 2 celana, pasangannya 3 × 2 = 6.',()=>PIC.array(3,2)],
- pers:['Kotak atau huruf x adalah angka rahasia. Cari dengan berjalan mundur: kebalikan tambah adalah kurang, kebalikan kali adalah bagi.',()=>PIC.words(['x + 5 = 12','x = 12 − 5','x = 7'])]
+ hit:['Tambah = digabung. Kurang = diambil. Kali = ditambah berulang kali. Bagi = dibagi sama rata.',()=>PIC.plates(3,4,'kue'),'Ada 3 piring. Tiap piring berisi 4 kue. Semua kuenya 4 + 4 + 4 = 12. Cara cepatnya: 3 × 4 = 12.'],
+ nilai:['Setiap angka punya rumah: satuan, puluhan, ratusan, ribuan. Rumahnya menentukan nilainya.',()=>PIC.bundles(2,3,4),'Toko permen: 1 bungkus berisi 10 permen, 1 kardus berisi 100 permen. 2 kardus, 3 bungkus, dan 4 permen = 234 permen. Angka 2 tinggal di rumah ratusan, jadi nilainya 200.'],
+ pola:['Pola = aturan yang terus berulang. Cari aturannya, lalu teruskan.',()=>PIC.beads(['#e5484d','#3d6ff0','#e5484d','#3d6ff0','#e5484d','?']),'Kalung manik-manik: merah, biru, merah, biru, merah, … Berikutnya pasti biru! Untuk angka juga begitu: lihat tiap loncat ditambah berapa atau dikali berapa.'],
+ frac:['Pecahan = bagian dari satu benda yang dipotong sama besar.',()=>PIC.pies([[3,4]]),'Ibu memotong pizza jadi 4 potong yang sama besar. Kamu makan 3 potong. Kamu makan 3/4 pizza. Angka bawah = dipotong jadi berapa, angka atas = diambil berapa.'],
+ kpk:['Kelipatan = loncat terus dengan angka yang sama. KPK = loncatan yang pertama kali bertemu.',()=>PIC.cal(2,3,12),'Kakak berenang tiap 2 hari, Adik tiap 3 hari. Mereka berenang bersama pada hari ke-6 (bintang kuning). Jadi KPK 2 dan 3 adalah 6. FPB = angka terbesar yang bisa membagi habis keduanya.'],
+ ukur:['Satuan besar bisa dipecah jadi satuan kecil. Samakan dulu satuannya, baru dihitung.',()=>PIC.ruler(7),'Pensil ini panjangnya 7 cm di penggaris. 100 cm = 1 meter, kira-kira setinggi meja makan. 1 kg = 1.000 gram, seberat sekantong gula.'],
+ waktu:['Jarum pendek = jam, jarum panjang = menit. 1 jam = 60 menit.',()=>PIC.clocks([[6,0],[7,0]]),'Kamu bangun pukul 06.00 dan berangkat sekolah pukul 07.00. Jarum pendek maju 1 angka, jarum panjang berputar 1 kali penuh: itu 1 jam = 60 menit.'],
+ geo:['Keliling = panjang pinggirnya. Luas = banyaknya kotak yang menutupi bagian dalamnya.',()=>PIC.tiles(4,3),'Kebun Kakek dipagari: panjang pagarnya adalah keliling. Lantai kamarmu ditutup ubin: banyak ubinnya adalah luas. Di sini 4 × 3 = 12 ubin.'],
+ cerita:['Baca pelan-pelan. Apa yang diketahui? Apa yang ditanya? Lalu pilih: tambah, kurang, kali, atau bagi.',()=>PIC.money(),'Kamu bawa uang Rp10.000 ke warung dan membeli kue Rp4.000. Uangnya berkurang, jadi pakai kurang: 10.000 − 4.000 = 6.000. Kembalianmu Rp6.000.'],
+ logika:['Teka-teki dikerjakan seperti detektif: coba satu per satu, tulis daftarnya, atau gambar dulu.',()=>PIC.words(['Coba','Cek','Ketemu!']),'Mencari kaus kaki yang hilang: cek kolong kasur, cek lemari, cek keranjang baju. Satu per satu, sampai ketemu! Soal teka-teki juga dicoba satu per satu.'],
+ data:['Baca dulu judul tabel atau gambarnya. Cari baris yang ditanya, lalu bandingkan.',()=>PIC.picto([['Senin',3],['Selasa',5],['Rabu',2]],'apel'),'Ini catatan apel yang dimakan keluargamu. Selasa paling banyak: 5 apel. Rabu paling sedikit: 2 apel. Selisihnya 5 − 2 = 3.'],
+ bulat:['Bilangan negatif ada di bawah 0. Makin ke bawah, makin kecil.',()=>PIC.thermo(-2),'Termometer di dalam freezer menunjuk −2 derajat, lebih dingin dari 0. Di luar 3 derajat. Dari −2 naik ke 3 itu naik 5 derajat.'],
+ rasio:['Perbandingan 1 : 4 artinya setiap 1 bagian A ada 4 bagian B. Persen artinya per seratus.',()=>PIC.glasses(1,4),'Membuat es sirup: 1 gelas sirup dicampur 4 gelas air. Perbandingannya 1 : 4, jadi semuanya 5 gelas. Kalau sirupnya 2 gelas, airnya 8 gelas.'],
+ stat:['Rata-rata = dibuat sama rata. Modus = yang paling sering muncul. Median = yang di tengah setelah diurutkan.',()=>PIC.stacks([2,4,6],[4,4,4],'kue'),'Tiga tumpuk kue: 2, 4, dan 6. Pindahkan 2 kue dari yang tinggi ke yang pendek, semua jadi 4. Rata-ratanya 4. Hitungannya: (2 + 4 + 6) : 3 = 4.'],
+ ruang:['Volume = banyaknya kotak kecil yang bisa masuk ke dalam bangun.',()=>PIC.cubes(3,2,2),'Kardus diisi kotak susu kecil: 3 kotak ke kanan, 2 ke belakang, 2 tumpuk ke atas. Semuanya 3 × 2 × 2 = 12 kotak susu.'],
+ komb:['Mencacah = menghitung semua kemungkinan dengan rapi, jangan ada yang terlewat.',()=>PIC.outfits(3,2),'Kamu punya 3 kaus dan 2 celana. Setiap kaus bisa dipakai dengan setiap celana: 3 × 2 = 6 gaya baju.'],
+ pers:['Kotak atau huruf x adalah angka rahasia. Cari dengan berjalan mundur: kebalikan tambah adalah kurang.',()=>PIC.gift(7,5,'permen'),'Kotak hadiah tertutup berisi permen. Ditambah 5 permen lagi, semuanya jadi 12. Isi kotaknya? Jalan mundur: 12 − 5 = 7 permen.']
 };
-const ingatHTML=t=>{const g=INGAT[t];if(!g)return '';return `<div class="ingat"><div class="ih">${MON(t,'happy')}<div><b>Ingat dulu: ${esc(TOPICS[t])}</b><p>${esc(g[0])}</p></div></div><div class="spic">${g[1]()}</div></div>`};
+const ingatHTML=t=>{const g=INGAT[t];if(!g)return '';return `<div class="ingat"><div class="ih">${MON(t,'happy')}<div><b>Ingat dulu: ${esc(TOPICS[t])}</b><p>${esc(g[0])}</p></div></div><div class="contoh"><b>🏠 Contoh sehari-hari</b><p>${esc(g[2])}</p><div class="spic">${g[1]()}</div></div></div>`};
 const viz=v=>v&&VIZ[v.k]?`<div class="viz">${VIZ[v.k](v)}</div>`:'';
 function passageHTML(p){const P=PASSAGES[p];if(!P)return '';
   const lines=P.text.split('\n'),isTab=lines.every(l=>l.includes('|'));
   const body=isTab?`<table>${lines.map((l,i)=>{const c=l.split('|').map(x=>x.trim());return `<tr>${c.map((x,j)=>i?`<td class="${j?'r':''}">${esc(x)}</td>`:`<th class="${j?'r':''}">${esc(x)}</th>`).join('')}</tr>`}).join('')}</table>`:esc(P.text);
   return `<div class="passage" style="margin-top:10px"><h3>${esc(P.title)}</h3>${body}</div>`}
-function stepsHTML(q,reveal,ans){const st=(q.st||[]).slice();const items=st.map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
+function stepsHTML(q,reveal,ans){PICOBJ=pickObj(q);const st=(q.st||[]).slice();const items=st.map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
   const shown=reveal?1:items.length;
   return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3>${q.vq?'':viz(q.v)}<ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}${it.k?'':(p=>p?`<span class="spic">${p}</span>`:'')(stepPic(it.t))}</span></li>`).join('')}</ol>
    ${reveal&&items.length>1?`<button class="btn alt stepbtn">Langkah berikutnya ▶ (2 dari ${items.length})</button>`:''}</div>`}
