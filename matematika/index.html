@@ -913,12 +913,43 @@ function stepPic(s){
 }
 // ---------- "Ingat dulu": the idea of each topic in simple words + a picture, for a child who does not know it yet ----------
 PIC.place=ds=>{const n=ds.length,cw=78,W=n*cw;let o='';ds.forEach(([d,l],i)=>{o+=`<rect class="pp" style="animation-delay:${i*120}ms" x="${i*cw+4}" y="4" width="${cw-8}" height="46" rx="10" fill="${PAL[i%8]}"/>${T(i*cw+cw/2,38,d,{f:'#fff',s:26})}${T(i*cw+cw/2,70,l,{s:12})}`});return svgW(W,78,o,Math.min(380,W*1.2))};
+// ---------- calendar picture for "kapan bersama lagi" (KPK): mark both, find the box with two marks, THEN the formula ----------
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+PIC.kal=({a,b,n,start=1,month='',unit='hari',la,lb,first=0,ca=PAL[0],cb=PAL[1]})=>{const cw=42,ch=50,cols=7,rows=Math.ceil(n/cols),W=cols*cw+4;let o='',k=0;
+ const hd=month?month:!unit?'Garis bilangan':(unit==='hari'?'Hari ke-':unit[0].toUpperCase()+unit.slice(1)+' ke-');
+ o+=`<rect x="2" y="2" width="${W-4}" height="24" rx="8" fill="${PAL[4]}"/>`+T(W/2,20,hd,{s:15,f:'#fff'});
+ for(let i=0;i<n;i++){const d=start+i,x=2+(i%cols)*cw,y=30+Math.floor(i/cols)*ch,A=first?(i%a===0):(d%a===0),B=first?(i%b===0):(d%b===0),both=A&&B,again=both&&(first?i>0:true);
+  o+=pop(k++/2,`<rect x="${x+2}" y="${y+2}" width="${cw-4}" height="${ch-4}" rx="7" fill="${both?'#ffd84d':'#fff'}" stroke="${both?'#e0a800':'#c5cbe6'}" stroke-width="${both?3:1.5}"/>${T(x+cw/2,y+21,d,{s:15,f:INK})}`
+   +(A?`<circle cx="${x+cw/2-(B?8:0)}" cy="${y+35}" r="6" fill="${ca}" stroke="${INK}" stroke-width="1"/>`:'')+(B?`<circle cx="${x+cw/2+(A?8:0)}" cy="${y+35}" r="6" fill="${cb}" stroke="${INK}" stroke-width="1"/>`:'')
+   +(again?`<text x="${x+cw-7}" y="${y+14}" text-anchor="middle" font-size="13" fill="#e5484d">★</text>`:''))}
+ const ly=46+rows*ch,lg=(l,v)=>unit?l+': tiap '+v+' '+unit:l;o+=`<circle cx="14" cy="${ly}" r="7" fill="${ca}" stroke="${INK}" stroke-width="1"/>`+T(28,ly+5,lg(la,a),{a:'start',s:15})
+  +`<circle cx="14" cy="${ly+26}" r="7" fill="${cb}" stroke="${INK}" stroke-width="1"/>`+T(28,ly+31,lg(lb,b),{a:'start',s:15})
+  +`<rect x="6" y="${ly+44}" width="17" height="17" rx="4" fill="#ffd84d" stroke="#e0a800" stroke-width="2"/>`+T(28,ly+58,'kotak kuning = bersamaan',{a:'start',s:15});
+ return svgW(W,ly+68,o,360)};
+const MONTHS='Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember';
+function kpkStep(q){const tx=String(q.q||''),all=tx+' '+(q.st||[]).join(' ');let a,b,la,lb,unit='',m;
+ const sm=[...tx.matchAll(/setiap (\d+)(?: (hari|detik|menit|jam|minggu))?/g)];
+ if(sm.length===2&&/bersama/i.test(tx)){a=+sm[0][1];b=+sm[1][1];unit=sm[0][2]||sm[1][2]||'hari';
+  const nm=s=>{const w=s.trim().split(/\s+/);const two=/^(lampu|bus|kereta|bel|jam|alarm|kapal)$/i.test(w[0]);const r=(two?w.slice(0,2):w.slice(0,1)).join(' ');return r[0].toUpperCase()+r.slice(1)};
+  la=nm(tx.slice(0,sm[0].index).split(/[.,]|\bdan\b/).pop()||'A');lb=nm(tx.slice(sm[0].index+sm[0][0].length,sm[1].index).split(/[.,]|\bdan\b/).pop()||'B')}
+ else if((m=all.match(/KPK dari (\d+) dan (\d+)/))||(m=tx.match(/kelipatan (\d+) dan (?:juga )?(?:merupakan )?kelipatan (\d+)/i))){a=+m[1];b=+m[2];la='Loncat '+a;lb='Loncat '+b}
+ else return null;
+ const CW={merah:['#e5484d','merah'],hijau:['#1fa774','hijau'],biru:['#3d6ff0','biru'],kuning:['#ffb703','kuning']},cf=(nm,d)=>{const w=Object.keys(CW).find(c=>new RegExp(c,'i').test(nm||''));return w?CW[w]:d};
+ const [ca,wa]=cf(la,['#3d6ff0','biru']),[cb,wb]=cf(lb,['#ff8a3d','oranye']);
+ const L=a*b/gcd(a,b),lim=(tx.match(/kurang dari (\d+)/)||[])[1];
+ const dm=tx.match(new RegExp('pada (\\d+) ('+MONTHS+')'));
+ if(dm){const s=+dm[1],n=Math.ceil((L+1)/7)*7;if(n>35)return null;
+  return {t:`Gambar dulu di kalender! Mulai ${s} ${dm[2]} keduanya bersama. Tandai ${la} (bulat ${wa}) tiap ${a} hari dan ${lb} (bulat ${wb}) tiap ${b} hari. Kotak kuning berikutnya: ${s+L} ${dm[2]}.`,pic:PIC.kal({a,b,n,start:s,month:dm[2],unit:'hari',la,lb,first:1,ca,cb})}}
+ const N=lim?(+lim-1):L,n=Math.ceil(N/7)*7;if(n>35||L>35)return null;
+ const hits=[];for(let d=L;d<=N;d+=L)hits.push(d);
+ if(unit)return {t:`Gambar dulu! Tandai ${la} (bulat ${wa}) tiap ${a} ${unit} dan ${lb} (bulat ${wb}) tiap ${b} ${unit}. Kotak pertama yang punya dua tanda (kuning) adalah ${unit} ke-${L}.`,pic:PIC.kal({a,b,n,unit,la,lb,ca,cb})};
+ return {t:`Gambar dulu! Loncat tiap ${a} (bulat ${wa}) dan tiap ${b} (bulat ${wb}). Kotak yang kena dua loncatan (kuning)${lim?' sebelum '+lim:''}: ${hits.join(', ')}.`,pic:PIC.kal({a,b,n,unit:'',la,lb,ca,cb})}}
 const INGAT={
  hit:['Tambah = digabung. Kurang = diambil. Kali = ditambah berulang kali. Bagi = dibagi sama rata.',()=>PIC.plates(3,4,'kue'),'Ada 3 piring. Tiap piring berisi 4 kue. Semua kuenya 4 + 4 + 4 = 12. Cara cepatnya: 3 × 4 = 12.'],
  nilai:['Setiap angka punya rumah: satuan, puluhan, ratusan, ribuan. Rumahnya menentukan nilainya.',()=>PIC.bundles(2,3,4),'Toko permen: 1 bungkus berisi 10 permen, 1 kardus berisi 100 permen. 2 kardus, 3 bungkus, dan 4 permen = 234 permen. Angka 2 tinggal di rumah ratusan, jadi nilainya 200.'],
  pola:['Pola = aturan yang terus berulang. Cari aturannya, lalu teruskan.',()=>PIC.beads(['#e5484d','#3d6ff0','#e5484d','#3d6ff0','#e5484d','?']),'Kalung manik-manik: merah, biru, merah, biru, merah, … Berikutnya pasti biru! Untuk angka juga begitu: lihat tiap loncat ditambah berapa atau dikali berapa.'],
  frac:['Pecahan = bagian dari satu benda yang dipotong sama besar.',()=>PIC.pies([[3,4]]),'Ibu memotong pizza jadi 4 potong yang sama besar. Kamu makan 3 potong. Kamu makan 3/4 pizza. Angka bawah = dipotong jadi berapa, angka atas = diambil berapa.'],
- kpk:['Kelipatan = loncat terus dengan angka yang sama. KPK = loncatan yang pertama kali bertemu.',()=>PIC.cal(2,3,12),'Kakak berenang tiap 2 hari, Adik tiap 3 hari. Mereka berenang bersama pada hari ke-6 (bintang kuning). Jadi KPK 2 dan 3 adalah 6. FPB = angka terbesar yang bisa membagi habis keduanya.'],
+ kpk:['Kelipatan = loncat terus dengan angka yang sama. KPK = loncatan yang pertama kali bertemu.',()=>PIC.kal({a:2,b:3,n:14,la:'Kakak',lb:'Adik'}),'Kakak berenang tiap 2 hari, Adik tiap 3 hari. Mereka berenang bersama pada hari ke-6 (bintang kuning). Jadi KPK 2 dan 3 adalah 6. FPB = angka terbesar yang bisa membagi habis keduanya.'],
  ukur:['Satuan besar bisa dipecah jadi satuan kecil. Samakan dulu satuannya, baru dihitung.',()=>PIC.ruler(7),'Pensil ini panjangnya 7 cm di penggaris. 100 cm = 1 meter, kira-kira setinggi meja makan. 1 kg = 1.000 gram, seberat sekantong gula.'],
  waktu:['Jarum pendek = jam, jarum panjang = menit. 1 jam = 60 menit.',()=>PIC.clocks([[6,0],[7,0]]),'Kamu bangun pukul 06.00 dan berangkat sekolah pukul 07.00. Jarum pendek maju 1 angka, jarum panjang berputar 1 kali penuh: itu 1 jam = 60 menit.'],
  geo:['Keliling = panjang pinggirnya. Luas = banyaknya kotak yang menutupi bagian dalamnya.',()=>PIC.tiles(4,3),'Kebun Kakek dipagari: panjang pagarnya adalah keliling. Lantai kamarmu ditutup ubin: banyak ubinnya adalah luas. Di sini 4 × 3 = 12 ubin.'],
@@ -938,9 +969,10 @@ function passageHTML(p){const P=PASSAGES[p];if(!P)return '';
   const lines=P.text.split('\n'),isTab=lines.every(l=>l.includes('|'));
   const body=isTab?`<table>${lines.map((l,i)=>{const c=l.split('|').map(x=>x.trim());return `<tr>${c.map((x,j)=>i?`<td class="${j?'r':''}">${esc(x)}</td>`:`<th class="${j?'r':''}">${esc(x)}</th>`).join('')}</tr>`}).join('')}</table>`:esc(P.text);
   return `<div class="passage" style="margin-top:10px"><h3>${esc(P.title)}</h3>${body}</div>`}
-function stepsHTML(q,reveal,ans){PICOBJ=pickObj(q);const st=(q.st||[]).slice();const items=st.map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
+function stepsHTML(q,reveal,ans){PICOBJ=pickObj(q);const st=(q.st||[]).slice();const items=st.map((s,i)=>({n:i+1,t:s,k:''}));
+  const kp=q.t==='kpk'||/KPK|bersama lagi/.test(q.q||'')?kpkStep(q):null;if(kp){items.forEach(it=>it.n++);if(items[0])items[0].t='Sekarang cara rumusnya: '+items[0].t;items.unshift({n:1,t:kp.t,k:'',pic:kp.pic})}if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
   const shown=reveal?1:items.length;
-  return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3>${q.vq?'':viz(q.v)}<ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}${it.k?'':(p=>p?`<span class="spic">${p}</span>`:'')(stepPic(it.t))}</span></li>`).join('')}</ol>
+  return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3>${q.vq?'':viz(q.v)}<ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}${it.k?'':(p=>p?`<span class="spic">${p}</span>`:'')(it.pic||stepPic(it.t))}</span></li>`).join('')}</ol>
    ${reveal&&items.length>1?`<button class="btn alt stepbtn">Langkah berikutnya ▶ (2 dari ${items.length})</button>`:''}</div>`}
 function wireSteps(root){root.querySelectorAll('.board').forEach(b=>{const btn=b.querySelector('.stepbtn');if(!btn)return;
   btn.onclick=()=>{const hid=[...b.querySelectorAll('li.hide')];if(!hid.length)return;b.querySelectorAll('li.cur').forEach(x=>x.classList.remove('cur'));hid[0].classList.remove('hide');hid[0].classList.add('in','cur');beep(hid.length===1?true:'step');
@@ -1136,7 +1168,7 @@ function showResult(a,fresh,quiet){window.bgm&&bgm.stop();
 function lesson(u,back){
   const L=LESSONS[u];if(!L){back();return}
   const U=UNITS[u];let pg=0;const cek={opts:shuffle(L.cek.o.map((t,i)=>({t,ok:i===0}))),pick:null};
-  const exPage=(ex,n)=>`<h3>🧩 Contoh ${n}</h3><div class="qtext" style="font-size:20px">${esc(ex.q)}</div>${n===1?viz(L.v):''}${stepsHTML({st:ex.s},true)}`;
+  const exPage=(ex,n)=>`<h3>🧩 Contoh ${n}</h3><div class="qtext" style="font-size:20px">${esc(ex.q)}</div>${n===1?viz(L.v):''}${stepsHTML({q:ex.q,st:ex.s},true)}`;
   const pages=[
    ()=>`${robi('happy',esc('Hai! Aku Pipo. Kita belajar '+U.name+' bersama, pelan-pelan saja ya.'))}<h3>📖 Cerita dulu</h3><p class="story">${esc(L.story)}</p>`,
    ()=>`<h3>💡 Apa itu?</h3><p class="story">${esc(L.intro)}</p>${viz(L.v)}<p class="muted" style="text-align:center">${esc(L.cap)}</p>`,
