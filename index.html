@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Latihan Olimpiade">
@@ -10,35 +10,143 @@
 <link rel="manifest" href="manifest.webmanifest">
 <title>Latihan Olimpiade</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:Nunito,system-ui,sans-serif;background:linear-gradient(160deg,#fff7e0,#e3f4ff);color:#24324a;display:flex;align-items:center;justify-content:center;padding:24px}
-main{width:100%;max-width:520px;text-align:center}
-h1{font-family:'Baloo 2',sans-serif;font-size:2.2rem;margin:0 0 4px}
-p.sub{margin:0 0 28px;font-size:1.1rem}
-a.card{display:flex;align-items:center;gap:18px;text-decoration:none;color:inherit;background:#fff;border-radius:24px;padding:22px 24px;margin:0 0 18px;box-shadow:0 6px 0 rgba(36,50,74,.12),0 10px 24px rgba(36,50,74,.08);transition:transform .1s}
-a.card:active{transform:translateY(3px)}
-.ic{font-size:2.6rem;width:72px;height:72px;border-radius:20px;display:flex;align-items:center;justify-content:center;flex:none}
-.m .ic{background:#ffe08a}.e .ic{background:#bfe6ff}
-.t{text-align:left}.t b{font-family:'Baloo 2',sans-serif;font-size:1.45rem;display:block;line-height:1.1}.t span{font-size:.98rem;opacity:.75}
-.tip{margin-top:26px;font-size:.88rem;opacity:.7;line-height:1.45}
+/* Home of the two practice games: a world map where the child picks an island.
+   Same look as the apps: sky, clouds, grass, navy outline, lemon and tangerine; Pipo greets; Baloo 2 + Nunito. */
+:root{--edge:#1b2340;--sun:#ffd84d;--org:#ff8a3d;--ok:#1fa774;--ink:#18204a;--soft:#5a6390}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;font:17px/1.5 Nunito,system-ui,sans-serif;color:var(--ink);overflow-x:clip;
+ background:linear-gradient(180deg,#4fb8ff 0%,#a9e2ff 55%,#d9f4ff 100%) fixed}
+body:before{content:"";position:fixed;left:0;right:0;bottom:0;height:120px;z-index:-1;pointer-events:none;
+ background:radial-gradient(120px 70px at 10% 100%,#4fae2d 98%,transparent 100%),radial-gradient(180px 90px at 45% 105%,#5bc236 98%,transparent 100%),radial-gradient(140px 80px at 85% 100%,#4fae2d 98%,transparent 100%)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(60px 22px at 12% 14%,#fff 95%,transparent),radial-gradient(40px 18px at 18% 12%,#fff 95%,transparent),
+ radial-gradient(70px 24px at 78% 22%,#fff 95%,transparent),radial-gradient(44px 18px at 85% 19%,#fff 95%,transparent),
+ radial-gradient(55px 20px at 50% 46%,rgba(255,255,255,.8) 95%,transparent)}
+main{max-width:620px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 14px 110px}
+.top{display:flex;align-items:center;gap:12px;background:var(--edge);color:#fff;border-radius:20px;padding:10px 14px;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.top h1{flex:1;margin:0;font:800 clamp(22px,5vw,32px)/1.05 "Baloo 2",Nunito,sans-serif;color:var(--sun);text-shadow:0 3px 0 #b5520f}
+.coin{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:#3d2f00;border:3px solid #b98b00;border-radius:14px;padding:4px 10px;font:800 20px/1 "Baloo 2",sans-serif;white-space:nowrap}
+.coin svg{width:24px;height:24px}
+.hello{display:flex;gap:10px;align-items:flex-end;margin:18px 0 6px}
+.hello svg{flex:none;width:84px;height:84px}
+.bubble{position:relative;background:#fff;border:3px solid var(--edge);border-radius:18px;padding:10px 14px;font-weight:800;font-size:18px;line-height:1.35}
+.bubble:before{content:"";position:absolute;left:-10px;bottom:18px;width:14px;height:14px;background:#fff;border-left:3px solid var(--edge);border-bottom:3px solid var(--edge);transform:rotate(45deg)}
+.label{font:800 18px "Baloo 2",sans-serif;color:var(--edge);margin:14px 0 8px 4px;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.islands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:520px){.islands{grid-template-columns:minmax(0,1fr)}}
+a.isl{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:4px solid var(--edge);border-radius:24px;box-shadow:0 8px 0 var(--edge);overflow:hidden;-webkit-tap-highlight-color:transparent}
+a.isl:active{transform:translateY(4px);box-shadow:0 4px 0 var(--edge)}
+a.isl:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.pic{position:relative;aspect-ratio:16/9;background:linear-gradient(180deg,#bfe9ff,#e3f6ff 62%,#7fd0ff 62%,#4fb8ff)}
+.pic svg{position:absolute;inset:0;width:100%;height:100%}
+.info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px}
+.info b{font:800 25px/1.05 "Baloo 2",sans-serif}
+.info .sub{font-size:14px;color:var(--soft);font-weight:700}
+.stats{display:flex;flex-wrap:wrap;gap:6px}
+.stats span{display:inline-flex;align-items:center;gap:5px;background:#f6f7ff;border:2px solid #dfe3f5;border-radius:12px;padding:2px 9px;font-weight:800;font-size:14px}
+.stats svg{width:18px;height:18px}
+.go{margin-top:4px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:3px solid var(--edge);border-radius:16px;box-shadow:0 5px 0 var(--edge);font:800 22px "Baloo 2",sans-serif}
+.m .go{background:var(--sun);color:#3d2f00}.e .go{background:var(--org);color:#fff}
+@media(prefers-reduced-motion:no-preference){
+ .bob{animation:bob 1.8s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}
+ .wave{animation:wave 3s ease-in-out infinite}@keyframes wave{50%{transform:translateX(6px)}}
+ .fl{animation:fl 2.6s ease-in-out infinite}.fl:nth-of-type(2n){animation-delay:-1.3s}@keyframes fl{50%{transform:translateY(-6px)}}}
+.bob,.wave,.fl{transform-box:fill-box;transform-origin:center}
+details.parent{margin-top:26px;background:var(--edge);color:#d6ddff;border-radius:16px;padding:2px 16px;font-size:15px}
+details.parent[open]{background:#fff;color:var(--ink);border:4px solid var(--edge);padding-bottom:14px}
+details.parent summary{cursor:pointer;font-weight:800;min-height:46px;display:flex;align-items:center}
+details.parent button{font:inherit;font-weight:800;border:3px solid var(--edge);background:var(--sun);color:#3d2f00;border-radius:12px;padding:8px 14px;min-height:44px;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-<h1>Halo, juara! 👋</h1>
-<p class="sub">Mau latihan apa hari ini?</p>
-<a class="card m" href="matematika/"><div class="ic">🔢</div><div class="t"><b>Matematika</b><span>OMNAS · IOB · OSN</span></div></a>
-<a class="card e" href="inggris/"><div class="ic">🔤</div><div class="t"><b>Bahasa Inggris</b><span>OMNAS · IOB</span></div></a>
-<p class="tip" id="tip">Untuk orang tua: progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
-<div class="tip" style="margin-top:10px"><button id="tes" style="font:inherit;border:0;background:#24324a;color:#fff;border-radius:12px;padding:8px 14px">Tes notifikasi (orang tua)</button><div id="tesmsg" style="margin-top:8px"></div></div>
+<header class="top">
+  <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#ffd84d"/><circle cx="32" cy="32" r="24" fill="none" stroke="#c9a514" stroke-width="2" stroke-dasharray="4 3"/><path d="M32 14l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ff8a3d"/></svg>
+  <h1>Petualangan Juara</h1>
+  <span class="coin" id="coins" aria-label="koin"></span>
+</header>
+
+<div class="hello"><svg id="pipo" viewBox="0 0 80 80" aria-hidden="true"></svg><div class="bubble" id="greet">Halo, juara! Mau ke pulau mana hari ini?</div></div>
+
+<div class="label">Pilih pulau:</div>
+<div class="islands">
+  <a class="isl m" href="matematika/" aria-label="Pulau Angka, latihan Matematika">
+    <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true">
+      <path class="wave" d="M0 74q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+      <ellipse cx="80" cy="70" rx="58" ry="12" fill="#ffe3a3" stroke="#1b2340" stroke-width="2.5"/>
+      <path d="M34 68q10-30 46-32q36 2 46 32z" fill="#5bc236" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M112 64q-2-20 4-34" stroke="#8a5a2b" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M116 30q-14-6-22 2q12-2 22-2zM116 30q12-10 24-4q-14 0-24 4zM116 30q-4-12 4-20q0 12-4 20zM116 30q14 2 18 12q-10-8-18-12z" fill="#3dbb4a" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/>
+      <g font-family="Baloo 2,sans-serif" font-weight="800" stroke="#1b2340" stroke-width="1.5" paint-order="stroke">
+        <text class="fl" x="22" y="26" font-size="20" fill="#ff8a3d">+</text><text class="fl" x="44" y="24" font-size="18" fill="#3d6ff0">7</text>
+        <text class="fl" x="60" y="30" font-size="16" fill="#9b5de5">×</text><text class="fl" x="138" y="58" font-size="16" fill="#ffd84d">3</text></g>
+      <g transform="translate(44 36) scale(.4)"><g class="bob" id="pipoM"></g></g>
+    </svg></div>
+    <div class="info"><b>Pulau Angka</b><span class="sub">Matematika · OMNAS · IOB · OSN</span>
+      <div class="stats" id="sm"></div>
+      <span class="go">Main ▶</span></div>
+  </a>
+  <a class="isl e" href="inggris/" aria-label="Pulau Kata, latihan Bahasa Inggris">
+    <div class="pic"><svg viewBox="0 0 160 100" aria-hidden="true">
+      <path class="wave" d="M0 74q10-4 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/>
+      <ellipse cx="80" cy="70" rx="58" ry="12" fill="#ffe3a3" stroke="#1b2340" stroke-width="2.5"/>
+      <path d="M34 68q10-30 46-32q36 2 46 32z" fill="#5bc236" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
+      <g transform="translate(96 34)"><path d="M0 30V8q12-6 20 0v22q-8-6-20 0z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 8q8-6 20 0v22q-12-6-20 0z" fill="#fff" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M5 14h10M5 19h10M25 14h10M25 19h10" stroke="#4d96ff" stroke-width="2" stroke-linecap="round"/></g>
+      <g font-family="Baloo 2,sans-serif" font-weight="800" stroke="#1b2340" stroke-width="1.5" paint-order="stroke">
+        <text class="fl" x="20" y="26" font-size="20" fill="#ff8a3d">A</text><text class="fl" x="42" y="24" font-size="18" fill="#3d6ff0">b</text>
+        <text class="fl" x="62" y="30" font-size="16" fill="#9b5de5">c</text><text class="fl" x="140" y="24" font-size="16" fill="#ffd84d">?</text></g>
+      <g transform="translate(44 36) scale(.4)"><g class="bob" id="pipoE"></g></g>
+    </svg></div>
+    <div class="info"><b>Pulau Kata</b><span class="sub">Bahasa Inggris · OMNAS · IOB</span>
+      <div class="stats" id="se"></div>
+      <span class="go">Main ▶</span></div>
+  </a>
+</div>
+
+<details class="parent"><summary>Untuk orang tua</summary>
+  <p id="tip">Progres tersimpan otomatis di perangkat ini. Di iPad/iPhone, ketuk tombol Bagikan di Safari lalu pilih “Tambah ke Layar Utama”, dan selalu buka dari ikon itu.</p>
+  <button id="tes">Tes notifikasi email</button><div id="tesmsg" style="margin-top:8px"></div>
+</details>
 </main>
 <script src="notify.js?v=5"></script>
 <script>
-if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab.';
-document.getElementById('tes').onclick=function(){var m=document.getElementById('tesmsg');m.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();m.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
-try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+(function(){
+  // Pipo, the same original island creature as in both games
+  var PIPO='<ellipse cx="40" cy="76" rx="22" ry="3.5" fill="rgba(0,0,0,.18)"/><path d="M40 16q-2-9 6-12q2 8-6 12" fill="#3dbb4a" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>'+
+   '<ellipse cx="27" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/><ellipse cx="53" cy="72" rx="8" ry="4.5" fill="#d9661a" stroke="#1b2340" stroke-width="2.5"/>'+
+   '<path d="M40 15c19 0 30 14 30 31c0 15-12 25-30 25S10 61 10 46c0-17 11-31 30-31z" fill="#ff9a3d" stroke="#1b2340" stroke-width="3"/><ellipse cx="40" cy="55" rx="16" ry="11" fill="#ffd9a8"/>'+
+   '<circle cx="21" cy="49" r="4" fill="#ff6f8a" opacity=".7"/><circle cx="59" cy="49" r="4" fill="#ff6f8a" opacity=".7"/>'+
+   '<path d="M24 38q5-7 10 0M46 38q5-7 10 0" stroke="#1b2340" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M32 47q8 10 16 0z" fill="#8a1d2c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/>';
+  document.getElementById('pipo').innerHTML=PIPO;document.getElementById('pipoM').innerHTML=PIPO;document.getElementById('pipoE').innerHTML=PIPO;
+  var COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
+  var STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffd84d" stroke="#c9a514" stroke-width="1.2"/></svg>';
+  var NAMES={umum:'Umum',omnas:'OMNAS-16',iob:'IOB',osn:'OSN SD'};
+  function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+  // Reads each game's own saved progress (same site, so the same browser storage)
+  function info(key,skey,def){
+    var s=read(key),st=read(skey)||{},at=(s&&s.attempts)||[],tr=st.track||def;
+    var coins=0,done=0,lv=0;at.forEach(function(a){if(!a.level)return;done++;coins+=(a.items||[]).filter(function(x){return x.ok}).length;if((a.track||'umum')===tr&&a.level>lv)lv=a.level});
+    var next=lv+1,p=(st.progress||{})[tr],going=!!(p&&p.level===next&&(p.list||[]).some(function(x){return x.pick!==null&&x.pick!==undefined}));
+    return {coins:coins,done:done,next:next,track:NAMES[tr]||tr,going:going,last:at.length?Math.max.apply(null,at.map(function(a){return a.at||0})):0}}
+  var m=info('mat-olymp-v1','mat-olymp-state-v1','omnas'),e=info('eng-olymp-v1','eng-olymp-state-v2','omnas');
+  function stats(x){return '<span>'+COIN+x.coins+'</span><span>'+STAR+x.track+' · Latihan '+x.next+'</span>'+(x.going?'<span style="background:#fff3e8;border-color:#ff8a3d">belum selesai</span>':'')}
+  document.getElementById('sm').innerHTML=stats(m);document.getElementById('se').innerHTML=stats(e);
+  document.getElementById('coins').innerHTML=COIN+(m.coins+e.coins);
+  var h=new Date().getHours(),sal=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam',g;
+  if(m.going||e.going)g=sal+', juara! Ada latihan yang belum selesai di '+(m.going&&e.going?'dua pulau':m.going?'Pulau Angka':'Pulau Kata')+'. Yuk lanjutkan!';
+  else if(!m.done&&!e.done)g='Halo, juara! Aku Pipo. Pilih pulau untuk mulai petualangan!';
+  else if(m.done&&!e.done)g=sal+'! Pulau Kata belum kamu jelajahi. Mau coba?';
+  else if(e.done&&!m.done)g=sal+'! Pulau Angka belum kamu jelajahi. Mau coba?';
+  else g=sal+', juara! Koinmu sudah '+(m.coins+e.coins)+'. Mau ke pulau mana hari ini?';
+  document.getElementById('greet').textContent=g;
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches)document.getElementById('tip').textContent='Progres tersimpan otomatis setiap kali menjawab. Koin di halaman ini dihitung dari kedua pulau.';
+  document.getElementById('tes').onclick=function(){var t=document.getElementById('tesmsg');t.textContent='Mengirim…';notifyTest().then(function(r){var st=notifyStatus();t.textContent='Hasil: '+r+(st.queued?' · antrean: '+st.queued:'')})};
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  addEventListener('pageshow',function(ev){if(ev.persisted)location.reload()});
+})();
 </script>
 </body>
 </html>
