@@ -54,6 +54,31 @@ Tambahkan baris di bawah setiap kali pembaruan, supaya minggu depan tahu mana ya
 | 2026-12-21 | Inggris IOB | Contoh soal IOB Rising Star English Grade 4 (Sep 2026), dari orang tua | x015–x042 |
 | 2026-12-21 | Matematika IOB | Contoh soal IOB Rising Star (Sep 2026), Preliminary 1, Challenge (Agu 2026) Kelas 4, dari orang tua | x015–x046 |
 
+## Pembaruan mingguan selain soal (wajib setiap Sabtu)
+
+Anak harus melihat sesuatu yang baru setiap minggu. Selain soal, setiap pembaruan menambah:
+
+1. **Taman Pipo** (`taman.js`): satu bagian baru di **akhir** `AREAS`, berisi 4–5 langkah
+   (biaya ★1–★3, total sekitar ★10, karena anak dapat kira-kira ★10 per minggu). Beri tiap
+   langkah `id` baru yang unik, beberapa dengan 3 pilihan gaya `v`, dan stiker bagian `st`
+   (`id:'a-<nama>'`, ikon dari `I` di `hadiah.js`). Gambar setiap langkah di `scene()` dengan
+   `has('<id>')` dan `nw('<id>')`, di tempat yang masih kosong (misalnya kiri bawah, langit,
+   belakang pagar). Contoh ide: rumah burung, bangku taman, kebun sayur, kincir angin, meja
+   piknik, tenda, rumah kucing, untaian lampu, kotak pasir, perahu kecil di kolam.
+   Cek hasilnya dengan screenshot sebelum dan sesudah semua langkah dibangun.
+2. **Tema minggu** (`TEMA` di `taman.js`): tambah 1 tema baru di akhir (langit, warna halaman,
+   `sun`, `deco`; boleh menambah jenis `deco` baru di `deco()`). Tema berganti sendiri setiap Senin.
+3. **Toko Pipo** (`SHOP` di `hadiah.js`): tambah 2 barang `lim:1` baru di akhir.
+4. **Stiker mingguan** (`THEMES` di `hadiah.js`): tambah 1 tema stiker baru di akhir (ikon baru di `I` kalau perlu).
+5. **Event**: cek `SPECIAL` untuk hari spesial 2 minggu ke depan. Tambahkan kalau ada hari
+   nasional yang cocok untuk anak (bukan hari raya agama tertentu).
+6. Naikkan `?v=N` untuk file yang berubah (`hadiah.js` dan `taman.js`) di `index.html`,
+   `matematika/index.html` dan `inggris/index.html`.
+
+Aturan: hanya tambah di akhir dan jangan ubah atau hapus `id` lama, karena barang, langkah taman,
+dan stiker yang sudah didapat disimpan dengan `id`. Gambar harus orisinal (bukan dari game,
+kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
+
 ## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
 
 Toko dan stiker sudah berganti sendiri setiap Senin (`hadiah.js`): 3 barang "Edisi minggu ini"
