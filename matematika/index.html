@@ -590,6 +590,76 @@ Q.push(
 {id:"x033",t:"nilai",s:"IOBCH",tr:"iob",ib:3,q:"Sebuah buku bernomor halaman 1 sampai 60. Berapa kali angka 3 ditulis pada seluruh nomor halaman?",o:["16","15","6","11"],st:["Angka 3 di satuan: 3, 13, 23, 33, 43, 53 = 6 kali.","Angka 3 di puluhan: 30 sampai 39 = 10 kali.","6 + 10 = 16 kali. (Halaman 33 punya dua angka 3, sudah terhitung di keduanya.)"]},
 {id:"x046",t:"komb",s:"IOBCH",tr:"iob",ib:3,q:"Bendera 3 garis mendatar diwarnai dengan merah, biru, atau hijau. Garis tengah harus merah, dan dua garis yang berdampingan tidak boleh sama warnanya.\nAda berapa bendera berbeda?",o:["4","9","6","8"],st:["Garis tengah sudah pasti merah.","Garis atas tidak boleh merah: biru atau hijau (2 pilihan). Garis bawah juga 2 pilihan.","2 × 2 = 4 bendera."]}
 );
+// ---- Pembaruan 22 Des 2026: OMNAS-16 Final Provinsi Matematika Level 2 (sesuai kisi-kisi resmi, lihat KISI) ----
+Object.assign(SOURCES,{
+  OM16:{name:"Kisi-kisi Final Provinsi OMNAS-16 Matematika Level 2 (Emerald Education Centre)",url:"https://www.instagram.com/emeraldeducationcentre/"}
+});
+Q.push(
+// Pecahan & desimal
+{id:"x047",t:"frac",s:"OM16",tr:"omnas",q:"0,75 + 0,5 = ...",o:["1,25","0,80","1,30","0,125"],st:["Samakan banyak angka di belakang koma: 0,5 = 0,50.","0,75 + 0,50 = 1,25."]},
+{id:"x048",t:"frac",s:"OM16",tr:"omnas",q:"2,4 × 5 = ...",o:["12","1,2","10,4","120"],st:["Pecah 2,4 menjadi 2 dan 0,4.","2 × 5 = 10.","0,4 × 5 = 2.","10 + 2 = 12."]},
+{id:"x049",t:"frac",s:"OM16",tr:"omnas",q:"3 − 1,35 = ...",o:["1,65","1,75","2,65","2,35"],st:["Tulis 3 menjadi 3,00.","3,00 − 1,00 = 2,00.","2,00 − 0,35 = 1,65."]},
+{id:"x050",t:"frac",s:"OM16",tr:"omnas",q:"Urutan dari yang terkecil: 0,6 ; 1/2 ; 0,45 ; 3/4 adalah ...",o:["0,45 ; 1/2 ; 0,6 ; 3/4","1/2 ; 0,45 ; 0,6 ; 3/4","0,6 ; 0,45 ; 1/2 ; 3/4","3/4 ; 0,6 ; 1/2 ; 0,45"],st:["Ubah semua menjadi desimal supaya mudah dibandingkan.","1/2 = 0,50 dan 3/4 = 0,75.","Bandingkan 0,60 dan 0,50 dan 0,45 dan 0,75. Yang terkecil 0,45, lalu 0,50, lalu 0,60, lalu 0,75."]},
+{id:"x051",t:"frac",s:"OM16",tr:"omnas",q:"2 1/2 + 1 3/4 = ...",o:["4 1/4","3 4/6","4 1/2","3 3/4"],st:["Jumlahkan bilangan bulatnya: 2 + 1 = 3.","Samakan penyebut: 1/2 = 2/4. Lalu 2/4 ditambah 3/4 menjadi 5/4, yaitu 1 1/4.","3 ditambah 1 1/4 menjadi 4 1/4."]},
+{id:"x052",t:"frac",s:"OM16",tr:"omnas",q:"5/6 − 1/4 = ...",o:["7/12","4/2","4/10","1/2"],st:["Penyebutnya 6 dan 4. Samakan menjadi 12.","5/6 = 10/12 dan 1/4 = 3/12.","10/12 dikurangi 3/12 menjadi 7/12."]},
+{id:"x053",t:"frac",s:"OM16",tr:"omnas",q:"3/4 × 2/3 = ...",o:["1/2","5/7","5/12","1/3"],st:["Kalikan atas dengan atas: 3 × 2 = 6.","Kalikan bawah dengan bawah: 4 × 3 = 12.","6/12 disederhanakan menjadi 1/2."]},
+{id:"x054",t:"frac",s:"OM16",tr:"omnas",q:"Ibu punya 2,5 kg gula. Sebanyak 3/4 kg dipakai membuat kue dan 0,5 kg membuat sirup. Sisa gula Ibu ...",o:["1,25 kg","1,75 kg","1,5 kg","1,15 kg"],st:["Ubah 3/4 menjadi desimal: 0,75.","Yang dipakai: 0,75 + 0,5 = 1,25 kg.","Sisanya: 2,5 − 1,25 = 1,25 kg."]},
+{id:"x055",t:"frac",s:"OM16",tr:"omnas",q:"Dua pertiga (2/3) dari panjang sebuah pita adalah 24 cm. Panjang pita itu seluruhnya ...",o:["36 cm","16 cm","48 cm","32 cm"],st:["2 bagian panjangnya 24 cm.","1 bagian = 24 : 2 = 12 cm.","Pita utuh ada 3 bagian: 3 × 12 = 36 cm."]},
+{id:"x056",t:"frac",s:"OM16",tr:"omnas",q:"Pecahan mana yang terletak di antara 1/3 dan 1/2?",o:["2/5","1/4","3/5","2/3"],st:["Samakan penyebutnya menjadi 30: 1/3 menjadi 10/30, dan 1/2 menjadi 15/30.","2/5 menjadi 12/30.","12 ada di antara 10 dan 15, jadi jawabannya 2/5."]},
+// Aritmatika sederhana
+{id:"x057",t:"hit",s:"OM16",tr:"omnas",q:"48 : 6 + 7 × 5 − 9 = ...",o:["34","66","26","75"],st:["Kali dan bagi dikerjakan dulu.","48 : 6 = 8.","7 × 5 = 35.","8 + 35 = 43.","43 − 9 = 34."]},
+{id:"x058",t:"cerita",s:"OM16",tr:"omnas",q:"Harga 4 buku dan 1 pensil Rp22.000. Harga 1 pensil Rp2.000. Harga 1 buku ...",o:["Rp5.000","Rp5.500","Rp6.000","Rp4.000"],st:["Ambil dulu harga pensil: 22.000 − 2.000 = 20.000.","Itu harga 4 buku. Satu buku: 20.000 : 4 = 5.000."]},
+{id:"x059",t:"cerita",s:"OM16",tr:"omnas",q:"Ani membeli 1 lusin donat seharga Rp30.000. Semua donat dijual Rp3.000 per buah. Untung Ani ...",o:["Rp6.000","Rp3.000","Rp36.000","Rp9.000"],st:["1 lusin = 12 buah.","Uang hasil jualan: 12 × 3.000 = 36.000.","Untung: 36.000 − 30.000 = 6.000."]},
+{id:"x060",t:"hit",s:"OM16",tr:"omnas",q:"2 + 4 + 6 + 8 + ... + 20 = ...",o:["110","100","90","120"],st:["Ada 10 bilangan genap dari 2 sampai 20.","Pasangkan depan dan belakang: 2 + 20 = 22, 4 + 18 = 22, dan seterusnya. Ada 5 pasang.","5 × 22 = 110."]},
+{id:"x061",t:"hit",s:"OM16",tr:"omnas",q:"Tanda ★ punya aturan: a ★ b = 2 × a + b. Contoh: 3 ★ 1 = 2 × 3 + 1 = 7.\nBerapa 5 ★ 3?",o:["13","16","11","10"],st:["Ganti a dengan 5 dan b dengan 3.","2 × 5 = 10.","10 + 3 = 13."]},
+{id:"x062",t:"hit",s:"OM16",tr:"omnas",q:"99 × 25 = ...",o:["2.475","2.500","2.525","2.450"],st:["99 itu 100 kurang 1.","100 × 25 = 2.500.","2.500 − 25 = 2.475."]},
+{id:"x063",t:"cerita",s:"OM16",tr:"omnas",q:"Bus membawa 45 penumpang. Di halte pertama 17 orang turun dan 9 orang naik. Di halte kedua 12 orang turun dan 20 orang naik. Penumpang bus sekarang ...",o:["45 orang","37 orang","49 orang","41 orang"],st:["Halte pertama turun: 45 − 17 = 28.","Naik 9: 28 + 9 = 37.","Halte kedua turun: 37 − 12 = 25.","Naik 20: 25 + 20 = 45."]},
+{id:"x064",t:"cerita",s:"OM16",tr:"omnas",q:"Umur Ayah 4 kali umur Dito. Jumlah umur mereka 50 tahun. Umur Ayah ...",o:["40 tahun","10 tahun","45 tahun","30 tahun"],st:["Umur Dito 1 bagian, umur Ayah 4 bagian. Semuanya 5 bagian.","1 bagian: 50 : 5 = 10.","Umur Ayah: 4 × 10 = 40."],v:{k:"bars",rows:[["Dito",1],["Ayah",4]],unit:"10"}},
+// FPB dan KPK
+{id:"x065",t:"kpk",s:"OM16",tr:"omnas",q:"FPB dari 36 dan 60 adalah ...",o:["12","6","4","180"],st:["Faktor 36: 1, 2, 3, 4, 6, 9, 12, 18, 36.","Faktor 60: 1, 2, 3, 4, 5, 6, 10, 12, 15, 20, 30, 60.","Yang sama dan paling besar: 12."]},
+{id:"x066",t:"kpk",s:"OM16",tr:"omnas",q:"KPK dari 12 dan 15 adalah ...",o:["60","3","30","180"],st:["Kelipatan 15: 15, 30, 45, 60.","Cek satu per satu apakah habis dibagi 12. Yang pertama habis adalah 60.","60 : 12 = 5. Jadi KPK-nya 60."]},
+{id:"x067",t:"kpk",s:"OM16",tr:"omnas",q:"Bu Rina punya 24 roti dan 36 permen. Semuanya dibagi ke dalam bingkisan yang isinya sama, dan bingkisannya sebanyak mungkin. Berapa permen di setiap bingkisan?",o:["3","2","12","6"],st:["Bingkisan sebanyak mungkin berarti cari FPB dari 24 dan 36, yaitu 12 bingkisan.","Permen tiap bingkisan: 36 : 12 = 3."]},
+{id:"x068",t:"kpk",s:"OM16",tr:"omnas",q:"Tiga lampu berkedip setiap 4, 6, dan 8 detik. Sekarang ketiganya berkedip bersama. Berapa detik lagi ketiganya berkedip bersama?",o:["24 detik","18 detik","48 detik","12 detik"],st:["Cari bilangan pertama yang habis dibagi 4, 6 dan 8. Mulai dari kelipatan 8.","Kelipatan 8: 8, 16, 24.","24 : 6 = 4 dan 24 : 4 = 6. Pas! Jadi 24 detik lagi."]},
+{id:"x069",t:"kpk",s:"OM16",tr:"omnas",q:"Bilangan terkecil yang lebih dari 10 dan selalu bersisa 2 jika dibagi 5 maupun dibagi 6 adalah ...",o:["32","30","28","62"],st:["Bilangan yang habis dibagi 5 dan 6 yang pertama adalah 30.","Supaya bersisa 2, tambahkan 2: 30 + 2 = 32."]},
+{id:"x070",t:"kpk",s:"OM16",tr:"omnas",q:"Hasil kali dua bilangan adalah 96. FPB kedua bilangan itu 4. KPK-nya adalah ...",o:["24","92","384","100"],st:["Rahasianya: FPB × KPK selalu sama dengan hasil kali kedua bilangan.","KPK: 96 : 4 = 24.","Contohnya 8 dan 12: hasil kalinya 96, FPB-nya 4, KPK-nya 24."]},
+{id:"x071",t:"kpk",s:"OM16",tr:"omnas",q:"Papan 120 cm × 90 cm akan dipotong menjadi persegi-persegi yang sama besar tanpa sisa. Sisi persegi terbesar yang bisa dibuat adalah ...",o:["30 cm","10 cm","15 cm","60 cm"],st:["Sisi persegi harus bisa membagi habis 120 dan 90. Yang terbesar adalah FPB-nya.","120 : 30 = 4 dan 90 : 30 = 3.","Tidak ada yang lebih besar dari 30 yang membagi habis keduanya. Jadi 30 cm."]},
+// Logika
+{id:"x072",t:"logika",s:"OM16",tr:"omnas",q:"Semua kucing di Desa Melati berekor panjang. Mimi adalah kucing dari Desa Melati.\nKesimpulan yang PASTI benar adalah ...",o:["Mimi berekor panjang","Semua hewan berekor panjang adalah kucing","Mimi berwarna putih","Kucing di desa lain berekor pendek"],st:["Kata kuncinya SEMUA: tidak ada kucing di Desa Melati yang ekornya pendek.","Mimi termasuk kucing Desa Melati.","Jadi Mimi pasti berekor panjang. Pilihan lain tidak pernah disebutkan."]},
+{id:"x073",t:"logika",s:"OM16",tr:"omnas",q:"Satu dari tiga anak memecahkan vas.\nAni: \"Budi yang memecahkan.\"\nBudi: \"Bukan aku.\"\nCici: \"Bukan aku.\"\nHanya SATU anak yang berkata jujur. Siapa yang memecahkan vas?",o:["Cici","Budi","Ani","Tidak bisa diketahui"],st:["Coba kalau Ani pelakunya: Budi jujur dan Cici jujur. Dua yang jujur, salah.","Coba kalau Budi pelakunya: Ani jujur dan Cici jujur. Dua yang jujur, salah.","Coba kalau Cici pelakunya: hanya Budi yang jujur. Cocok! Jadi Cici."]},
+{id:"x074",t:"logika",s:"OM16",tr:"omnas",q:"Ada 8 koin yang kelihatannya sama, tetapi satu koin palsu lebih ringan. Dengan timbangan dua lengan, paling sedikit berapa kali menimbang supaya koin palsu PASTI ditemukan?",o:["2","1","3","4"],st:["Bagi koin menjadi 3, 3, dan 2. Timbang 3 koin lawan 3 koin.","Kalau satu sisi naik, koin palsu ada di 3 koin itu. Timbang 1 lawan 1: yang naik palsu, kalau seimbang berarti yang tidak ditimbang.","Kalau tadi seimbang, koin palsu ada di 2 koin sisanya. Timbang 1 lawan 1. Jadi cukup 2 kali."]},
+{id:"x075",t:"logika",s:"OM16",tr:"omnas",q:"Jika hujan turun, halaman sekolah pasti basah. Pagi ini halaman sekolah TIDAK basah.\nKesimpulannya ...",o:["pagi ini tidak hujan","pagi ini hujan","halaman akan basah besok","pagi ini sangat panas"],st:["Kalau hujan, halaman pasti basah.","Halamannya tidak basah, jadi tidak mungkin tadi hujan.","Panas atau tidak, kita tidak tahu. Yang pasti: tidak hujan."]},
+{id:"x076",t:"logika",s:"OM16",tr:"omnas",q:"Lima anak lomba lari. Ani finis sebelum Budi. Caca finis sesudah Budi. Dodi finis sebelum Ani. Eka finis paling akhir.\nSiapa juara 2?",o:["Ani","Dodi","Budi","Caca"],st:["Ani sebelum Budi, dan Caca sesudah Budi. Urutannya Ani, Budi, Caca.","Dodi sebelum Ani, jadi Dodi paling depan. Eka paling belakang.","Dodi → Ani → Budi → Caca → Eka. Juara 2 adalah Ani."]},
+{id:"x077",t:"logika",s:"OM16",tr:"omnas",q:"Empat tahun yang lalu jumlah umur tiga bersaudara adalah 18 tahun. Jumlah umur mereka sekarang ...",o:["30 tahun","22 tahun","26 tahun","34 tahun"],st:["Setiap anak bertambah 4 tahun, bukan hanya satu anak.","Tiga anak bertambah: 3 × 4 = 12 tahun.","18 + 12 = 30 tahun."]},
+// Sudut
+{id:"x078",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Dua sudut membentuk garis lurus. Salah satunya 65°. Besar sudut yang lain adalah ...",o:["115°","25°","125°","295°"],st:["Garis lurus besarnya 180°.","180 − 65 = 115. Jadi 115°."]},
+{id:"x079",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Sudut siku-siku dibagi menjadi dua sudut. Salah satunya 35°. Yang lain besarnya ...",o:["55°","145°","65°","45°"],st:["Sudut siku-siku = 90°, seperti pojok buku.","90 − 35 = 55. Jadi 55°."]},
+{id:"x080",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Sudut terkecil antara jarum jam dan jarum menit pada pukul 05.00 adalah ...",o:["150°","120°","180°","210°"],st:["Jarak antara dua angka di jam: 360 : 12 = 30 derajat.","Dari angka 12 ke angka 5 ada 5 jarak.","5 × 30 = 150. Jadi 150°."],v:{k:"clock",h:5,m:0}},
+{id:"x081",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Sudut yang besarnya 150° termasuk sudut ...",o:["tumpul","lancip","siku-siku","lurus"],st:["Lancip: kurang dari 90°. Siku-siku: tepat 90°. Lurus: tepat 180°.","150° lebih dari 90° tetapi kurang dari 180°. Namanya sudut tumpul."]},
+{id:"x082",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Sebuah segitiga siku-siku punya sudut lancip 28°. Sudut lancip yang satu lagi besarnya ...",o:["62°","152°","72°","90°"],st:["Jumlah sudut segitiga selalu 180°. Satu sudutnya sudah 90°.","Sisa untuk dua sudut lancip: 180 − 90 = 90.","90 − 28 = 62. Jadi 62°."]},
+{id:"x083",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Segitiga sama kaki mempunyai sudut puncak 40°. Besar setiap sudut alasnya adalah ...",o:["70°","140°","40°","80°"],st:["Jumlah sudut segitiga 180°. Kurangi sudut puncak: 180 − 40 = 140.","Dua sudut alas sama besar: 140 : 2 = 70. Jadi 70°."]},
+{id:"x084",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Tiga sudut sebuah segi empat besarnya 80°, 95°, dan 110°. Sudut keempat besarnya ...",o:["75°","85°","95°","65°"],st:["Jumlah sudut segi empat selalu 360°.","80 + 95 + 110 = 285.","360 − 285 = 75. Jadi 75°."]},
+{id:"x085",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Rudi menghadap utara, lalu berputar 270° searah jarum jam. Sekarang Rudi menghadap ...",o:["barat","timur","selatan","utara"],st:["Setiap seperempat putaran = 90°.","270 : 90 = 3. Jadi 3 kali seperempat putaran.","Utara → timur → selatan → barat."]},
+{id:"x086",t:"geo",kk:"sudut",s:"OM16",tr:"omnas",q:"Sudut terkecil antara jarum jam dan jarum menit pada pukul 03.30 adalah ...",o:["75°","90°","60°","105°"],st:["Jarum menit di angka 6. Dari angka 12: 6 × 30 = 180 derajat.","Jarum jam di tengah-tengah angka 3 dan 4. Dari angka 12: 90 + 15 = 105 derajat.","180 − 105 = 75. Jadi 75°."],v:{k:"clock",h:3,m:30}},
+// Keliling & luas
+{id:"x087",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Luas persegi panjang dengan panjang 12 cm dan lebar 7 cm adalah ...",o:["84 cm²","38 cm²","19 cm²","72 cm²"],st:["Luas persegi panjang = panjang × lebar.","12 × 7 = 84. Jadi 84 cm². (38 cm itu kelilingnya.)"],v:{k:"rect",w:12,h:7}},
+{id:"x088",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Keliling sebuah persegi panjang 34 cm dan lebarnya 6 cm. Luasnya adalah ...",o:["66 cm²","168 cm²","60 cm²","204 cm²"],st:["Panjang ditambah lebar = setengah keliling: 34 : 2 = 17.","Panjang: 17 − 6 = 11 cm.","Luas: 11 × 6 = 66 cm²."]},
+{id:"x089",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Sebuah kertas persegi bersisi 10 cm. Salah satu pojoknya digunting berbentuk persegi bersisi 4 cm.\nLuas kertas yang tersisa adalah ...",o:["84 cm²","60 cm²","96 cm²","116 cm²"],st:["Luas kertas semula: 10 × 10 = 100.","Luas yang digunting: 4 × 4 = 16.","Sisa: 100 − 16 = 84 cm²."]},
+{id:"x090",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Sebuah kertas persegi bersisi 10 cm. Salah satu pojoknya digunting berbentuk persegi bersisi 4 cm.\nKeliling kertas yang tersisa adalah ...",o:["40 cm","32 cm","48 cm","36 cm"],st:["Di pojok itu hilang dua garis 4 cm, tetapi muncul dua garis baru 4 cm. Jadi kelilingnya tetap.","Keliling semula: 4 × 10 = 40 cm. Kertas yang tersisa juga 40 cm."]},
+{id:"x091",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Taman berukuran 20 m × 15 m dikelilingi jalan di bagian luarnya. Lebar jalan 1 m. Luas jalan itu adalah ...",o:["74 m²","70 m²","35 m²","36 m²"],st:["Jalan menambah 1 m di setiap sisi, jadi ukuran luarnya 22 m dan 17 m.","Luas taman dan jalan: 22 × 17 = 374.","Luas taman: 20 × 15 = 300.","Luas jalan: 374 − 300 = 74 m²."]},
+{id:"x092",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Segitiga siku-siku mempunyai sisi 6 cm, 8 cm, dan 10 cm (sisi miring). Luasnya adalah ...",o:["24 cm²","48 cm²","40 cm²","30 cm²"],st:["Alas dan tingginya adalah dua sisi yang membentuk siku-siku: 6 dan 8.","6 × 8 = 48.","Segitiga itu setengahnya: 48 : 2 = 24 cm²."]},
+{id:"x093",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Dua persegi bersisi 5 cm ditempelkan sehingga menjadi satu persegi panjang. Keliling persegi panjang itu ...",o:["30 cm","40 cm","20 cm","50 cm"],st:["Panjangnya menjadi 5 + 5 = 10 cm. Lebarnya tetap 5 cm.","Panjang ditambah lebar: 10 + 5 = 15.","Keliling: 2 × 15 = 30 cm. (Bukan 40, karena sisi yang menempel tidak ikut dihitung.)"],v:{k:"rect",w:10,h:5}},
+{id:"x094",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Panjang sisi sebuah persegi dijadikan 2 kali semula. Luasnya menjadi ... kali semula.",o:["4","2","8","3"],st:["Coba dengan contoh: sisi 3 cm. Luasnya 3 × 3 = 9.","Sisi menjadi 6 cm. Luasnya 6 × 6 = 36.","36 : 9 = 4. Jadi 4 kali semula."]},
+{id:"x095",t:"geo",kk:"luas",s:"OM16",tr:"omnas",q:"Lantai berukuran 4 m × 3 m akan dipasangi ubin persegi bersisi 50 cm. Banyak ubin yang dibutuhkan ...",o:["48","24","12","60"],st:["4 m = 400 cm. Sepanjang sisi itu muat 400 : 50 = 8 ubin.","3 m = 300 cm. Muat 300 : 50 = 6 ubin.","8 × 6 = 48 ubin."]},
+// Kombinatorik sederhana
+{id:"x096",t:"komb",s:"OM16",tr:"omnas",q:"Dika punya 4 baju dan 3 celana. Berapa pasangan baju dan celana yang bisa ia pakai?",o:["12","7","8","16"],st:["Setiap baju bisa dipasangkan dengan 3 celana.","4 × 3 = 12 pasangan."]},
+{id:"x097",t:"komb",s:"OM16",tr:"omnas",q:"Dari angka 2, 5, 7, 8 dibuat bilangan 2 angka. Angka boleh dipakai berulang. Ada berapa bilangan?",o:["16","12","8","6"],st:["Puluhan: 4 pilihan.","Satuan: tetap 4 pilihan, karena boleh berulang (misalnya 22).","4 × 4 = 16 bilangan."]},
+{id:"x098",t:"komb",s:"OM16",tr:"omnas",q:"Dari angka 3, 4, 9 dibuat bilangan 3 angka tanpa angka yang berulang. Ada berapa bilangan?",o:["6","9","3","27"],st:["Ratusan: 3 pilihan. Puluhan: tinggal 2 pilihan. Satuan: tinggal 1 pilihan.","3 × 2 × 1 = 6 bilangan.","Daftarnya: 349, 394, 439, 493, 934, 943."]},
+{id:"x099",t:"komb",s:"OM16",tr:"omnas",q:"Enam tim bermain futsal. Setiap tim bertanding satu kali melawan setiap tim lain. Berapa pertandingan seluruhnya?",o:["15","30","12","36"],st:["Setiap tim melawan 5 tim lain: 6 × 5 = 30.","A lawan B sama dengan B lawan A, jadi terhitung dua kali.","30 : 2 = 15 pertandingan."]},
+{id:"x100",t:"komb",s:"OM16",tr:"omnas",q:"Paket makan siang terdiri dari 1 makanan, 1 minuman, dan 1 buah. Pilihannya ada 3 makanan, 2 minuman, dan 2 buah. Ada berapa paket berbeda?",o:["12","7","6","10"],st:["Makanan dan minuman: 3 × 2 = 6 pasangan.","Setiap pasangan bisa ditambah 2 pilihan buah: 6 × 2 = 12 paket."]},
+{id:"x101",t:"komb",s:"OM16",tr:"omnas",q:"Ada 4 rasa es krim: cokelat, vanila, stroberi, mangga. Kamu memilih 2 rasa yang berbeda. Ada berapa pilihan?",o:["6","12","8","4"],st:["Cokelat bisa berpasangan dengan 3 rasa lain.","Vanila dengan 2 rasa yang belum ditulis, stroberi dengan 1 rasa.","3 + 2 + 1 = 6 pilihan."]},
+{id:"x102",t:"komb",s:"OM16",tr:"omnas",q:"Sebuah koin dilempar 3 kali. Setiap lemparan hasilnya angka (A) atau gambar (G). Ada berapa kemungkinan urutan hasil, misalnya A-A-G?",o:["8","6","3","9"],st:["Setiap lemparan punya 2 kemungkinan.","Dua lemparan: 2 × 2 = 4.","Tiga lemparan: 4 × 2 = 8 kemungkinan."]},
+{id:"x103",t:"komb",s:"OM16",tr:"omnas",q:"Dari angka 1, 2, 3, 4 dibuat bilangan GENAP 2 angka tanpa angka yang berulang. Ada berapa bilangan?",o:["6","12","8","4"],st:["Bilangan genap satuannya 2 atau 4: 2 pilihan.","Puluhannya memakai angka yang tersisa: 3 pilihan.","2 × 3 = 6 bilangan: 12, 32, 42, 14, 24, 34."]}
+);
 // ================= Urutan materi (unit) dan pelajaran lengkap =================
 // Unit 0 = materi kelas 1 sampai kelas 4 semester 1. Setiap latihan menambah satu unit berikutnya.
 const UNITS = [
@@ -611,6 +681,15 @@ const UNIT_OF = {};
  [5,"g05 b10 s212 s213 s214"],[6,"s108 s215 s216 s306 s307"],[7,"s201 s202 s203 s304"],[8,"s301 s302 s303 s314"],[9,"s209 s210 s211 s310 d04"],[10,"s313"],[11,"s217 s312 s309"]]
  .forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u));
 [[4,"x008"],[5,"x010"],[6,"x009"],[9,"x013"]].forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u)); // pembaruan 21 Des 2026
+[[1,"x087 x088 x089 x090 x091 x092 x093 x094 x095"],[2,"x078 x079 x080 x081 x082 x083 x084 x085 x086"],[3,"x047 x048 x049 x050 x054 x056"],[6,"x096 x097 x098 x099 x100 x101 x102 x103"]].forEach(([u,ids])=>ids.split(' ').forEach(id=>UNIT_OF[id]=u)); // pembaruan 22 Des 2026
+// ---------- Kisi-kisi Final Provinsi OMNAS-16 Matematika Level 2: materi dan jatah soal per 25 soal ----------
+const KISI={des:["Pecahan & desimal",4],arit:["Aritmatika sederhana",5],kpk:["FPB & KPK",3],logika:["Logika matematika",4],sudut:["Bentuk sudut",3],luas:["Keliling & luas bangun datar",3],komb:["Kombinatorik sederhana",3]};
+const kisiOf=(()=>{const L=s=>new Set(s.split(' '));
+  const sudut=L('g03 g04 g07 o11 s112'),arit=L('n08 n10 n11 x003 u06 u10 o19'),logika=L('c03 c04 c11 c14 c08'),out=L('g05 o16');
+  const more=L('s105 s219 s104 s111 s101 s112 s108 s215 s307 x009 x022 x023 x044'); // soal jalur lain yang cocok dengan kisi-kisi
+  return q=>{if(q.tr&&q.tr!=='omnas'&&!more.has(q.id))return null;if(q.kk)return q.kk;if(out.has(q.id)||q.p)return null;
+    if(sudut.has(q.id))return 'sudut';if(arit.has(q.id))return 'arit';if(logika.has(q.id))return 'logika';if(q.id==='c10')return 'komb';
+    return {frac:'des',hit:'arit',cerita:'arit',kpk:'kpk',logika:'logika',pola:'logika',geo:'luas',komb:'komb'}[q.t]||null}})();
 // Pelajaran lengkap: konsep, gambar, contoh yang dikerjakan, tips.
 const LESSONS = {
 1:{intro:"Keliling adalah panjang pinggiran sebuah bangun, seperti pagar yang mengelilingi kebun. Luas adalah banyaknya kotak satuan yang menutupi bagian dalamnya, seperti ubin di lantai.",
@@ -870,13 +949,13 @@ Object.assign(PIC,{
   const W=Math.max(w,150);return svgW(W,90,o+T(W/2,86,a+' − '+b+' = '+(a-b),{s:15}),Math.min(480,W*1.15))},
  array(r,c){const k=PICOBJ,s=Math.min(28,300/c,200/r);let o=`<rect x="34" y="2" width="${c*s+8}" height="${r*s+8}" rx="10" fill="${PAL[6]}" fill-opacity=".15" stroke="${PAL[6]}" stroke-width="2"/>`,n=0;
   for(let y=0;y<r;y++){o+=T(28,6+y*s+s/2+5,c,{a:'end',s:Math.min(14,s*.7),f:PAL[y%2?1:0]});for(let x=0;x<c;x++)o+=pop(n++/3,ICO(k,38+x*s+s/2,6+y*s+s/2,s*.42,y))}
-  const H=r*s+12;return svgW(42+c*s+10,H+24,o+T(38+c*s/2,H+16,r+' baris, tiap baris '+c+' → '+r+' × '+c+' = '+(r*c),{s:13}),Math.min(420,(52+c*s)*1.3))},
+  const H=r*s+12;const w0=52+c*s,W=Math.max(w0,250),dx=Math.max(0,W/2-38-c*s/2);return svgW(W+(dx?0:10),H+24,`<g transform="translate(${dx},0)">${o}</g>`+T(38+c*s/2+dx,H+16,r+' baris, tiap baris '+c+' → '+r+' × '+c+' = '+(r*c),{s:13}),Math.min(420,W*1.3))},
  groups(a,b,c,unit){const k=PICOBJ,n=Math.min(a,10),bw=58,g=8,W0=n*(bw+g),W=Math.max(W0,260),x0=(W-W0)/2;let o='';
   for(let i=0;i<n;i++){const x=x0+i*(bw+g);o+=pop(i*2,`<path d="M${x+6},16h${bw-12}l6,38h${-bw}z" fill="${PAL[i%2?1:0]}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/><path d="M${x+bw/2-9},16q0,-12 9,-12q9,0 9,12" fill="none" stroke="${INK}" stroke-width="2"/>${ICO(k,x+bw/2,26,6)}${T(x+bw/2,48,short(b),{f:'#fff',s:short(b).length>5?11:14})}`)}
   o+=T(W/2,74,a+' kantong, tiap kantong '+short(b)+' → '+a+' × '+short(b)+' = '+short(c)+(unit||''),{s:13});return svgW(W,80,o,Math.min(440,W*1.2))},
- share(a,b,c){const k=PICOBJ,n=b,small=c<=12&&n*c<=60,cols=Math.min(c,3),rr=Math.ceil(c/cols),bw=Math.max(60,cols*18+18),W=n*(bw+8);
+ share(a,b,c){const k=PICOBJ,n=b,small=c<=12&&n*c<=60,cols=Math.min(c,3),rr=Math.ceil(c/cols),bw=Math.max(60,cols*18+18),W0=n*(bw+8),W=Math.max(W0,240),x0=(W-W0)/2;
   let o=T(W/2,14,short(a)+' dibagi rata ke '+n+' anak',{s:16});
-  for(let i=0;i<n;i++){const x=i*(bw+8),cx=x+bw/2;o+=KID(cx,36,i);
+  for(let i=0;i<n;i++){const x=x0+i*(bw+8),cx=x+bw/2;o+=KID(cx,36,i);
    if(small){const s=18,ph=rr*s+12;o+=`<ellipse cx="${cx}" cy="${52+ph/2+2}" rx="${bw/2}" ry="${ph/2+4}" fill="#fff" stroke="#9aa3c7" stroke-width="2"/>`;
     for(let j=0;j<c;j++)o+=pop(i*c+j,ICO(k,cx-(cols-1)*s/2+(j%cols)*s,58+s/2+Math.floor(j/cols)*s,s*.45,i))}
    else o+=`<ellipse cx="${cx}" cy="${72}" rx="${bw/2}" ry="18" fill="#fff" stroke="#9aa3c7" stroke-width="2"/>${ICO(k,cx-14,72,8,i)}${T(cx+8,77,short(c),{s:13,f:INK})}`}
@@ -1060,12 +1139,12 @@ sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}ca
 // ---------- tracks ----------
 const TRACKS={
   umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:15,boss:5,bossSize:25,read:2,mins:()=>60},
-  omnas:{name:'OMNAS-16',sub:'Matematika Level 2 (kelas 3–4) · 25 soal, 60 menit (08.00–09.00)',size:25,boss:3,bossSize:25,read:3,mins:()=>60},
+  omnas:{name:'OMNAS-16',sub:'Final Provinsi Level 2 (kelas 3–4) · sesuai kisi-kisi resmi · 25 soal, 60 menit',size:25,boss:3,bossSize:25,read:0,mins:()=>60},
   iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:20,boss:3,bossSize:25,read:3,mins:()=>60,score:[5,1]},
   osn:{name:'OSN SD',sub:'Matematika OSN SD · Latihan Bos seperti OSN-K: 30 soal, 60 menit, skor +4 / −1 / 0',size:20,boss:3,bossSize:30,read:2,mins:()=>60,score:[4,1]}
 };
 const unitOf=q=>UNIT_OF[q.id]||0;
-const rawPool=tr=>Q.filter(q=>!q.tr||q.tr===tr);
+const rawPool=tr=>tr==='omnas'?Q.filter(kisiOf):Q.filter(q=>!q.tr||q.tr===tr); // OMNAS: hanya materi kisi-kisi Final Provinsi
 const availUnits=tr=>[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b);
 function ladder(tr){ // one new unit per Latihan finished with nilai >= 60
   const done=store.attempts.filter(a=>trackOf(a)===tr&&a.level).sort((x,y)=>x.at-y.at);
@@ -1083,7 +1162,7 @@ const IOBST=['','🥉 Rising Star','🥈 Preliminary','🥇 Challenge'];
 function iobStage(){let s=1,run=0;for(const a of store.attempts.filter(a=>trackOf(a)==='iob'&&a.level).sort((x,y)=>x.at-y.at)){
   if(pctOf(a)>=70){if(++run>=2&&s<3){s++;run=0}}else run=0}return {stage:s,run}}
 const ibOf=q=>q.ib||1;
-const pool=tr=>{const L=ladder(tr),on=new Set(L.on),ib=tr==='iob'?iobStage().stage:9;return rawPool(tr).filter(q=>on.has(unitOf(q))&&!(unitOf(q)===0&&q.lv>1&&L.count<(q.lv===2?4:8))&&!(q.tr==='iob'&&ibOf(q)>ib))};
+const pool=tr=>{const L=ladder(tr),on=new Set(L.on),ib=tr==='iob'?iobStage().stage:9;return rawPool(tr).filter(q=>on.has(unitOf(q))&&!(tr!=='omnas'&&unitOf(q)===0&&q.lv>1&&L.count<(q.lv===2?4:8))&&!(q.tr==='iob'&&ibOf(q)>ib))};
 const iobLine=()=>{const {stage,run}=iobStage();return `Tahap IOB ${stage} dari 3: ${IOBST[stage]}`+(stage<3?` · ${run?'1 latihan lagi':'2 latihan berturut-turut'} bernilai 70+ untuk naik ke ${IOBST[stage+1]}`:' (tahap tersulit)')};
 const own=(q,tr)=>q.tr===tr;
 
@@ -1108,6 +1187,23 @@ function passageQs(P,h,k,tr){
   const out=[];for(const p of ps){if(out.length>=k)break;out.push(...shuffle(P.filter(q=>q.p===p)).slice(0,k-out.length))}
   return out;
 }
+// Skor tiap materi kisi-kisi OMNAS dari 20 jawaban terakhir
+function kisiStats(atts){const st={};for(const k in KISI)st[k]={n:0,recent:[]};
+  for(const a of [...(atts||store.attempts)].sort((x,y)=>x.at-y.at))for(const {q:id,ok} of a.items){const q=byId[id],k=q&&kisiOf(q);if(!k)continue;const s=st[k];s.n++;s.recent.push(ok);if(s.recent.length>20)s.recent.shift()}
+  for(const k in st){const s=st[k];s.pct=s.recent.length?Math.round(100*s.recent.reduce((a,b)=>a+b,0)/s.recent.length):null}
+  return st}
+// Jatah soal per materi: ikut KISI, lalu 1–2 materi terlemah dapat tambahan dari materi yang paling dikuasai
+function kisiQuota(P,size){const st=kisiStats(),have={};for(const q of P){const k=kisiOf(q);if(k)have[k]=(have[k]||0)+1}
+  const ks=Object.keys(KISI).filter(k=>have[k]),tot=ks.reduce((s,k)=>s+KISI[k][1],0),m={};let left=size;
+  for(const k of ks){m[k]=Math.floor(size*KISI[k][1]/tot);left-=m[k]}
+  for(const k of ks.slice().sort((a,b)=>KISI[b][1]-KISI[a][1])){if(left<=0)break;m[k]++;left--}
+  const base={...m},seen=ks.filter(k=>st[k].n>=3),weak=seen.filter(k=>st[k].pct<70).sort((a,b)=>st[a].pct-st[b].pct).slice(0,2);
+  for(const w of weak)for(let i=0;i<2;i++){const d=ks.filter(k=>!weak.includes(k)&&m[k]>1&&m[k]>=base[k]).sort((a,b)=>(m[b]-m[a])||((st[b].pct||0)-(st[a].pct||0)))[0];if(d){m[d]--;m[w]++}}
+  for(const k of ks)while(m[k]>have[k]){const d=ks.filter(x=>m[x]<have[x]).sort((a,b)=>(have[b]-m[b])-(have[a]-m[a]))[0];m[k]--;if(!d)break;m[d]++} // materi yang soalnya belum cukup
+  return m}
+const kisiTable=()=>{const st=kisiStats();return `<p style="margin:14px 0 4px"><b>Kisi-kisi Final Provinsi OMNAS-16 (Level 2)</b></p>
+   <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.keys(KISI).map(k=>`<tr><td>${esc(KISI[k][0])}</td><td class="r">${st[k].n?`<b style="color:var(--${st[k].pct<70?'bad':'ok'})">${st[k].pct}%</b> dari ${st[k].recent.length} soal`:'belum ada'}</td></tr>`).join('')}</table>
+   <p class="muted">Dihitung dari 20 jawaban terakhir di tiap materi. Pulau OMNAS-16 hanya berisi materi ini, dan materi yang lemah otomatis lebih sering muncul.</p>`};
 function buildLevel(tr,n){
   const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n);
   const size=boss?T.bossSize:T.size,readK=T.read,nonRead=size-readK;
@@ -1121,7 +1217,7 @@ function buildLevel(tr,n){
   if(n===1&&!store.attempts.some(a=>a.items.length)){
     const per=Math.max(1,Math.floor(nonRead/topics.length));shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
   }else{
-    const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||t==='data')).sort((a,b)=>st[a].pct-st[b].pct);
+    const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||(t==='data'&&readK))).sort((a,b)=>st[a].pct-st[b].pct);
     // weak topics are practised inside the normal latihan (parent: no extra sessions), up to 4 at a time, ~60% of the questions
     focus=ranked.filter(t=>st[t].level==='weak').slice(0,4);
     if(!focus.length)focus=ranked.filter(t=>st[t].level!=='good').slice(0,2);
@@ -1131,6 +1227,11 @@ function buildLevel(tr,n){
     const nu=ladder(tr).fresh;if(nu)take(P.filter(q=>unitOf(q)===nu),Math.round(nonRead*0.3));
     take(P.filter(wrong),Math.round(nonRead*0.2));
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*(tr==='osn'?0.5:0.3)));
+  }
+  if(tr==='omnas'){ // susunan soal mengikuti kisi-kisi; materi yang baru dibuka ikut lebih dulu
+    chosen.clear();const m=kisiQuota(P,size),nu=ladder(tr).fresh,w=q=>weight(q)*(focus.includes(q.t)?1.5:1)*(nu&&unitOf(q)===nu?3:1);
+    for(const k in m)P.filter(q=>kisiOf(q)===k).map(q=>[w(q),q.id]).sort((a,b)=>b[0]-a[0]).slice(0,m[k]).forEach(x=>chosen.add(x[1]));
+    return {focus,list:shuffle([...chosen].map(id=>byId[id]))};
   }
   let i=0;while(chosen.size<nonRead&&i<400){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
   const rk=focus.includes('data')?readK+1:readK;const list=shuffle([...chosen].slice(0,size-rk).map(id=>byId[id])).concat(passageQs(P,h,rk,tr));
@@ -1383,11 +1484,12 @@ function home(){pageMusic();
   ${store.attempts.some(a=>a.level)?`<details class="fold"><summary>${STAR(true)}<span>Riwayat latihan</span></summary><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${a.syn?'dipulihkan':d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.length?c+'/'+a.items.length:'nilai '+pctOf(a)}</td></tr>`}).join('')}</table>
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></details>`:''}
-  <details class="parent"><summary>Untuk orang tua: lihat & kirim progres</summary>
+  <details class="parent"><summary>Untuk orang tua: progres & kisi-kisi</summary>
    <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol biru di perangkat anak, pilih nomor Ibu di aplikasi Pesan (iMessage), lalu kirim. Buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
    <div class="row"><a class="btn wa sms" id="sms" href="sms:?&amp;body=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}">Kirim progres lewat Pesan (iMessage)</a></div>
    <div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}" target="_blank" rel="noopener">Kirim progres lewat WhatsApp</a></div>
    <div class="row"><button class="btn ghost" id="cl">Salin link laporan</button></div>
+   ${kisiTable()}
    <p style="margin-top:16px"><b>Lihat progres anak di perangkat ini:</b> tempel link atau kode yang dikirim.</p>
    <textarea id="lin" rows="3" placeholder="Tempel link atau kode di sini" aria-label="Link atau kode laporan"></textarea>
    <div class="row"><button class="btn ghost" id="lv">Lihat laporan</button>${(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})()?'<button class="btn ghost" id="lr">Laporan terakhir</button>':''}</div><p class="muted" id="lmsg"></p>

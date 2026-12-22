@@ -38,6 +38,13 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
   `d` (1 Dasar kelas 3, 2 Menengah kelas 4–5, 3 Mahir kelas 5–6). Soal sinonim/antonim
   OMNAS pakai `t:"syn",tr:"omnas",lv:2`.
 
+- **Jalur OMNAS (Final Provinsi OMNAS-16, Level 2):** hanya memakai soal yang masuk kisi-kisi resmi.
+  Daftar materi dan jatah soalnya ada di `KISI`, dan `kisiOf(q)` menentukan materi tiap soal (ada di kedua
+  `index.html`). Soal baru `tr:"omnas"` sebaiknya diberi `kk`: Inggris `time`, `gram`, `place`, `syn`, `dlg`,
+  `text`, `tense`, `proc`; Matematika `des`, `arit`, `kpk`, `logika`, `sudut`, `luas`, `komb`. Teks bacaan baru
+  untuk OMNAS didaftarkan di `pas` dalam `kisiOf` (`text` atau `proc`). Gaya soal Inggris Level 2: modal
+  (can't have, should have), relative pronoun, sinonim/antonim kata sulit, artikel dan preposisi, dialog.
+
 ## Cek sebelum merge
 
 Buka kedua halaman di Chromium (Playwright): tidak ada error, `Q.length` bertambah,
@@ -78,6 +85,8 @@ Anak harus melihat sesuatu yang baru setiap minggu. Selain soal, setiap pembarua
 Aturan: hanya tambah di akhir dan jangan ubah atau hapus `id` lama, karena barang, langkah taman,
 dan stiker yang sudah didapat disimpan dengan `id`. Gambar harus orisinal (bukan dari game,
 kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
+| 2026-12-22 | Inggris OMNAS | Naskah Penyisihan Provinsi OMNAS-15 Level 1–4 dan kisi-kisi Final Provinsi OMNAS-16, dari orang tua | x043–x178 |
+| 2026-12-22 | Matematika OMNAS | Kisi-kisi Final Provinsi OMNAS-16 Level 2, dari orang tua | x047–x103 |
 
 ## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
 
