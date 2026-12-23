@@ -44,6 +44,16 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
   `text`, `tense`, `proc`; Matematika `des`, `arit`, `kpk`, `logika`, `sudut`, `luas`, `komb`. Teks bacaan baru
   untuk OMNAS didaftarkan di `pas` dalam `kisiOf` (`text` atau `proc`). Gaya soal Inggris Level 2: modal
   (can't have, should have), relative pronoun, sinonim/antonim kata sulit, artikel dan preposisi, dialog.
+- **Susunan latihan OMNAS Inggris Level 2** meniru naskah Provinsi OMNAS-15 (`buildPaper`): 25 pilihan ganda
+  menurut `SLOTS`, lalu 5 teks isian yang jawabannya diketik. Selalu setingkat lomba, tidak ada naik/turun tingkat.
+  Soal pilihan ganda baru wajib `d:3` dan `sl`: `desc` tebak dari deskripsi, `syn` sinonim/antonim, `func` fungsi kata,
+  `rel` relative pronoun, `adv` inversi/subjunctive/phrasal verb, `mod` modal, `art` artikel/preposisi/kata sambung,
+  `tp` waktu/tempat, `tense`, `dlg` dialog.
+- **Teks isian baru:** `ES("es14",1,"Judul",`teks dengan (1) ___`,[["jawaban","alternatif|alternatif","penjelasan"],…])`.
+  Angka kedua = jenis teks: 1 pronoun, 2 bentuk kata, 3 modal, 4 artikel/preposisi/kata sambung, 5 tense. Teks sekitar
+  6–8 isian. Tulis **semua** jawaban lain yang juga benar, dan buat kalimatnya jelas supaya jawabannya tidak meragukan.
+- **Naskah asli** (`pp1`–`pp25`, `pe1-1`–`pe5-5`) terkunci di `inggris/paket.js` karena hak cipta. Jangan menulis isinya
+  atau kodenya di repo ini, dan jangan mengubah urutan atau `id`-nya.
 
 ## Cek sebelum merge
 
@@ -86,6 +96,7 @@ Aturan: hanya tambah di akhir dan jangan ubah atau hapus `id` lama, karena baran
 dan stiker yang sudah didapat disimpan dengan `id`. Gambar harus orisinal (bukan dari game,
 kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
 | 2026-12-22 | Inggris OMNAS | Naskah Penyisihan Provinsi OMNAS-15 Level 1–4 dan kisi-kisi Final Provinsi OMNAS-16, dari orang tua | x043–x178 |
+| 2026-12-23 | Inggris OMNAS | Susunan naskah Penyisihan Provinsi OMNAS-15 Level 2, dari orang tua | x179–x221, teks isian es11–es53 |
 | 2026-12-22 | Matematika OMNAS | Kisi-kisi Final Provinsi OMNAS-16 Level 2, dari orang tua | x047–x103 |
 
 ## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
