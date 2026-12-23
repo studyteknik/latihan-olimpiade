@@ -193,6 +193,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* battle header */
 .battle{display:flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:12px}
 .battle svg.mnst{width:60px;height:60px;flex:none}
+svg.mnst.bossy{filter:drop-shadow(0 0 5px rgba(255,59,59,.85))}.battle.bossb{background:linear-gradient(90deg,#3b1d5e,#7a1f4a);border-color:#ff5d73;color:#fff}.battle.bossb .who span{color:#ffd6e0}
 .battle .who{flex:1}
 .battle .who b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
 .battle .who span{font-size:13px;color:var(--soft);font-weight:700}
@@ -820,6 +821,10 @@ const MON=(t,mood,boss)=>{const ks=Object.keys(TOPICS),i=Math.max(0,ks.indexOf(t
  const mouth=mood==='happy'?'<path d="M32 53q8 8 16 0" fill="#8a1d2c" stroke-width="2.5"/>':boss?'<path d="M30 54l4-4 3 4 3-4 3 4 3-4 4 4" fill="none" stroke-width="2.5"/>':'<path d="M34 54q6 4 12 0" fill="none" stroke-width="3" stroke-linecap="round"/>';
  return `<svg class="mnst" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="20" ry="3" fill="rgba(0,0,0,.18)"/><g stroke="#1b2340" stroke-width="3" stroke-linejoin="round">${top}<g fill="${c}">${body}</g>${eye}${mouth}</g>
   <text x="40" y="68" text-anchor="middle" font-size="11" font-weight="800" font-family="Baloo 2,sans-serif" fill="#fff" stroke="none">${boss?'BOS':esc(MONSYM[t]||'')}</text></svg>`};
+// Bos edition: in a Bos latihan every topic monster becomes its own boss (crown, angry brows, red glow, name "Bos ...")
+const BMON=(t,mood)=>MON(t,mood).replace('class="mnst"','class="mnst bossy"').replace(/<\/svg>$/,
+  `<g stroke="#1b2340" stroke-width="2" stroke-linejoin="round"><path d="M26 14V3l7 5 7-7 7 7 7-5v11z" fill="#ffd84d"/><circle cx="40" cy="9" r="2.2" fill="#ef476f" stroke="none"/></g>${mood==='happy'?'':'<path d="M22 29l12 5M58 29l-12 5" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/>'}</svg>`);
+const bossName=t=>'Bos '+monName(t);
 const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
 const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#1b2340" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const PENCIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd84d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l1-5 4 4z" fill="#1b2340"/></svg>';
@@ -1146,9 +1151,14 @@ const TRACKS={
 const unitOf=q=>UNIT_OF[q.id]||0;
 const rawPool=tr=>tr==='omnas'?Q.filter(kisiOf):Q.filter(q=>!q.tr||q.tr===tr); // OMNAS: hanya materi kisi-kisi Final Provinsi
 const availUnits=tr=>[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b);
-function ladder(tr){ // one new unit per Latihan finished with nilai >= 60
+// Bos = ujian tingkat (sejak 23 Des 2026): soal lebih susah; nilai 70+ naik tingkat (materi baru ekstra, tahap IOB naik),
+// di bawah 50 kembali ke tingkat sebelumnya (satu materi terakhir ditutup lagi, tahap IOB turun).
+const BOSS_TEST_FROM=Date.UTC(2026,11,23),BOSS_UP=70,BOSS_DOWN=50;
+const bossTest=a=>a.mode==='boss'&&a.at>=BOSS_TEST_FROM;
+function ladder(tr){ // one new unit per Latihan finished with nilai >= 60; Bos: +2 at 70+, -1 below 50
   const done=store.attempts.filter(a=>trackOf(a)===tr&&a.level).sort((x,y)=>x.at-y.at);
-  const good=done.filter(a=>pctOf(a)>=60).length,av=availUnits(tr),on=av.slice(0,1+good);
+  let g=0;for(const a of done){const p=pctOf(a);g=bossTest(a)?(p>=BOSS_UP?g+2:p<BOSS_DOWN?Math.max(0,g-1):g):p>=60?g+1:g}
+  const good=g,av=availUnits(tr),on=av.slice(0,1+good);
   const seen=new Set();for(const a of done)for(const it of a.items){const q=byId[it.q];if(q)seen.add(unitOf(q))}
   const last=on[on.length-1],fresh=last>0&&!seen.has(last)?last:null;
   const held=done.length&&pctOf(done[done.length-1])<60&&on.length<av.length;
@@ -1160,6 +1170,7 @@ const trackOf=a=>a.track||'umum';
 // Tahap IOB: 1 Rising Star, 2 Preliminary, 3 Challenge. Naik satu tahap setelah 2 latihan IOB berturut-turut bernilai 70 ke atas (tidak pernah turun).
 const IOBST=['','🥉 Rising Star','🥈 Preliminary','🥇 Challenge'];
 function iobStage(){let s=1,run=0;for(const a of store.attempts.filter(a=>trackOf(a)==='iob'&&a.level).sort((x,y)=>x.at-y.at)){
+  if(bossTest(a)){const p=pctOf(a);run=0;if(p>=BOSS_UP&&s<3)s++;else if(p<BOSS_DOWN&&s>1)s--;continue}
   if(pctOf(a)>=70){if(++run>=2&&s<3){s++;run=0}}else run=0}return {stage:s,run}}
 const ibOf=q=>q.ib||1;
 const pool=tr=>{const L=ladder(tr),on=new Set(L.on),ib=tr==='iob'?iobStage().stage:9;return rawPool(tr).filter(q=>on.has(unitOf(q))&&!(tr!=='omnas'&&unitOf(q)===0&&q.lv>1&&L.count<(q.lv===2?4:8))&&!(q.tr==='iob'&&ibOf(q)>ib))};
@@ -1214,6 +1225,9 @@ function buildLevel(tr,n){
   const take=(list,k)=>{for(const q of list.filter(q=>!q.p&&!chosen.has(q.id)).sort((a,b)=>weight(b)-weight(a)).slice(0,k))chosen.add(q.id)};
   const topics=[...new Set(P.filter(q=>!q.p).map(q=>q.t))];
   let focus=[];
+  const L0=ladder(tr),ibs=tr==='iob'?iobStage().stage:9,hardQ=q=>(L0.next!=null&&unitOf(q)===L0.next)||(tr==='iob'&&q.tr==='iob'&&ibOf(q)===ibs+1)||q.lv>1;
+  if(boss){ // Bos: about a third harder questions, from the next unit, the next IOB stage, or higher-grade items
+    take(rawPool(tr).filter(q=>!q.p&&hardQ(q)&&(L0.on.includes(unitOf(q))||unitOf(q)===L0.next)),Math.round(nonRead*0.35))}
   if(n===1&&!store.attempts.some(a=>a.items.length)){
     const per=Math.max(1,Math.floor(nonRead/topics.length));shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
   }else{
@@ -1229,8 +1243,9 @@ function buildLevel(tr,n){
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*(tr==='osn'?0.5:0.3)));
   }
   if(tr==='omnas'){ // susunan soal mengikuti kisi-kisi; materi yang baru dibuka ikut lebih dulu
-    chosen.clear();const m=kisiQuota(P,size),nu=ladder(tr).fresh,w=q=>weight(q)*(focus.includes(q.t)?1.5:1)*(nu&&unitOf(q)===nu?3:1);
-    for(const k in m)P.filter(q=>kisiOf(q)===k).map(q=>[w(q),q.id]).sort((a,b)=>b[0]-a[0]).slice(0,m[k]).forEach(x=>chosen.add(x[1]));
+    chosen.clear();const m=kisiQuota(P,size),nu=ladder(tr).fresh,w=q=>weight(q)*(focus.includes(q.t)?1.5:1)*(nu&&unitOf(q)===nu?3:1)*(boss&&hardQ(q)?3:1);
+    const PP=boss?P.concat(rawPool(tr).filter(q=>L0.next!=null&&unitOf(q)===L0.next&&!P.includes(q))):P;
+    for(const k in m)PP.filter(q=>kisiOf(q)===k).map(q=>[w(q),q.id]).sort((a,b)=>b[0]-a[0]).slice(0,m[k]).forEach(x=>chosen.add(x[1]));
     return {focus,list:shuffle([...chosen].map(id=>byId[id]))};
   }
   let i=0;while(chosen.size<nonRead&&i<400){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
@@ -1250,12 +1265,12 @@ function intro(){pageMusic();
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Awas, Monster Bos! Kalahkan dengan ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Pembahasannya keluar di akhir.`:
+  const msg=boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
     first?`Petualangan dimulai! Di sini kamu akan ketemu banyak monster materi. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
    <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
-   <div class="introhero ${boss?'boss':''}">${boss?MON('',null,true):heroTs.map(t=>MON(t)).join('')}</div>
+   <div class="introhero ${boss?'boss':''}">${boss?(heroTs.length?heroTs:[...new Set(plan.list.map(q=>q.t))]).slice(0,4).map(t=>BMON(t)).join(''):heroTs.map(t=>MON(t)).join('')}</div>
    ${robi('normal',esc(msg))}
    ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
    ${tr==='iob'?`<p style="font-size:14px;margin:4px 0"><b>🏆 ${esc(iobLine())}</b></p>`:''}
@@ -1297,7 +1312,7 @@ function renderQ(){
    <div class="qhead"><span class="qnum">${S.event?'⚡ ':''}Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
-   <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}${q.lv>1?' · materi kelas '+(q.lv+3):''}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
+   <div class="battle ${justOk?'hit':''} ${S.exam?'bossb':''}">${S.exam?BMON(q.t):MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(S.exam?bossName(q.t):monName(q.t))}</b><span>${esc(TOPICS[q.t])}${q.lv>1?' · materi kelas '+(q.lv+3):''}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
    ${q.kenal?`<div class="kenal"><b>Kenalan dulu:</b> ${esc(q.kenal)}</div>`:''}
    ${q.p?passageHTML(q.p):''}
    <div class="qtext" style="margin-top:10px">${esc(q.q)}</div>${q.vq?viz(q.v):''}
@@ -1343,8 +1358,9 @@ function showResult(a,fresh,quiet){pageMusic();
     ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara pulau ini!':sr===2?'Bagus sekali! Monsternya kalah!':sr===1?'Lumayan! Kita latih lagi monster yang masih kuat, ya.':'Tidak apa-apa, pahlawan juga pernah kalah. Yuk coba lagi!'))}
     <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
     <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
+   ${bossTest(a)?`<div class="card">${pct>=BOSS_UP?robi('happy',esc('Bos kalah! Kamu naik tingkat: materi baru terbuka'+(tr==='iob'?' dan tahap IOB naik':'')+'.')):pct<BOSS_DOWN?robi('normal',esc('Bosnya masih kuat (nilai '+pct+'). Kita kembali ke materi sebelumnya dulu supaya makin jago, lalu tantang Bos lagi!')):`<p>Ujian Bos: nilai ${pct}. Butuh ${BOSS_UP} untuk naik tingkat. Tingkatmu tetap.</p>`}</div>`:''}
    <div class="card"><h2>Hasil melawan monster</h2>
-    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';return `<div class="mon ${cl}">${MON(t,r>=0.8?'happy':null)}<span class="mn">${esc(monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
+    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
     <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
     ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>

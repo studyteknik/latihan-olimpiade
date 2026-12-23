@@ -194,6 +194,7 @@ body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* battle header */
 .battle{display:flex;align-items:center;gap:12px;background:var(--tile);border:3px solid var(--line);border-radius:18px;padding:8px 12px;margin-bottom:12px}
 .battle svg.mnst{width:60px;height:60px;flex:none}
+svg.mnst.bossy{filter:drop-shadow(0 0 5px rgba(255,59,59,.85))}.battle.bossb{background:linear-gradient(90deg,#3b1d5e,#7a1f4a);border-color:#ff5d73;color:#fff}.battle.bossb .who span{color:#ffd6e0}
 .battle .who{flex:1}
 .battle .who b{font-family:"Baloo 2";font-size:19px;display:block;line-height:1.1}
 .battle .who span{font-size:13px;color:var(--soft);font-weight:700}
@@ -991,6 +992,10 @@ const MON=(t,mood,boss)=>{const ks=Object.keys(TOPICS),i=Math.max(0,ks.indexOf(t
  const sym=boss?'BOS':(MONSYM[t]||'');
  return `<svg class="mnst" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="75" rx="20" ry="3" fill="rgba(0,0,0,.18)"/><g stroke="#1b2340" stroke-width="3" stroke-linejoin="round">${top}<g fill="${c}">${body}</g>${eye}${mouth}</g>
   <text x="40" y="68" text-anchor="middle" font-size="${sym.length>3?8:11}" font-weight="800" font-family="Baloo 2,sans-serif" fill="#fff" stroke="none">${esc(sym)}</text></svg>`};
+// Bos edition: in a Bos latihan every topic monster becomes its own boss (crown, angry brows, red glow, name "Bos ...")
+const BMON=(t,mood)=>MON(t,mood).replace('class="mnst"','class="mnst bossy"').replace(/<\/svg>$/,
+  `<g stroke="#1b2340" stroke-width="2" stroke-linejoin="round"><path d="M26 14V3l7 5 7-7 7 7 7-5v11z" fill="#ffd84d"/><circle cx="40" cy="9" r="2.2" fill="#ef476f" stroke="none"/></g>${mood==='happy'?'':'<path d="M22 29l12 5M58 29l-12 5" stroke="#1b2340" stroke-width="3.5" stroke-linecap="round"/>'}</svg>`);
+const bossName=t=>'Bos '+monName(t);
 const COIN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc928" stroke="#b98b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e0a800" stroke-width="1.5"/><rect x="10.5" y="7.5" width="3" height="9" rx="1.5" fill="#fff6c9"/></svg>';
 const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff" stroke="#1b2340" stroke-width="2"/><path d="M12 6v6l4 2" stroke="#1b2340" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const PENCIL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z" fill="#ffd84d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M4 20l1-5 4 4z" fill="#1b2340"/></svg>';
@@ -1077,19 +1082,24 @@ function topicStats(tr,atts){
   return st;
 }
 // ---------- tingkat soal: naik otomatis kalau materi tingkat ini sudah dikuasai ----------
+const BOSS_TEST_FROM=Date.UTC(2026,11,23),BOSS_UP=70,BOSS_DOWN=50;
 const TIERS={1:'Dasar',2:'Menengah',3:'Mahir'},TIER_PASS=80,TIER_STREAK=2,TIER_MIN=6;
 const tierName=t=>'Tingkat '+t+' · '+TIERS[t];
 // Replays the track's finished Latihan in order. A Latihan "counts" when the child answers at least 80% of the
 // questions at the current tier (or harder) correctly; two in a row raise the tier. Derived from the answers only,
 // so it is the same on every device and after a "kode simpan" restore.
 function tierInfo(tr,atts){
-  let t=tr==='omnas'&&ST.omnasLv===3?3:1,streak=0;const ev={};
+  let t=tr==='omnas'&&ST.omnasLv===3?3:1,streak=0;const ev={},t0=t;
   const ls=(atts||store.attempts).filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
   for(const a of ls){const it=a.items.filter(x=>byId[x.q]&&byId[x.q].d>=t),k=it.filter(x=>x.ok).length,n=it.length;
     const pct=n?Math.round(100*k/n):null,counted=n>=TIER_MIN,pass=counted&&pct>=TIER_PASS;
-    if(counted)streak=pass?streak+1:0;
     const e={tier:t,k,n,pct,pass,counted,up:false};
-    if(streak>=TIER_STREAK&&t<3){t++;streak=0;e.up=true}
+    if(a.mode==='boss'&&a.at>=BOSS_TEST_FROM){ // Bos = ujian tingkat: 70+ naik, di bawah 50 kembali ke tingkat sebelumnya
+      const bp=pctOf(a);e.boss=bp;streak=0;
+      if(bp>=BOSS_UP&&t<3){t++;e.up=true}else if(bp<BOSS_DOWN&&t>t0){t--;e.down=true}
+    }else{
+    if(counted)streak=pass?streak+1:0;
+    if(streak>=TIER_STREAK&&t<3){t++;streak=0;e.up=true}}
     e.after=t;e.streak=streak;ev[a.id]=e}
   return {tier:t,streak,ev};
 }
@@ -1127,7 +1137,7 @@ const kisiTable=()=>{const st=kisiStats();return `<p style="margin:14px 0 4px"><
 // Build Latihan n of a track from the analysis of all earlier Latihan
 function buildLevel(tr,n){
   const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n),tier=tierInfo(tr).tier;
-  const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?(tr==='omnas'&&ST.omnasLv===2?(boss?3:1.8):0.4):0.12}; // mostly current tier, some review below; OMNAS papers are hard, so more from the next tier
+  const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?(boss?3.5:tr==='omnas'&&ST.omnasLv===2?1.8:0.4):0.12}; // mostly current tier, some review below; OMNAS papers are hard, so more from the next tier
   const size=boss?T.bossSize:T.size,readK=tr==='omnas'?(ST.omnasLv===3?8:7):tr==='iob'?5:3;
   const nonRead=size-readK;
   const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
@@ -1182,12 +1192,12 @@ function intro(){pageMusic();
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins(plan.list.length);
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Awas, Monster Bos! Kalahkan dengan ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Jurusnya keluar di akhir.`:
+  const msg=boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat. Di bawah ${BOSS_DOWN}: kembali dulu ke soal tingkat sebelumnya.`:
     first?`Petualangan dimulai! Di Pulau Kata kamu akan ketemu banyak monster kata. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
    <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
-   <div class="introhero ${boss?'boss':''}">${boss?MON('',null,true):heroTs.map(t=>MON(t)).join('')}</div>
+   <div class="introhero ${boss?'boss':''}">${boss?(heroTs.length?heroTs:[...new Set(plan.list.map(q=>q.t))]).slice(0,4).map(t=>BMON(t)).join(''):heroTs.map(t=>MON(t)).join('')}</div>
    ${robi('normal',esc(msg))}
    ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
    <p><span class="tier">${'★'.repeat(plan.tier)} ${esc(tierName(plan.tier))}</span></p>
@@ -1227,7 +1237,7 @@ function renderQ(){
    <div class="qhead"><span class="qnum">${S.event?'⚡ ':''}Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
-   <div class="battle ${justOk?'hit':''}">${MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
+   <div class="battle ${justOk?'hit':''} ${S.exam?'bossb':''}">${S.exam?BMON(q.t):MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(S.exam?bossName(q.t):monName(q.t))}</b><span>${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
    ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}${canSay?` <button class="say" data-say="p" aria-label="Dengarkan teks">${SAY}</button>`:''}</h3>${esc(pas.text)}</div>`:''}
    <div class="qtext" style="margin-top:10px">${canSay?`<button class="say" data-say="q" aria-label="Dengarkan soal">${SAY}</button>`:''}${esc(q.q)}</div>
    <div class="opts ${long?'long':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
@@ -1272,13 +1282,15 @@ function showResult(a,fresh){pageMusic();
     ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara Pulau Kata!':sr===2?'Bagus sekali! Monsternya kalah!':sr===1?'Lumayan! Kita latih lagi monster yang masih kuat, ya.':'Tidak apa-apa, pahlawan juga pernah kalah. Yuk coba lagi!'))}
     <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
     <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.iob?` · skor IOB ${iobScore} dari ${5*a.items.length}`:''}</div></div>
-   ${te?`<div class="card tiercard ${te.up?'up':''}">${te.up?`${robi('happy',esc('Hebat! Kamu sudah paham soal '+tierName(te.tier)+'. Mulai sekarang soalnya naik ke '+tierName(te.after)+'!'))}`:''}
+   ${te?`<div class="card tiercard ${te.up?'up':''}">${te.up?`${robi('happy',esc(te.boss!=null?'Kamu mengalahkan Bos! Nilai '+te.boss+', jadi soalmu naik ke '+tierName(te.after)+'!':'Hebat! Kamu sudah paham soal '+tierName(te.tier)+'. Mulai sekarang soalnya naik ke '+tierName(te.after)+'!'))}`:''}
+    ${te.down?robi('normal',esc('Bosnya masih kuat (nilai '+te.boss+'). Kita kembali ke soal '+tierName(te.after)+' dulu supaya makin jago, lalu tantang Bos lagi!')):''}
+    ${te.boss!=null&&!te.up&&!te.down?`<p>Ujian Bos: nilai ${te.boss}. Butuh ${BOSS_UP} untuk naik tingkat. Tingkatmu tetap ${esc(tierName(te.after))}.</p>`:''}
     <h2>Tingkat soal: ${'★'.repeat(te.tier)} ${esc(tierName(te.tier))}</h2>
     ${te.n?`<p>Soal Tingkat ${te.tier} di latihan ini: <b>${te.k} dari ${te.n} benar (${te.pct}%)</b>${te.pass?' ✓':''}</p>`:''}
-    ${!te.up&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
+    ${!te.up&&te.boss==null&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
     ${te.up&&te.after>=3?'<p>Ini tingkat tertinggi. Soal Mahir setara olimpiade kelas 5–6.</p>':''}</div>`:''}
    <div class="card"><h2>Hasil melawan monster</h2>
-    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';return `<div class="mon ${cl}">${MON(t,r>=0.8?'happy':null)}<span class="mn">${esc(monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
+    <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
     <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
     ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(monName(t))+' ('+esc(TOPICS[t])+')').join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
