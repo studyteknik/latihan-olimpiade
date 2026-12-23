@@ -9,9 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<script src="../notify.js?v=6"></script>
+<script src="../notify.js?v=7"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=3"></script>
+<script src="../belajar.js?v=1"></script>
+<script src="materi.js?v=1"></script>
 <script src="paket.js?v=2"></script>
 
 <title>Latihan Olimpiade Bahasa Inggris</title>
@@ -1173,7 +1175,7 @@ const ingatHTML=t=>{const g=INGAT[t];if(!g)return '';return `<div class="ingat">
 function stepsOf(e){const out=[];let cur='';const s=String(e||'');
   for(let i=0;i<s.length;i++){cur+=s[i];if('.!?'.includes(s[i])&&s[i+1]===' '&&/[A-Z"'(“‘0-9]/.test(s[i+2]||'')&&cur.trim().length>18&&!/\b(Mr|Mrs|Ms|Dr|St|e\.g|i\.e)\.$/.test(cur.trim())){out.push(cur.trim());cur=''}}
   if(cur.trim())out.push(cur.trim());return out}
-function stepsHTML(q,reveal,ans){const items=stepsOf(q.e).map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
+function stepsHTML(q,reveal,ans){const items=(q.st||stepsOf(q.e)).map((s,i)=>({n:i+1,t:s,k:''}));if(ans!=null)items.push({n:'✓',t:'Jawabannya: '+ans,k:'ans'});
   const shown=reveal?1:items.length;
   return `<div class="board"><h3>${PENCIL.replace('<svg','<svg width="26" height="26"')} Jurus langkah demi langkah</h3><ol class="steps">${items.map((it,i)=>`<li class="${i>=shown?'hide':''} ${i===shown-1&&reveal?'cur':''} ${i===items.length-1?'last':''} ${it.k}"><span class="n">${it.n}</span><span>${esc(it.t)}</span></li>`).join('')}</ol>
    ${reveal&&items.length>1?`<button class="btn alt stepbtn">Langkah berikutnya ▶ (2 dari ${items.length})</button>`:''}</div>`}
@@ -1328,6 +1330,17 @@ function buildLevel(tr,n){
 }
 
 // ---------- quiz ----------
+// ---------- belajar materi yang belum paham (../belajar.js, isi di materi.js) ----------
+const BJR=(()=>{const M=MATERI_E,of={};for(const k in M)M[k].ids.split(' ').forEach(id=>{if(id)of[id]=k});
+  const D={app,esc,shuffle,byId,pctOf,confetti,beep,wireSteps,robi,ROBI,MON,monName,COIN,home,
+    attempts:()=>store.attempts,state:()=>ST,save:saveST,
+    enter:()=>{clearInterval(window._tick);S=null;if(canSay)speechSynthesis.cancel();pageMusic()},
+    subj:'Bahasa Inggris',M,matOf:q=>(M[q.mt]&&q.mt)||of[q.id]||(q.typ&&!locked(q)?MATERI_E_isi(q):null)||MATERI_E_def[q.t],
+    say,sayBtn:canSay?`<button class="say" aria-label="Dengarkan soal">${SAY}</button>`:'',
+    pic:c=>`<div class="ingat"><div class="wpic" style="margin-top:0">${c.w.map(([a,b])=>`<div><span class="w">${esc(a)}</span><span class="m">${esc(b)}</span></div>`).join('')}</div></div>`,
+    steps:(q,st,ans,rev)=>stepsHTML(Array.isArray(st)?{st}:{e:st},rev,ans)};
+  return BELAJAR(D)})();
+
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick,...(x.w?{w:x.w}:{})}))};saveST()}
@@ -1463,10 +1476,10 @@ function finish(){
   showResult(a,true);
   try{window.HADIAH&&HADIAH.celebrate()}catch(e){}
 }
-function showResult(a,fresh){pageMusic();
+function showResult(a,fresh,quiet){pageMusic();
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
   const nextPlan=fresh?buildLevel(tr,a.level+1):null,ti=tierInfo(tr),te=ti.ev[a.id];
-  if(fresh){if(sr>=2||(te&&te.up))confetti(te&&te.up?120:60);beep(sr>=1)}
+  if(fresh&&!quiet){if(sr>=2||(te&&te.up))confetti(te&&te.up?120:60);beep(sr>=1)}
   const wrong=a.items.filter(x=>!x.ok&&byId[x.q]&&!locked(byId[x.q])),blank=a.items.filter(x=>!x.a).length;
   const iobScore=5*c-(a.items.length-c-blank);
   app.innerHTML=`<div class="card pop" style="text-align:center">
@@ -1480,6 +1493,7 @@ function showResult(a,fresh){pageMusic();
     ${te.n?`<p>Soal Tingkat ${te.tier} di latihan ini: <b>${te.k} dari ${te.n} benar (${te.pct}%)</b>${te.pass?' ✓':''}</p>`:''}
     ${!te.up&&te.boss==null&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
     ${te.up&&te.after>=3?'<p>Ini tingkat tertinggi. Soal Mahir setara olimpiade kelas 5–6.</p>':''}</div>`:''}
+   ${BJR.offerHTML(a,pct)}
    <div class="card"><h2>Hasil melawan monster</h2>
     <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
@@ -1488,7 +1502,7 @@ function showResult(a,fresh){pageMusic();
    ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari teks: ${esc(PASSAGES[q.p].title)}</div>`:''}<div class="battle">${MON(q.t)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}</span></div></div><div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${ingatHTML(q.t)}
     <div style="margin-top:8px">Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}</li>`}).join('')}</ol></div>`:''}
    <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
-  window.scrollTo(0,0);wireSteps(app);
+  window.scrollTo(0,0);wireSteps(app);BJR.wireOffer(()=>showResult(a,fresh,true));
   {const lis=[...app.querySelectorAll('.review.one>li')];let k=0;const show=()=>{lis.forEach((li,j)=>li.hidden=j!==k);const n=document.getElementById('rvn');if(n)n.textContent=(k+1)+' dari '+lis.length;
     const pv=document.getElementById('rvp'),nx=document.getElementById('rvx');if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===lis.length-1};
    if(lis.length){show();document.getElementById('rvp').onclick=()=>{if(k>0){k--;show()}};document.getElementById('rvx').onclick=()=>{if(k<lis.length-1){k++;show()}}}}
@@ -1618,6 +1632,7 @@ function home(){pageMusic();
       ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
       ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
    <div class="row"><button class="btn big" id="go" ${SYNC==='pending'?'disabled':''}>${SYNC==='pending'?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  ${BJR.homeHTML()}
   ${(()=>{const ks=Object.keys(TOPICS),tamed=ks.filter(k=>st[k].level==='good').length;return `<details class="fold"><summary>${MON(weak[0]||'voc','happy')}<span>Koleksi Monster Kata<br><span class="sm">${tamed} dari ${ks.length} sudah kamu kalahkan${weak.length?' · '+weak.length+' masih kuat':''}</span></span></summary>
    <p class="muted" style="margin:0">Setiap materi punya monsternya. Jawab benar terus sampai monsternya kalah!</p>
    <div class="mons">${ks.map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
@@ -1629,7 +1644,7 @@ function home(){pageMusic();
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${c}/${a.items.length}</td></tr>`}).join('')}</table>
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat hasil dan jurusnya lagi.</p></details>`:''}
   ${backupCard()}`;
-  document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};
+  document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};BJR.wireHome();
   wireBackup();
   app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ST.omnasLv=+b.dataset.lv;saveST();home()});
@@ -1658,6 +1673,7 @@ function picks(p){return p&&p.list?p.list.filter(x=>x.pick!==null&&x.pick!==unde
 function mergeState(r){ // keep the furthest progress of each track from this device and the account
   if(!r)return;
   if((r.upd||0)>(ST.upd||0)){ST.track=r.track||ST.track;ST.omnasLv=r.omnasLv||ST.omnasLv}
+  const bj=(x,y)=>{const a=(x||{}).belajar,b=(y||{}).belajar;if(!a||!b)return a||b;const d={...a.done};for(const k in b.done)d[k]=Math.max(d[k]||0,b.done[k]);return {cur:((y.upd||0)>(x.upd||0)?b:a).cur,done:d}};const nb=bj(ST,r);if(nb)ST.belajar=nb;
   for(const tr in TRACKS){const a=ST.progress[tr],b=(r.progress||{})[tr],n=nextLevel(tr);
     const ok=p=>p&&p.level===n;
     if(ok(b)&&(!ok(a)||picks(b)>picks(a)||(picks(b)===picks(a)&&(b.i||0)>(a.i||0))))ST.progress[tr]=b}

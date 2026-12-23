@@ -55,6 +55,14 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
 - **Naskah asli** (`pp1`–`pp25`, `pe1-1`–`pe5-5`) isinya ada di `inggris/paket.js` dan terbuka otomatis.
   Jangan menyalinnya ke tempat lain, dan jangan mengubah urutan atau `id`-nya.
 
+## Materi "Belajar bareng Pipo"
+
+Kalau nilai latihan di bawah 80, anak ditawari belajar materi yang masih lemah (`belajar.js`). Penjelasan dan
+soal tesnya ada di `matematika/materi.js` dan `inggris/materi.js`. Beri setiap soal baru `mt:"<kunci materi>"`
+(misalnya `mt:"fpb"` atau `mt:"modal"`), supaya anak diajari materi yang tepat. Tanpa `mt`, soal masuk ke materi
+utama topiknya. Setiap materi punya 3 cara menjelaskan yang benar-benar berbeda dengan contoh sehari-hari, dan
+soal tesnya harus bisa dijawab dari penjelasan itu. Naikkan `materi.js?v=N` atau `belajar.js?v=N` kalau berubah.
+
 ## Cek sebelum merge
 
 Buka kedua halaman di Chromium (Playwright): tidak ada error, `Q.length` bertambah,
