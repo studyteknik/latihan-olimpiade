@@ -12,7 +12,7 @@
 <script src="../notify.js?v=6"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=3"></script>
-<script src="paket.js?v=1"></script>
+<script src="paket.js?v=2"></script>
 
 <title>Latihan Olimpiade Bahasa Inggris</title>
 <meta name="claude:search" content="Petualangan Pulau Kata: latihan olimpiade bahasa Inggris untuk anak SD, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot Pipo, monster kata per materi, koin, jurus langkah demi langkah dan soal yang bisa dibacakan. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
@@ -273,7 +273,6 @@ textarea.code{font-size:13px;resize:vertical;user-select:text;-webkit-user-selec
 .blk input:focus{outline:3px solid #3d6ff0;outline-offset:1px}
 .blk.ok input{border-color:var(--ok);opacity:1}.blk.no input{border-color:var(--bad);text-decoration:line-through;opacity:1}
 .blk em{font-style:normal;font-weight:800;color:var(--ok)}
-.pkc{flex:1 1 130px;min-width:0;font:800 20px Nunito,sans-serif;letter-spacing:2px;padding:8px 12px;border:3px solid var(--edge);border-radius:14px;background:light-dark(#fff,#232c52);color:inherit}
 .isfix{border-top:2px dashed var(--line);padding:8px 2px;font-size:16px}
 .wpic{display:grid;gap:6px;margin-top:10px}
 .wpic>div{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px;align-items:center}
@@ -1070,14 +1069,13 @@ ES("es53",5,"Raka's Busy Morning",`Raka usually (1) ___ (get) up at five, but ye
 
 While he (4) ___ (run) to school, he (5) ___ (see) an old woman with heavy bags. He stopped and (6) ___ (help) her. Now he always (7) ___ (set) his alarm clock.`,
 [["gets","","Usually = kebiasaan. Raka, jadi gets."],["woke","","Yesterday = lampau: wake menjadi woke."],["did not have","didn't have","Lampau dan negatif: did not + bentuk dasar."],["was running","","While = saat sedang berlari: was running."],["saw","","Lampau: see menjadi saw."],["helped","","Lampau: helped."],["sets","","Always = kebiasaan: sets."]]);
-// Paket soal asli: hanya tempatnya di sini, isinya terkunci di paket.js dan dibuka dengan kode dari orang tua (hak cipta naskah)
+// Paket soal asli: hanya tempatnya di sini, isinya ada di paket.js
 "read desc text|struct art gram|syn syn syn|syn syn syn|word func gram|syn syn syn|struct rel gram|struct rel gram|struct rel gram|gram adv gram|voc adv gram|conj adv gram|syn syn syn|gram mod gram|gram mod gram|gram mod gram|gram mod gram|gram mod gram|gram mod gram|struct art gram|conj art gram|struct art gram|dlg dlg dlg|dlg dlg dlg|dlg dlg dlg".split('|').forEach((x,i)=>{const [t,sl,kk]=x.split(' ');Q.push({id:'pp'+(i+1),t,sl,kk,s:'OM15',tr:'omnas',lv:2,d:3,enc:1,q:'',o:[''],e:''})});
 [10,10,8,10,5].forEach((c,i)=>{const es=i+1;PASSAGES['pe'+es]={title:'',text:'',es};for(let n=1;n<=c;n++)Q.push({id:'pe'+es+'-'+n,t:ESN[es][0],kk:es===5?'tense':'gram',s:'OM15',tr:'omnas',lv:2,d:3,p:'pe'+es,es,typ:1,n,enc:1,q:'',o:[''],acc:[],e:''})});
 function openPaket(D){const g=Object.fromEntries(Q.filter(q=>q.enc).map(q=>[q.id,q]));
   D.M.forEach(([q,o,a,e],i)=>{const x=g['pp'+(i+1)];x.q=q;x.e=e;x.org=o;x.o=[o[a[0]],...o.filter((_,k)=>k!==a[0])];x.also=a.slice(1).map(k=>o[k]);x.open=1});
   D.T.forEach((T,i)=>{const pid='pe'+(i+1);Object.assign(PASSAGES[pid],{title:T.title,text:T.text,ins:T.ins});T.b.forEach(([a,acc,e],k)=>{const n=k+1,x=g[pid+'-'+n];x.q=T.text.split(/(?<=[.!?]["”]?)\s+/).find(s=>s.includes('('+n+') ___'))||'';x.o=[a];x.acc=acc;x.e=e;x.open=1})})}
-const PAKKEY='eng-olymp-paket';
-try{const s=localStorage.getItem(PAKKEY);if(s)openPaket(JSON.parse(s))}catch(e){}
+try{openPaket(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(window.PAKET),c=>c.charCodeAt(0)))))}catch(e){} // kalau paket.js gagal dimuat, latihan memakai soal baru
 const locked=q=>q.enc&&!q.open;
 // Susunan 25 pilihan ganda, urut seperti naskah: jenis soal dan banyaknya
 const SLOTS=[["desc",1],["syn",4],["func",1],["rel",3],["adv",3],["mod",5],["art",3],["tp",1],["tense",1],["dlg",3]];
@@ -1601,20 +1599,7 @@ function wireBackup(){
 }
 
 // ---------- home / map ----------
-// Naskah asli OMNAS-15 dibuka satu kali dengan kode dari orang tua, lalu tersimpan di perangkat ini
-const paketBox=()=>!Q.some(locked)?`<div class="tierbox"><b>★★★ Setingkat OMNAS Provinsi</b><div class="muted">${paperNext()?'Latihan berikutnya: soal asli OMNAS-15!':'25 pilihan ganda + 5 teks isian, seperti lomba.'}</div></div>`:
-  `<div class="tierbox"><b>🔒 Soal asli OMNAS-15</b><div class="muted">Minta Ibu mengetik kodenya di sini. Cukup satu kali.</div><div class="row" style="margin-top:8px"><input id="pkc" class="pkc" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="Kode" aria-label="Kode soal asli"><button class="btn alt" id="pkgo">Buka</button></div><div class="muted" id="pkm"></div></div>`;
-async function unlockPaket(code){
-  const B=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),K=window.PAKET;
-  const pw=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
-  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(K.s),iterations:250000,hash:'SHA-256'},pw,{name:'AES-GCM',length:256},false,['decrypt']);
-  const D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(K.i)},key,B(K.d))));
-  try{localStorage.setItem(PAKKEY,JSON.stringify(D))}catch(e){}
-  idbPut(PAKKEY,D);openPaket(D)}
-function wirePaket(){const g=document.getElementById('pkgo');if(!g)return;
-  g.onclick=async()=>{const m=document.getElementById('pkm');m.textContent='Membuka…';
-    try{await unlockPaket(document.getElementById('pkc').value);confetti(40);beep(true);home()}catch(e){m.textContent='Kodenya belum cocok. Coba periksa lagi hurufnya.'}}}
-if(Q.some(locked))idbGet(PAKKEY).then(D=>{if(!D||!D.M||!Q.some(locked))return;openPaket(D);try{localStorage.setItem(PAKKEY,JSON.stringify(D))}catch(e){}if(!S&&document.getElementById('pkc'))home()});
+const paketBox=()=>`<div class="tierbox"><b>★★★ Setingkat OMNAS Provinsi</b><div class="muted">${paperNext()?'Latihan berikutnya: soal asli OMNAS-15!':'25 pilihan ganda + 5 teks isian, seperti lomba.'}</div></div>`;
 function home(){pageMusic();
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
@@ -1645,7 +1630,7 @@ function home(){pageMusic();
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat hasil dan jurusnya lagi.</p></details>`:''}
   ${backupCard()}`;
   document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};
-  wireBackup();wirePaket();
+  wireBackup();
   app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ST.omnasLv=+b.dataset.lv;saveST();home()});
   app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===n)intro();else if(best[l])showResult(best[l],false)});
