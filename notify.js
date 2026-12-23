@@ -42,6 +42,7 @@
     title=String(title||'');var L=loadLog(),d=day(L,dayKey());
     if(/^Mulai latihan/.test(title))d.st.push({at:Date.now(),sub:subj(title),what:String(body||'').split(' · ').slice(0,2).join(' · ')});
     else if(/^Selesai latihan/.test(title))d.s.push(parse(title,body));
+    else if(/^Selesai belajar materi/.test(title)){d.b=d.b||[];d.b.push({at:Date.now(),sub:subj(title),what:String(body||'')})}
     else{saveLog(L);queue(title,body);return}
     saveLog(L);
   };
@@ -62,6 +63,7 @@
     out.push('');out.push('YANG DIKERJAKAN');
     ss.forEach(function(x){out.push('• '+jam(x.at)+' '+x.sub+': '+x.what+' · nilai '+(x.pc==null?'-':x.pc)+' (benar '+x.c+'/'+x.n+(x.bl?', '+x.bl+' kosong':'')+') · '+x.min+' menit'+(x.up?' · '+x.up:''))});
     unf.forEach(function(x){out.push('• '+jam(x.at)+' '+x.sub+': '+x.what+' · tidak selesai')});
+    if((d.b||[]).length){out.push('');out.push('MATERI YANG DIPELAJARI (dua tes sudah benar)');d.b.forEach(function(x){out.push('• '+jam(x.at)+' '+x.sub+': '+x.what)})}
     out.push('');out.push('NILAI');
     subs.forEach(function(sub){var a=ss.filter(function(x){return x.sub===sub});if(!a.length)return;
       var v=avg(a),p=prevAvg(L,k,sub),line='• '+sub+': rata-rata '+v+' dari '+a.length+' sesi';

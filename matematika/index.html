@@ -9,9 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<script src="../notify.js?v=6"></script>
+<script src="../notify.js?v=7"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=3"></script>
+<script src="../belajar.js?v=1"></script>
+<script src="materi.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
 <meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, OMNAS-16 Level 2, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
@@ -1253,6 +1255,19 @@ function buildLevel(tr,n){
   return {focus,list};
 }
 
+// ---------- belajar materi yang belum paham (../belajar.js, isi di materi.js) ----------
+const BJR=(()=>{const M=MATERI_M({PIC,VIZ,PAL,num,svgW,T}),of={};for(const k in M)M[k].ids.split(' ').forEach(id=>{if(id)of[id]=k});
+  const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  const uniq=(a,w)=>{const o=[a];for(const x of w)if(o.length<4&&!o.includes(x))o.push(x);return o};
+  const O=(ans,w,u='')=>{const l=uniq(ans,w.filter(x=>x>0&&Number.isFinite(x)));for(let d=1;l.length<4;d++)for(const x of [ans+d,ans-d])if(l.length<4&&x>0&&!l.includes(x))l.push(x);return l.map(x=>num(x)+u)};
+  O.s=uniq;
+  const D={app,esc,shuffle,byId,pctOf,confetti,beep,wireSteps,robi,ROBI,MON,monName,COIN,home,
+    attempts:()=>store.attempts,state:()=>ST,save:saveST,
+    enter:()=>{clearInterval(window._tick);S=null;pageMusic()},
+    subj:'Matematika',M,matOf:q=>(M[q.mt]&&q.mt)||of[q.id]||MATERI_M.def[q.t],make:(m,lv)=>m.tes(lv,R,O),
+    pic:c=>{PICOBJ='apel';return `<div class="bj-pic">${c.p()}</div>`},steps:(q,st,ans,rev)=>stepsHTML({q,st},rev,ans)};
+  return BELAJAR(D)})();
+
 // ---------- quiz ----------
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
@@ -1359,6 +1374,7 @@ function showResult(a,fresh,quiet){pageMusic();
     <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
     <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
    ${bossTest(a)?`<div class="card">${pct>=BOSS_UP?robi('happy',esc('Bos kalah! Kamu naik tingkat: materi baru terbuka'+(tr==='iob'?' dan tahap IOB naik':'')+'.')):pct<BOSS_DOWN?robi('normal',esc('Bosnya masih kuat (nilai '+pct+'). Kita kembali ke materi sebelumnya dulu supaya makin jago, lalu tantang Bos lagi!')):`<p>Ujian Bos: nilai ${pct}. Butuh ${BOSS_UP} untuk naik tingkat. Tingkatmu tetap.</p>`}</div>`:''}
+   ${BJR.offerHTML(a,pct)}
    <div class="card"><h2>Hasil melawan monster</h2>
     <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
@@ -1367,7 +1383,7 @@ function showResult(a,fresh,quiet){pageMusic();
    ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari: ${esc(PASSAGES[q.p].title)}</div>`:''}<div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${q.kenal?`<div class="kenal"><b>Ingat:</b> ${esc(q.kenal)}</div>`:''}${q.vq?viz(q.v):''}${ingatHTML(q.t)}
     <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}${LESSONS[unitOf(q)]?`<button class="btn ghost learnq" data-u="${unitOf(q)}" style="margin-top:8px">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}</li>`}).join('')}</ol></div>`:''}
    <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
-  window.scrollTo(0,0);wireSteps(app);app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,()=>showResult(a,fresh,true)));
+  window.scrollTo(0,0);wireSteps(app);BJR.wireOffer(()=>showResult(a,fresh,true));app.querySelectorAll('.learnq').forEach(b=>b.onclick=()=>lesson(+b.dataset.u,()=>showResult(a,fresh,true)));
   {const lis=[...app.querySelectorAll('.review.one>li')];let k=0;const show=()=>{lis.forEach((li,j)=>li.hidden=j!==k);const n=document.getElementById('rvn');if(n)n.textContent=(k+1)+' dari '+lis.length;
     const pv=document.getElementById('rvp'),nx=document.getElementById('rvx');if(pv)pv.disabled=k===0;if(nx)nx.disabled=k===lis.length-1};
    if(lis.length){show();document.getElementById('rvp').onclick=()=>{if(k>0){k--;show()}};document.getElementById('rvx').onclick=()=>{if(k<lis.length-1){k++;show()}}}}
@@ -1490,6 +1506,7 @@ function home(){pageMusic();
       ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
       ${a?`<span class="stars">${[0,1,2].map(j=>STAR(j<stars(pctOf(a)))).join('')}</span>`:''}</button></div>`}).join('')}</div>
    <div class="row"><button class="btn big" id="go" ${loading?'disabled':''}>${loading?'Memuat progres…':(inprog?'Lanjutkan':'Mulai')+' Latihan '+n}</button></div></div>
+  ${BJR.homeHTML()}
   ${(()=>{const ks=Object.keys(TOPICS),tamed=ks.filter(k=>st[k].level==='good').length;return `<details class="fold"><summary>${MON(weak[0]||'hit','happy')}<span>Koleksi Monster<br><span class="sm">${tamed} dari ${ks.length} sudah kamu kalahkan${weak.length?' · '+weak.length+' masih kuat':''}</span></span></summary>
    <p class="muted" style="margin:0">Setiap materi punya monsternya. Jawab benar terus sampai monsternya kalah!</p>
    <div class="mons">${ks.map(k=>{const s=st[k];const col=s.level==='weak'?'var(--org)':s.level==='good'?'var(--ok)':'var(--sun)';
@@ -1523,7 +1540,7 @@ function home(){pageMusic();
   const lr=document.getElementById('lr');if(lr)lr.onclick=()=>{const v=localStorage.getItem(RKEY),c=decodeCode(v);if(c)report(c,v)};
   document.getElementById('cp').onclick=async()=>{const t=document.getElementById('code').textContent;try{await navigator.clipboard.writeText(t);document.getElementById('cp').textContent='Tersalin!'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('code'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.getElementById('cp').textContent='Kode sudah ditandai, tekan Salin'}};
   document.getElementById('rs').onclick=()=>{const m=document.getElementById('cmsg');const ok=useCode(document.getElementById('cin').value);m.textContent=ok?'Progres berhasil dipulihkan.':'Kode tidak dikenali. Periksa lagi, mungkin ada huruf yang terlewat.';if(ok)setTimeout(home,900)};
-  document.getElementById('go').onclick=()=>{if(!loading)intro()};
+  document.getElementById('go').onclick=()=>{if(!loading)intro()};BJR.wireHome();
   app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
   app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===n)intro();else if(best[l]&&!best[l].syn)showResult(best[l],false)});
   const map=document.getElementById('map'),trail=document.getElementById('trail');
@@ -1560,6 +1577,7 @@ function mergeState(r){ // newest wins per track, so an older copy never wipes a
   for(const tr of new Set([...Object.keys(r.progress||{}),...Object.keys(ST.progress||{})])){
     const a=ST.progress[tr],b=(r.progress||{})[tr];if(b&&(!a||(b.upd||0)>(a.upd||0)))out.progress[tr]=b}
   if((r.upd||0)>(ST.upd||0))out.track=r.track||out.track;
+  const bj=(x,y)=>{const a=(x||{}).belajar,b=(y||{}).belajar;if(!a||!b)return a||b;const d={...a.done};for(const k in b.done)d[k]=Math.max(d[k]||0,b.done[k]);return {cur:((y.upd||0)>(x.upd||0)?b:a).cur,done:d}};out.belajar=bj(ST,r);if(!out.belajar)delete out.belajar;
   out.upd=Math.max(r.upd||0,ST.upd||0);return out}
 const stopWait=()=>{loading=false;if(!S&&document.getElementById('map'))home()};
 setTimeout(()=>{if(loading){acct='none';stopWait();setSync(LOCALMSG)}},4000);
