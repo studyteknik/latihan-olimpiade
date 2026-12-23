@@ -100,6 +100,12 @@ Anak harus melihat sesuatu yang baru setiap minggu. Selain soal, setiap pembarua
 6. Naikkan `?v=N` untuk file yang berubah (`hadiah.js` dan `taman.js`) di `index.html`,
    `matematika/index.html` dan `inggris/index.html`.
 
+Selera anak (Des 2026): anak laki-laki yang suka game petualangan dan koleksi monster. Barang toko,
+stiker, dan hiasan taman bergaya petualang, ksatria, ninja, naga, robot, pilot, luar angkasa,
+dinosaurus, harta karun, dan elemen (api, air, daun, petir, es, batu). Hindari barang yang feminin
+(bunga rambut, pita, bando hati, warna pink). Tetap orisinal: jangan memakai nama, karakter, logo,
+topi bertulisan huruf, atau bola penangkap dari game yang sudah ada.
+
 Aturan: hanya tambah di akhir dan jangan ubah atau hapus `id` lama, karena barang, langkah taman,
 dan stiker yang sudah didapat disimpan dengan `id`. Gambar harus orisinal (bukan dari game,
 kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
