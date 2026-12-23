@@ -160,7 +160,7 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
 </details>
 </main>
 <script src="notify.js?v=7"></script>
-<script src="hadiah.js?v=3"></script>
+<script src="hadiah.js?v=4"></script>
 <script src="taman.js?v=1"></script>
 <script src="music.js?v=2"></script>
 <script>
@@ -231,8 +231,9 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
     var lim=R.limited(),card=function(it){var o={};o[it.slot]=it.id;var has=own.indexOf(it.id)>=0,worn=wear[it.slot]===it.id,ok=R.reqOK(it);
       return '<div class="it'+(worn?' on':it.lim?' lim':'')+'">'+(it.lim&&!has?'<span class="tag">Hanya minggu ini</span>':'')+'<svg class="pv" viewBox="0 0 80 80" aria-hidden="true">'+R.dress(PIPO,o).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>'+it.n+
        (has?'<button class="w'+(worn?' on':'')+'" data-w="'+it.id+'">'+(worn?'Dipakai ✓':'Pakai')+'</button>':(ok?'':'<span class="req">🔒 Buka dengan stiker '+R.reqName(it)+'</span>')+'<button data-b="'+it.id+'"'+(wallet<it.p||!ok?' disabled':'')+'>'+COIN+it.p+'</button>')+'</div>'};
-    var mine=R.SHOP.filter(function(it){return it.lim&&own.indexOf(it.id)>=0});
-    document.getElementById('shop').innerHTML='<h3>Edisi minggu ini <small>· berganti hari Senin</small></h3>'+lim.map(card).join('')+'<h3>Barang tetap</h3>'+R.SHOP.filter(function(it){return !it.lim}).map(card).join('')+(mine.length?'<h3>Koleksi edisi khusus</h3>'+mine.filter(function(it){return lim.indexOf(it)<0}).map(card).join(''):'');
+    var adv=R.SHOP.map(function(x){return x.id}).indexOf('topipet'); // adventure set first
+    var mine=R.SHOP.filter(function(it){return (it.lim||it.hide)&&own.indexOf(it.id)>=0});
+    document.getElementById('shop').innerHTML='<h3>Edisi minggu ini <small>· berganti hari Senin</small></h3>'+lim.map(card).join('')+'<h3>Barang tetap</h3>'+R.SHOP.filter(function(it){return !it.lim&&!it.hide}).map(function(it,i){return [it,i]}).sort(function(a,b){var A=R.SHOP.indexOf(a[0])>=adv,B=R.SHOP.indexOf(b[0])>=adv;return (B-A)||(a[1]-b[1])}).map(function(x){return card(x[0])}).join('')+(mine.length?'<h3>Koleksi edisi khusus</h3>'+mine.filter(function(it){return lim.indexOf(it)<0}).map(card).join(''):'');
     Array.prototype.forEach.call(document.querySelectorAll('#shop [data-b]'),function(b){b.onclick=function(){if(R.buy(b.dataset.b)){rewards();try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),gn=c.createGain();o.frequency.value=880;gn.gain.value=.08;o.connect(gn);gn.connect(c.destination);o.start();o.frequency.setValueAtTime(1320,c.currentTime+.1);o.stop(c.currentTime+.25)}catch(e){}}}});
     Array.prototype.forEach.call(document.querySelectorAll('#shop [data-w]'),function(b){b.onclick=function(){R.wearToggle(b.dataset.w);rewards()}});
     // album
