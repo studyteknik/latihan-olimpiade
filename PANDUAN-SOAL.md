@@ -52,8 +52,8 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
 - **Teks isian baru:** `ES("es14",1,"Judul",`teks dengan (1) ___`,[["jawaban","alternatif|alternatif","penjelasan"],…])`.
   Angka kedua = jenis teks: 1 pronoun, 2 bentuk kata, 3 modal, 4 artikel/preposisi/kata sambung, 5 tense. Teks sekitar
   6–8 isian. Tulis **semua** jawaban lain yang juga benar, dan buat kalimatnya jelas supaya jawabannya tidak meragukan.
-- **Naskah asli** (`pp1`–`pp25`, `pe1-1`–`pe5-5`) terkunci di `inggris/paket.js` karena hak cipta. Jangan menulis isinya
-  atau kodenya di repo ini, dan jangan mengubah urutan atau `id`-nya.
+- **Naskah asli** (`pp1`–`pp25`, `pe1-1`–`pe5-5`) isinya ada di `inggris/paket.js` dan terbuka otomatis.
+  Jangan menyalinnya ke tempat lain, dan jangan mengubah urutan atau `id`-nya.
 
 ## Cek sebelum merge
 
