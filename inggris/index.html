@@ -12,6 +12,7 @@
 <script src="../notify.js?v=6"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=3"></script>
+<script src="paket.js?v=1"></script>
 
 <title>Latihan Olimpiade Bahasa Inggris</title>
 <meta name="claude:search" content="Petualangan Pulau Kata: latihan olimpiade bahasa Inggris untuk anak SD, dengan jalur Umum, OMNAS-16 dan IOB, berisi Latihan 1, 2, 3 dan seterusnya yang terbuka satu per satu di peta level. Setiap latihan berikutnya disusun dari analisis hasil latihan sebelumnya, dengan maskot Pipo, monster kata per materi, koin, jurus langkah demi langkah dan soal yang bisa dibacakan. Soal mengikuti format SCO International English Olympiad, HIPPO dan CREST.">
@@ -80,6 +81,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .qtext{font-size:clamp(20px,3.8vw,25px);font-weight:800;white-space:pre-line;margin:4px 0 16px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opts.long{grid-template-columns:minmax(0,1fr)}
+@media(max-width:520px){.opts.mid{grid-template-columns:minmax(0,1fr)}}
 .opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--tile);border:3px solid var(--line);font-weight:800;font-size:20px;padding:10px 14px;min-height:62px;box-shadow:0 4px 0 var(--line)}
 .opt:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
 .opt .k{flex:none;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Baloo 2";font-weight:800}
@@ -263,6 +265,16 @@ textarea.code{font-size:13px;resize:vertical;user-select:text;-webkit-user-selec
 .say svg{width:24px;height:24px}.say:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
 .passage h3 .say{margin:0 0 0 8px}
 .passage{max-height:45vh;overflow:auto}
+.passage.isian{max-height:none;overflow:visible;font-size:18px;line-height:2.35}
+.pg{display:block;height:8px}
+.blk{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;line-height:1.2;max-width:100%}
+.blk b{background:var(--org);color:#1b2340;border-radius:8px;min-width:22px;text-align:center;font-size:14px;padding:2px 4px}
+.blk input{font:700 17px Nunito,system-ui,sans-serif;max-width:46vw;padding:5px 8px;border:2.5px solid var(--edge);border-radius:10px;background:light-dark(#fff,#232c52);color:inherit}
+.blk input:focus{outline:3px solid #3d6ff0;outline-offset:1px}
+.blk.ok input{border-color:var(--ok);opacity:1}.blk.no input{border-color:var(--bad);text-decoration:line-through;opacity:1}
+.blk em{font-style:normal;font-weight:800;color:var(--ok)}
+.pkc{flex:1 1 130px;min-width:0;font:800 20px Nunito,sans-serif;letter-spacing:2px;padding:8px 12px;border:3px solid var(--edge);border-radius:14px;background:light-dark(#fff,#232c52);color:inherit}
+.isfix{border-top:2px dashed var(--line);padding:8px 2px;font-size:16px}
 .wpic{display:grid;gap:6px;margin-top:10px}
 .wpic>div{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:8px;align-items:center}
 .wpic .w{background:var(--paper);border:3px solid var(--edge);border-radius:12px;padding:4px 10px;font-family:"Baloo 2";font-weight:800;font-size:18px;line-height:1.25}
@@ -941,6 +953,139 @@ const kisiOf=(()=>{const L=s=>new Set(s.split(' '));
   return q=>{if(q.tr==='iob')return null;if(q.kk)return q.kk;if(q.p)return pas[q.p]||null;
     if(out.has(q.id))return null;if(time.has(q.id))return 'time';if(place.has(q.id)||q.t==='sign')return 'place';if(q.t==='syn'||syn.has(q.id))return 'syn';if(gram.has(q.id))return 'gram';
     return {gram:'tense',struct:'gram',conj:'gram',order:'gram',word:'gram',dlg:'dlg'}[q.t]||null}})();
+// ---- Pembaruan 23 Des 2026: OMNAS Level 2 dibuat persis seperti naskah: 25 pilihan ganda per jenis soal (sl) + 5 teks isian singkat (typ) ----
+const OMQ=(n,t,sl,kk,q,o,e)=>Q.push({id:'x'+n,t,sl,kk,s:'OM15',tr:'omnas',lv:2,d:3,q,o,e});
+// modal
+OMQ(179,"gram","mod","gram","The lights are off and nobody answers the door. They ___ out.",["must be","can't be","mustn't be","needn't be"],"Semua petunjuk menunjukkan mereka pergi. Kita yakin sekali, jadi must be = pasti sedang.");
+OMQ(180,"gram","mod","gram","That ___ be Rina. She is in Bali this week.",["can't","must","might","should"],"Rina sedang di Bali, jadi tidak mungkin itu dia. Can't be = tidak mungkin.");
+OMQ(181,"gram","mod","gram","You ___ the stove! Look, the rice is burnt.",["should have turned off","must have turned off","should turn off","needn't have turned off"],"Nasinya sudah gosong. Seharusnya tadi dimatikan: should have + bentuk ketiga.");
+OMQ(182,"gram","mod","gram","You ___ hurry. We still have plenty of time.",["needn't","must","should","have to"],"Waktunya masih banyak, jadi tidak perlu terburu-buru: needn't = tidak perlu.");
+OMQ(183,"gram","mod","gram","___ you mind opening the window, please?",["Would","Could","Should","Must"],"Ungkapan sopannya Would you mind + kata kerja -ing.");
+OMQ(184,"gram","mod","gram","In a library, you ___ talk loudly, but you ___ read as many books as you like.",["mustn't – can","must – can't","can – mustn't","needn't – must"],"Berbicara keras dilarang: mustn't. Membaca sebanyak apa pun boleh: can.");
+OMQ(185,"gram","mod","gram","When my grandfather was young, he ___ swim across this river.",["could","can","may","must"],"Kemampuan di masa lampau (was young) memakai could.");
+OMQ(186,"gram","mod","gram","Rafi keeps yawning and his eyes are red. He ___ enough sleep last night.",["can't have had","must have had","should have","needn't have had"],"Rafi terus menguap, jadi tidak mungkin tidurnya cukup: can't have had.");
+OMQ(187,"gram","mod","gram","I ___ to the concert, but I was too tired.",["could have gone","must have gone","can go","will go"],"Sebenarnya bisa pergi, tetapi tidak jadi: could have + bentuk ketiga.");
+OMQ(188,"gram","mod","gram","You look pale. You ___ see a doctor.",["should","would","may","might"],"Ini nasihat, jadi pakai should = sebaiknya.");
+OMQ(189,"gram","mod","gram","The door is locked. You ___ a key to open it.",["will need","would needed","must needed","can needs"],"Sesudah will, must, can, would, kata kerjanya bentuk dasar. Yang benar hanya will need.");
+OMQ(190,"gram","mod","gram","You ___ at your sister. Now she is crying.",["shouldn't have shouted","couldn't have shouted","can't have shouted","mustn't have shouted"],"Sudah terlanjur berteriak, padahal seharusnya tidak: shouldn't have shouted.");
+OMQ(191,"gram","mod","gram","Visitors ___ feed the animals, because our food makes them ill.",["must not","may","should","have to"],"Makanan kita membuat hewan sakit, jadi dilarang: must not.");
+// relative pronoun
+OMQ(192,"struct","rel","gram","The boy ___ bag was stolen went to the police station.",["whose","who","whom","which"],"Tas milik anak itu: whose = yang (punya)nya.");
+OMQ(193,"struct","rel","gram","The hotel ___ we stayed was near the beach.",["where","which","who","whose"],"Kita menginap DI hotel itu. Untuk tempat pakai where.");
+OMQ(194,"struct","rel","gram","Do you remember the day ___ we first met?",["when","where","who","whose"],"The day adalah waktu, jadi pakai when.");
+OMQ(195,"struct","rel","gram","The pencil with ___ I drew this picture is very old.",["which","that","who","what"],"Sesudah preposisi (with) untuk benda harus which, tidak boleh that.");
+OMQ(196,"struct","rel","gram","In which sentence can we leave out the word WHO?",["The singer who I met was friendly.","The singer who won the contest was friendly.","The man who drives the bus is tall.","The girl who sits here is absent."],"Who boleh dihilangkan kalau sesudahnya ada pelaku lain (I met). Kalau langsung kata kerja (won, drives, sits), who harus ada.");
+OMQ(197,"struct","rel","gram","The teacher ___ I told you about is over there.",["whom","whose","which","where"],"Yang diceritakan adalah guru (orang) dan pelakunya I, jadi pakai whom.");
+OMQ(198,"struct","rel","gram","The chair, ___ legs are broken, is the one ___ my father made.",["whose – that","which – who","that – whose","whose – who"],"Kaki milik kursi itu: whose. Kursi yang dibuat ayah (benda): that.");
+OMQ(199,"struct","rel","gram","Everything ___ she said was true.",["that","who","whose","where"],"Sesudah everything pakai that.");
+// inversi, subjunctive, phrasal verb
+OMQ(200,"conj","adv","gram","No sooner had we left the house ___ it started to rain.",["than","when","then","that"],"No sooner berpasangan dengan than. Hardly berpasangan dengan when.");
+OMQ(201,"order","adv","gram","Never ___ such a beautiful sunset.",["have I seen","I have seen","I saw","did I saw"],"Kalau kalimat dimulai dengan Never, urutannya dibalik seperti kalimat tanya: have I seen.");
+OMQ(202,"gram","adv","gram","It is essential that Rudi ___ his medicine every day.",["take","taking","to take","taken"],"Sesudah It is essential that ..., kata kerjanya bentuk dasar: take (tanpa -s).");
+OMQ(203,"voc","adv","gram","The football match was ___ because of the storm.",["called off","called in","called up","called on"],"Call off = membatalkan. Pertandingan dibatalkan karena badai.");
+OMQ(204,"voc","adv","gram","The firefighters quickly ___ the fire.",["put out","put on","put off","put up"],"Put out = memadamkan. Put on = memakai, put off = menunda.");
+OMQ(205,"voc","adv","gram","We have ___ sugar. Let's buy some more.",["run out of","run into","run over","run after"],"Run out of = kehabisan. Karena itu harus membeli lagi.");
+OMQ(206,"order","adv","gram","Seldom ___ late for school.",["is Dina","Dina is","Dina does","does Dina"],"Seldom = jarang. Di awal kalimat, urutannya dibalik: is Dina (bukan Dina is).");
+OMQ(207,"voc","adv","gram","Fasten your seat belts, please. The plane will ___ in ten minutes.",["take off","take after","take up","take in"],"Take off = lepas landas.");
+// fungsi kata
+OMQ(208,"word","func","gram","\"Our GENEROUS neighbour gave us ten mangoes.\"\nThe word GENEROUS functions as ...",["an adjective describing the neighbour","a noun, the subject of the sentence","a verb describing the action","an adverb describing 'gave'"],"Generous menjelaskan neighbour (kata benda), jadi adjective.");
+OMQ(209,"word","func","gram","\"The scientists ANNOUNCED their discovery yesterday.\"\nThe word ANNOUNCED functions as ...",["the verb of the sentence","the subject of the sentence","an adjective describing the scientists","an adverb of time"],"Announced = mengumumkan, yaitu yang dilakukan para ilmuwan. Itu verb.");
+OMQ(210,"word","func","gram","\"The ARRIVAL of the president surprised the villagers.\"\nThe word ARRIVAL functions as ...",["a noun, the subject of the sentence","a verb describing the action","an adjective describing the president","an adverb of time"],"Arrive = tiba (verb), arrival = kedatangan (noun). Di sini menjadi pokok kalimat.");
+OMQ(211,"word","func","gram","\"The turtle walked EXTREMELY slowly.\"\nThe word EXTREMELY is an adverb describing the word ...",["slowly","turtle","walked","the"],"Seberapa pelan? Extremely slowly = sangat pelan. Jadi extremely menjelaskan slowly.");
+// artikel, preposisi, kata sambung
+OMQ(212,"struct","art","gram","The medicine was discovered ___ accident, but it became ___ great success.",["by – a","with – a","by – an","from – the"],"By accident = tidak sengaja. Great berbunyi konsonan: a great success.");
+OMQ(213,"struct","art","gram","___ sun rises in ___ east.",["The – the","A – an","The – an","A – the"],"Matahari dan arah timur hanya satu, jadi keduanya memakai the.");
+OMQ(214,"conj","art","gram","The train was late ___ the heavy rain.",["because of","because","although","so that"],"Sesudahnya kata benda (the heavy rain), jadi because of. Because harus diikuti kalimat.");
+OMQ(215,"struct","art","gram","He is ___ only child, and his father is ___ engineer.",["an – an","a – an","an – a","the – a"],"Only dan engineer sama-sama berbunyi vokal, jadi an – an.");
+OMQ(216,"conj","art","gram","___ it was late, nobody wanted to go home ___ the party was so much fun.",["Although – because","Because – so","Despite – but","If – or"],"Sudah malam tetapi tidak mau pulang: Although. Alasannya pestanya seru: because.");
+// deskripsi
+OMQ(217,"read","desc","text","It is a bird, but it cannot fly. It lives in very cold places and swims very well. Its feathers are black and white. What animal is it?",["a penguin","an ostrich","a duck","an eagle"],"Burung yang tidak bisa terbang, pandai berenang, dan hidup di tempat dingin: penguin.");
+OMQ(218,"read","desc","text","It is a mammal, but it can fly. It sleeps upside down in caves during the day and looks for food at night. What animal is it?",["a bat","an owl","a butterfly","a squirrel"],"Mammal = mamalia. Mamalia yang terbang dan tidur terbalik (upside down): kelelawar (bat).");
+OMQ(219,"read","desc","text","It was built in the ninth century in Central Java. It is the largest Buddhist temple in the world, with many bell-shaped stupas. What is it?",["Borobudur","Prambanan","the National Monument","Besakih"],"Candi Buddha terbesar di dunia di Jawa Tengah: Borobudur. Prambanan adalah candi Hindu.");
+OMQ(220,"read","desc","text","It is the largest flower in the world. It grows in the forests of Sumatra. It has no leaves and smells like rotten meat. What is it?",["rafflesia","jasmine","an orchid","a sunflower"],"Bunga terbesar di dunia yang berbau seperti daging busuk (rotten meat): rafflesia.");
+OMQ(221,"read","desc","text","It comes from Australia. It has grey fur and a pouch for its baby. It eats eucalyptus leaves and sleeps up to twenty hours a day. What animal is it?",["a koala","a kangaroo","a panda","a sloth"],"Dari Australia, makan daun eukaliptus, dan sering tidur: koala.");
+// Teks isian singkat. es = nomor teks seperti di naskah: 1 pronoun, 2 bentuk kata, 3 modal, 4 artikel/preposisi/kata sambung, 5 tense. Jawaban: [utama, jawaban lain yang juga benar (dipisah |), penjelasan]
+const ESN={1:["struct","Isi dengan kata ganti (pronoun atau relative pronoun) yang tepat."],2:["word","Isi dengan bentuk kata yang tepat. Kalau tidak ada kata di dalam kurung, isi pasangan phrasal verb-nya."],3:["gram","Isi dengan modal yang tepat (can, could, may, might, must, should, will, would, …)."],4:["conj","Isi dengan artikel (a, an, the), preposisi, atau kata sambung yang tepat."],5:["gram","Isi dengan bentuk waktu (tense) yang tepat dari kata kerja di dalam kurung."]};
+function ES(pid,es,title,text,bl,src){PASSAGES[pid]={title,text,es};
+  bl.forEach(([a,acc,e],i)=>{const n=i+1,s=text.split(/(?<=[.!?]["”]?)\s+/).find(x=>x.includes('('+n+') ___'))||'';
+    Q.push({id:pid+'-'+n,t:ESN[es][0],kk:es===5?'tense':'gram',s:'OM15',tr:'omnas',lv:2,d:3,p:pid,es,typ:1,n,q:s,o:[a],acc:acc?acc.split('|'):[],e})})}
+const NOTX="mustn't|must not|can't|cannot|can not|shouldn't|should not|may not";
+ES("es11",1,"The New Girl",`Tiara is a girl (1) ___ moved to our school last month. At first, (2) ___ was very shy and sat alone. My friend Dewi and I invited (3) ___ to play with us. Tiara told us about her old school, (4) ___ stood near a beach in Lombok.
+
+She also has a grandmother (5) ___ hobby is making shell necklaces. Now Tiara has many friends, and all of (6) ___ like her stories. "I am happy that (7) ___ asked me to play that day," she told Dewi and me.`,
+[["who","that","Tiara adalah orang, jadi pakai who."],["she","tiara","Pengganti Tiara sebagai pelaku: she."],["her","tiara","Pengganti Tiara sebagai yang diajak: her."],["which","","Sekolah adalah benda dan ada koma, jadi which."],["whose","","Hobi milik neneknya: whose."],["them","","Pengganti many friends sesudah of: them."],["you","you both|you two","Tiara berbicara langsung kepada Dewi dan aku: you."]]);
+ES("es12",1,"The School Band",`Our school has a band (1) ___ practises every Friday. The leader is Bagas, (2) ___ plays the drums very well. (3) ___ started to learn when he was five years old.
+
+The band needed a singer, so the teacher asked my sister and (4) ___ to try. I was nervous, but I told (5) ___ to be brave. The hall (6) ___ we practise in is small but cool. Last week, we won a competition. The other school also wanted the trophy, but now it is (7) ___!`,
+[["that","which","Band dianggap benda: that atau which."],["who","","Bagas adalah orang dan ada koma, jadi who."],["he","bagas","Pengganti Bagas sebagai pelaku: he."],["me","","Sesudah asked, 'aku' menjadi me: asked my sister and me."],["myself","","Berkata kepada diriku sendiri: myself."],["which","that","Hall adalah tempat, tetapi sudah ada in di belakang, jadi which atau that."],["ours","","Milik kami = ours (berdiri sendiri tanpa kata benda)."]]);
+ES("es13",1,"The Old Map",`Fikri found an old map in a box (1) ___ belonged to his grandfather. (2) ___ was yellow and torn at the corners. Fikri showed the map to his cousins, Ayu and Reno, and asked (3) ___ to help him.
+
+The man (4) ___ lived next door could read old letters, so they visited him. "This map shows a well (5) ___ water never runs dry," he said. The children looked for the well by (6) ___, without any help from adults. When they found it, Grandfather was very proud of (7) ___.`,
+[["that","which","Box adalah benda: that atau which."],["it","the map","Pengganti the map: it."],["them","","Pengganti Ayu dan Reno: them."],["who","that","The man adalah orang: who."],["whose","","Air milik sumur itu: whose water."],["themselves","","By themselves = sendiri, tanpa bantuan."],["them","","Pengganti the children sesudah of: them."]]);
+ES("es21",2,"A Helpful Neighbour",`Mr. Harun is a very (1) ___ (help) neighbour. Every morning, he (2) ___ (sweep) the street in front of our houses. He works (3) ___ (quiet) because the children are still sleeping. When someone is ill, he looks (4) ___ them until they get better.
+
+Last week, my bicycle broke down. He repaired it (5) ___ (quick) and did not ask for any money. "Never give (6) ___!" he always tells us. His (7) ___ (kind) makes our street a happy place.`,
+[["helpful","","Menjelaskan neighbour, jadi kata sifat: helpful."],["sweeps","","Every morning = kebiasaan. He, jadi sweeps."],["quietly","","Menjelaskan cara bekerja: quietly."],["after","","Look after = merawat."],["quickly","","Menjelaskan cara memperbaiki: quickly."],["up","","Give up = menyerah."],["kindness","","Sesudah his perlu kata benda: kindness = kebaikan."]]);
+ES("es22",2,"Sinta the Swimmer",`Sinta (1) ___ (practise) swimming three times a week. Her coach speaks (2) ___ (clear), so she understands every step. She always puts (3) ___ her goggles before she jumps into the pool. The water is sometimes cold, but she never (4) ___ (complain).
+
+Before a race, she breathes (5) ___ (slow) to stay calm. Her friends say that she is very (6) ___ (confidence). She believes that hard work will (7) ___ (bring) her a medal.`,
+[["practises","practices","Kebiasaan (three times a week). Sinta, jadi practises."],["clearly","","Menjelaskan cara berbicara: clearly."],["on","","Put on = memakai."],["complains","","She, jadi complains."],["slowly","","Menjelaskan cara bernapas: slowly."],["confident","","Sesudah is very perlu kata sifat: confident = percaya diri."],["bring","","Sesudah will pakai bentuk dasar: bring."]]);
+ES("es23",2,"The School Library",`Our library is a (1) ___ (peace) place. Mr. Adi, the librarian, (2) ___ (open) the door at seven every morning. Students must speak (3) ___ (soft) inside. If you cannot find a book, he will help you to look (4) ___ it.
+
+Yesterday, he (5) ___ (teach) us how to cover our books. We worked (6) ___ (neat) and finished ten books. "Please put the books (7) ___ on the shelf after reading," he said.`,
+[["peaceful","","Menjelaskan place, jadi kata sifat: peaceful = tenang."],["opens","","Every morning = kebiasaan: opens."],["softly","","Menjelaskan cara berbicara: softly."],["for","","Look for = mencari."],["taught","","Yesterday = lampau: teach menjadi taught."],["neatly","","Menjelaskan cara bekerja: neatly = dengan rapi."],["back","","Put back = mengembalikan ke tempatnya."]]);
+ES("es31",3,"Getting Ready for Camp",`Tomorrow our class will go camping. We (1) ___ be at school at six o'clock, because the bus leaves at 6.15. It (2) ___ rain in the evening, so bring a raincoat. You (3) ___ swim in the river, because it is very deep and dangerous.
+
+"(4) ___ I bring my guitar, Sir?" asked Bimo. "Yes, you (5) ___," said the teacher. When I was six, I (6) ___ not put up a tent, but now I can do it well. If you feel ill, you (7) ___ tell the teacher at once.`,
+[["must","have to|should|need to|ought to|will","Wajib, karena busnya berangkat: must."],["might","may|could|can|will","Belum pasti hujan: might = mungkin."],["must not",NOTX,"Berbahaya, jadi dilarang: must not."],["may","can|could","Minta izin dengan sopan: May I ...?"],["may","can","Memberi izin: you may."],["could","","Kemampuan di masa lampau (when I was six): could not."],["should","must|have to|need to|can|ought to","Nasihat: should = sebaiknya."]]);
+ES("es32",3,"Rio and the Dentist",`Rio has a bad toothache. His mother says that he (1) ___ see a dentist today. Rio is afraid. "(2) ___ you come with me, Mum?" he asks.
+
+The dentist looks at his teeth. "You (3) ___ brush your teeth twice a day," she says. "You (4) ___ eat sweets before bed, because they are bad for your teeth. This (5) ___ hurt a little, but I will be careful." Ten minutes later, Rio smiles. "I was so scared that I (6) ___ not sleep last night," he says. "But now I (7) ___ eat again!"`,
+[["must","has to|should|needs to|ought to","Giginya sakit sekali, jadi harus: must."],["can","could|will|would","Meminta tolong: Can you ...? atau Could you ...?"],["should","must|have to|need to|ought to","Nasihat dokter: should."],["must not",NOTX,"Dilarang karena merusak gigi: must not."],["might","may|could|will|can","Mungkin sedikit sakit: might."],["could","","Lampau (last night): could not sleep = tidak bisa tidur."],["can","","Sekarang sudah bisa: can."]]);
+ES("es33",3,"Rules at the Museum",`Welcome to the City Museum! Visitors (1) ___ buy a ticket before they go in. You (2) ___ touch the old statues, because they break easily. You (3) ___ take photos, but please turn off the flash. Children under seven (4) ___ come with an adult. They are not allowed to walk alone. If you are tired, you (5) ___ rest in the garden.
+
+"(6) ___ you show me the dinosaur room, please?" a visitor asks. "Of course," says the guide. "Hurry! The room (7) ___ be full soon, because it is very popular."`,
+[["must","have to|should|need to|ought to","Wajib membeli tiket: must."],["must not",NOTX,"Patungnya mudah pecah, jadi dilarang: must not."],["may","can|could","Diizinkan, asal lampu kilat mati: may atau can."],["must","have to|should|need to|ought to","Tidak boleh sendirian, jadi wajib: must."],["can","may|could|should","Boleh beristirahat: can."],["could","can|would|will","Permintaan sopan: Could you ..., please?"],["will","may|might|could","Perkiraan yang akan terjadi: will."]]);
+ES("es41",4,"The Rainy Market",`On Sunday, Mum and I went (1) ___ the market. We came early, (2) ___ there were already many people. Mum bought (3) ___ kilo of oranges and (4) ___ umbrella.
+
+Suddenly it rained, (5) ___ we stood under a big roof. We waited there (6) ___ half an hour. (7) ___ rain stopped at nine, and we walked home happily.`,
+[["to","","Pergi ke suatu tempat: went to."],["but","yet|and","Datang pagi tetapi sudah ramai: but."],["a","one","Kilo berbunyi konsonan: a kilo."],["an","one","Umbrella berbunyi vokal: an umbrella."],["so","and","Akibat dari hujan: so = jadi."],["for","about|almost|nearly","Lama waktu: for half an hour."],["the","","Hujan yang tadi sudah disebut: the rain."]]);
+ES("es42",4,"A Night at the Beach",`Last holiday, we slept in (1) ___ tent near the beach. (2) ___ moon was very bright that night. We cooked fish (3) ___ a small fire and ate it (4) ___ our hands.
+
+My brother wanted to swim, (5) ___ Dad said no (6) ___ the waves were too high. It was (7) ___ amazing night.`,
+[["a","","Pertama kali disebut, tent berbunyi konsonan: a tent."],["the","","Bulan hanya satu: the moon."],["over","on|with","Memasak di atas api: over a fire."],["with","using","Makan dengan tangan: with our hands."],["but","yet","Ingin berenang tetapi dilarang: but."],["because","as|since","Alasannya ombak tinggi: because."],["an","","Amazing berbunyi vokal: an."]]);
+ES("es43",4,"Grandpa's Boat",`My grandfather has (1) ___ old boat. He built it (2) ___ himself many years ago. The boat is made (3) ___ wood, (4) ___ it has a blue sail.
+
+Every morning, he sails across (5) ___ lake to catch fish. He comes home (6) ___ noon. (7) ___ he is seventy years old, he is still very strong.`,
+[["an","","Old berbunyi vokal: an old boat."],["by","for|all by","By himself = sendirian."],["of","from","Made of wood = terbuat dari kayu."],["and","","Menambah keterangan: and."],["the","a","Danau yang sudah diketahui: the lake."],["at","before|by|around|after","Jam atau titik waktu: at noon."],["although","though|even though|while","Sudah tua tetapi masih kuat: Although."]]);
+ES("es51",5,"The Broken Vase",`Last night, Sari (1) ___ (read) a book when she heard a loud noise. She (2) ___ (run) to the living room. Her cat (3) ___ (sit) next to a broken vase.
+
+Sari (4) ___ (not/be) angry, because the cat looked so afraid. She (5) ___ (sweep) the floor and (6) ___ (give) the cat some milk.`,
+[["was reading","","Sedang membaca ketika terdengar suara: was reading."],["ran","","Lampau: run menjadi ran."],["was sitting","sat","Saat itu kucing sedang duduk: was sitting."],["was not","wasn't","Lampau dan negatif: was not."],["swept","","Lampau: sweep menjadi swept."],["gave","","Lampau: give menjadi gave."]]);
+ES("es52",5,"Our First Flight",`Last year, we (1) ___ (fly) to Makassar. It (2) ___ (be) our first flight. While the plane (3) ___ (climb), my ears hurt. A kind flight attendant (4) ___ (bring) me some sweets.
+
+When we landed, my uncle (5) ___ (wait) for us at the airport. We (6) ___ (take) a taxi to his house.`,
+[["flew","","Last year = lampau: fly menjadi flew."],["was","","Lampau: it was."],["was climbing","climbed","While = saat sedang: was climbing."],["brought","","Lampau: bring menjadi brought."],["was waiting","","Paman sedang menunggu saat kami mendarat: was waiting."],["took","","Lampau: take menjadi took."]]);
+ES("es53",5,"Raka's Busy Morning",`Raka usually (1) ___ (get) up at five, but yesterday he (2) ___ (wake) up late. He (3) ___ (not/have) time for breakfast.
+
+While he (4) ___ (run) to school, he (5) ___ (see) an old woman with heavy bags. He stopped and (6) ___ (help) her. Now he always (7) ___ (set) his alarm clock.`,
+[["gets","","Usually = kebiasaan. Raka, jadi gets."],["woke","","Yesterday = lampau: wake menjadi woke."],["did not have","didn't have","Lampau dan negatif: did not + bentuk dasar."],["was running","","While = saat sedang berlari: was running."],["saw","","Lampau: see menjadi saw."],["helped","","Lampau: helped."],["sets","","Always = kebiasaan: sets."]]);
+// Paket soal asli: hanya tempatnya di sini, isinya terkunci di paket.js dan dibuka dengan kode dari orang tua (hak cipta naskah)
+"read desc text|struct art gram|syn syn syn|syn syn syn|word func gram|syn syn syn|struct rel gram|struct rel gram|struct rel gram|gram adv gram|voc adv gram|conj adv gram|syn syn syn|gram mod gram|gram mod gram|gram mod gram|gram mod gram|gram mod gram|gram mod gram|struct art gram|conj art gram|struct art gram|dlg dlg dlg|dlg dlg dlg|dlg dlg dlg".split('|').forEach((x,i)=>{const [t,sl,kk]=x.split(' ');Q.push({id:'pp'+(i+1),t,sl,kk,s:'OM15',tr:'omnas',lv:2,d:3,enc:1,q:'',o:[''],e:''})});
+[10,10,8,10,5].forEach((c,i)=>{const es=i+1;PASSAGES['pe'+es]={title:'',text:'',es};for(let n=1;n<=c;n++)Q.push({id:'pe'+es+'-'+n,t:ESN[es][0],kk:es===5?'tense':'gram',s:'OM15',tr:'omnas',lv:2,d:3,p:'pe'+es,es,typ:1,n,enc:1,q:'',o:[''],acc:[],e:''})});
+function openPaket(D){const g=Object.fromEntries(Q.filter(q=>q.enc).map(q=>[q.id,q]));
+  D.M.forEach(([q,o,a,e],i)=>{const x=g['pp'+(i+1)];x.q=q;x.e=e;x.org=o;x.o=[o[a[0]],...o.filter((_,k)=>k!==a[0])];x.also=a.slice(1).map(k=>o[k]);x.open=1});
+  D.T.forEach((T,i)=>{const pid='pe'+(i+1);Object.assign(PASSAGES[pid],{title:T.title,text:T.text,ins:T.ins});T.b.forEach(([a,acc,e],k)=>{const n=k+1,x=g[pid+'-'+n];x.q=T.text.split(/(?<=[.!?]["”]?)\s+/).find(s=>s.includes('('+n+') ___'))||'';x.o=[a];x.acc=acc;x.e=e;x.open=1})})}
+const PAKKEY='eng-olymp-paket';
+try{const s=localStorage.getItem(PAKKEY);if(s)openPaket(JSON.parse(s))}catch(e){}
+const locked=q=>q.enc&&!q.open;
+// Susunan 25 pilihan ganda, urut seperti naskah: jenis soal dan banyaknya
+const SLOTS=[["desc",1],["syn",4],["func",1],["rel",3],["adv",3],["mod",5],["art",3],["tp",1],["tense",1],["dlg",3]];
+const slotOf=(()=>{const m={};const L=(k,s)=>s.split(' ').forEach(id=>m[id]=k);
+  L('desc','x133 x134 x135 x136');L('func','x086 w10 w11 t336');L('rel','x073 x074 x075 x006 s11 m323 m324 t313');L('adv','x076 x077 x078 x079');
+  L('mod','x068 x069 x070 x071 x072');L('art','x081 x082 x084 x085 s01 s14 c04 c05 c08 t316 t317 t318 t320 t321 m330 x005');
+  return q=>{if(q.tr==='iob'||q.p||q.typ)return null;if(q.sl)return q.sl;if(m[q.id])return m[q.id];const k=kisiOf(q);if((q.d||2)<2)return null;
+    if(k==='syn')return q.d===3?'syn':null;if(k==='time'||k==='place')return 'tp';if(k==='tense')return 'tense';if(k==='dlg')return 'dlg';return null}})();
 (()=>{ // tingkat kesulitan tiap soal: 1 Dasar (kelas 3), 2 Menengah (kelas 4–5), 3 Mahir (kelas 5–6, OMNAS Level 3)
   const L=s=>new Set(s.split(' '));
   const T1=L('v01 v02 v03 v05 v06 v08 v09 v10 v11 v12 v13 v15 g01 g02 g03 g10 g11 g14 s02 s03 s04 s05 s07 s10 c02 c03 c06 c07 c09 d01 d02 d06 d07 d08 d09 d11 d12 n01 n02 n04 o01 o02 o06 w06 w07 i01 i03 i04 m214 m215 m216 m219 m220 m228 m229 m230 m231 m232 m233 m234 m235 m236 y01 y02 y03 y04 y05 y06 y07 y10 y11 y12 y13 y17 b02 b04 b06 b07 b08 b30');
@@ -1054,7 +1199,7 @@ sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}ca
 // ---------- tracks ----------
 const TRACKS={
   umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade',size:15,boss:5,bossSize:30,mins:q=>q},
-  omnas:{name:'OMNAS-16',sub:'Final Provinsi · sesuai kisi-kisi resmi · 25 soal, 60 menit',size:25,boss:3,bossSize:25,mins:()=>60},
+  omnas:{name:'OMNAS-16',sub:'Final Provinsi · seperti naskah lomba: 25 pilihan ganda + 5 teks isian',size:25,boss:3,bossSize:25,mins:()=>60},
   iob:{name:'IOB',sub:'Indonesian Olympiad Battle · skor +5 / −1 / 0',size:20,boss:3,bossSize:25,mins:()=>60,iob:true}
 };
 let ST={track:'omnas',omnasLv:2,progress:{},upd:0};
@@ -1064,7 +1209,7 @@ let SYNC='pending'; // pending | account | local
 const trackOf=a=>a.track||'umum';
 function pool(tr){
   if(tr==='umum')return Q.filter(q=>!q.tr);
-  if(tr==='omnas'&&ST.omnasLv===2)return Q.filter(q=>(!q.tr||q.tr===tr)&&kisiOf(q)); // hanya materi kisi-kisi Final Provinsi Level 2
+  if(tr==='omnas'&&ST.omnasLv===2)return Q.filter(q=>(!q.tr||q.tr===tr)&&kisiOf(q)&&!locked(q)); // hanya materi kisi-kisi Final Provinsi Level 2
   return Q.filter(q=>!q.tr||(q.tr===tr&&(tr!=='omnas'||q.lv===3)));
 }
 const own=(q,tr)=>q.tr===tr;
@@ -1089,6 +1234,7 @@ const tierName=t=>'Tingkat '+t+' · '+TIERS[t];
 // questions at the current tier (or harder) correctly; two in a row raise the tier. Derived from the answers only,
 // so it is the same on every device and after a "kode simpan" restore.
 function tierInfo(tr,atts){
+  if(paperOn(tr))return {tier:3,streak:0,ev:{}}; // selalu setingkat naskah lomba
   let t=tr==='omnas'&&ST.omnasLv===3?3:1,streak=0;const ev={},t0=t;
   const ls=(atts||store.attempts).filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
   for(const a of ls){const it=a.items.filter(x=>byId[x.q]&&byId[x.q].d>=t),k=it.filter(x=>x.ok).length,n=it.length;
@@ -1122,22 +1268,34 @@ function kisiStats(atts){const st={};for(const k in KISI)st[k]={n:0,recent:[]};
   for(const a of [...(atts||store.attempts)].sort((x,y)=>x.at-y.at))for(const {q:id,ok} of a.items){const q=byId[id],k=q&&kisiOf(q);if(!k)continue;const s=st[k];s.n++;s.recent.push(ok);if(s.recent.length>20)s.recent.shift()}
   for(const k in st){const s=st[k];s.pct=s.recent.length?Math.round(100*s.recent.reduce((a,b)=>a+b,0)/s.recent.length):null}
   return st}
-// Jatah soal per materi: ikut KISI, lalu 1–2 materi terlemah dapat tambahan dari materi yang paling dikuasai
-function kisiQuota(P,size){const st=kisiStats(),have={};for(const q of P){const k=kisiOf(q);if(k)have[k]=(have[k]||0)+1}
-  const ks=Object.keys(KISI).filter(k=>have[k]),tot=ks.reduce((s,k)=>s+KISI[k][1],0),m={};let left=size;
-  for(const k of ks){m[k]=Math.floor(size*KISI[k][1]/tot);left-=m[k]}
-  for(const k of ks.slice().sort((a,b)=>KISI[b][1]-KISI[a][1])){if(left<=0)break;m[k]++;left--}
-  const base={...m},seen=ks.filter(k=>st[k].n>=3),weak=seen.filter(k=>st[k].pct<70).sort((a,b)=>st[a].pct-st[b].pct).slice(0,2);
-  for(const w of weak)for(let i=0;i<2;i++){const d=ks.filter(k=>!weak.includes(k)&&m[k]>1&&m[k]>=base[k]).sort((a,b)=>(m[b]-m[a])||((st[b].pct||0)-(st[a].pct||0)))[0];if(d){m[d]--;m[w]++}}
-  for(const k of ks)while(m[k]>have[k]){const d=ks.filter(x=>m[x]<have[x]).sort((a,b)=>(have[b]-m[b])-(have[a]-m[a]))[0];m[k]--;if(!d)break;m[d]++} // materi yang soalnya belum cukup
-  return m}
 const kisiTable=()=>{const st=kisiStats();return `<p style="margin:14px 0 4px"><b>Kisi-kisi Final Provinsi OMNAS-16 (Level 2)</b></p>
    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.keys(KISI).map(k=>`<tr><td>${esc(KISI[k][0])}</td><td class="r">${st[k].n?`<b style="color:var(--${st[k].pct<70?'bad':'ok'})">${st[k].pct}%</b> dari ${st[k].recent.length} soal`:'belum ada'}</td></tr>`).join('')}</table>
-   <p class="muted">Dihitung dari 20 jawaban terakhir di tiap materi. Pulau OMNAS-16 hanya berisi materi ini, dan materi yang lemah otomatis lebih sering muncul.</p>`};
+   <p class="muted">Dihitung dari 20 jawaban terakhir di tiap materi. Susunan latihan OMNAS-16 mengikuti naskah Provinsi OMNAS-15, dan soal yang pernah salah lebih sering muncul lagi.</p>`};
+// OMNAS Level 2: setiap latihan disusun seperti naskah Penyisihan Provinsi: 25 pilihan ganda menurut SLOTS, lalu 5 teks isian singkat
+const paperOn=tr=>tr==='omnas'&&ST.omnasLv===2;
+const paperNext=()=>!Q.some(locked)&&!store.attempts.some(a=>a.items.some(x=>x.q==='pp1')); // naskah asli: satu kali, di latihan berikutnya
+function buildPaper(){
+  if(paperNext())return {focus:[],list:Q.filter(q=>q.enc),tier:3,asli:true};
+  const P=pool('omnas'),h=history(),ks=kisiStats(),last=new Set((levels('omnas').at(-1)||{items:[]}).items.map(x=>x.q));
+  const w=q=>{const r=h[q.id];return (!r?3:r.at(-1)?0.4:2.5)*(last.has(q.id)?0.15:1)*(q.tr==='omnas'?1.6:1)*(q.d===3?1.6:1)*(0.6+0.8*Math.random())};
+  const list=[];
+  for(const [k,n] of SLOTS)list.push(...P.filter(q=>slotOf(q)===k).map(q=>[w(q),q]).sort((a,b)=>b[0]-a[0]).slice(0,n).map(x=>x[1]));
+  for(let es=1;es<=5;es++){ // satu teks tiap jenis: yang paling jarang muncul dulu, lalu yang paling belum dikuasai
+    const ps=[...new Set(P.filter(q=>q.es===es).map(q=>q.p))].map(p=>{const qs=P.filter(q=>q.p===p),seen=qs.filter(q=>h[q.id]),good=seen.filter(q=>h[q.id].at(-1)).length;
+      return [10*Math.max(0,...seen.map(q=>h[q.id].length))+8*good/qs.length+(qs.some(q=>last.has(q.id))?30:0)+Math.random(),qs]}).sort((a,b)=>a[0]-b[0]);
+    if(ps.length)list.push(...ps[0][1])}
+  const weak=Object.keys(ks).filter(k=>ks[k].n>=3&&ks[k].pct<70);
+  const focus=[...new Set(list.filter(q=>weak.includes(kisiOf(q))).map(q=>q.t))].slice(0,3);
+  return {focus,list,tier:3};
+}
+// Pilihan jawaban: naskah asli memakai urutan aslinya, soal lain diacak, isian hanya menyimpan kuncinya
+const okText=(q,t)=>t===q.o[0]||(q.also||[]).includes(t);
+const optsOf=(q,asli)=>{const o=q.o.map(t=>({t,ok:okText(q,t)}));return q.typ?o:asli&&q.org?q.org.map(t=>o.find(x=>x.t===t)):shuffle(o)};
 // Build Latihan n of a track from the analysis of all earlier Latihan
 function buildLevel(tr,n){
+  if(paperOn(tr))return buildPaper();
   const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n),tier=tierInfo(tr).tier;
-  const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?(boss?3.5:tr==='omnas'&&ST.omnasLv===2?1.8:0.4):0.12}; // mostly current tier, some review below; OMNAS papers are hard, so more from the next tier
+  const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?(boss?3.5:0.4):0.12}; // mostly current tier, some review below
   const size=boss?T.bossSize:T.size,readK=tr==='omnas'?(ST.omnasLv===3?8:7):tr==='iob'?5:3;
   const nonRead=size-readK;
   const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
@@ -1165,15 +1323,6 @@ function buildLevel(tr,n){
     take(P.filter(wrong),Math.round(nonRead*0.2));
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*0.3));
   }
-  if(tr==='omnas'&&ST.omnasLv===2){ // susunan soal mengikuti kisi-kisi
-    chosen.clear();synCap=99;const m=kisiQuota(P,size),tail=[];
-    for(const k in m){const L=P.filter(q=>kisiOf(q)===k);let n=m[k];
-      if(L.some(q=>q.p)){const one=k==='text'&&n>2&&L.some(q=>!q.p)?1:0;take(L,one);
-        const pq=passageQs(L,h,n-one,tr,tier);const again=pq.filter(q=>wrong(q)||fresh(q)),rest=pq.filter(q=>!again.includes(q)),p1=pq.length?pq[0].p:null;
-        const pick=[...again,...rest].sort((a,b)=>(b.p===p1)-(a.p===p1)).slice(0,n-one);tail.push(...pick.sort((a,b)=>(a.p<b.p?-1:a.p>b.p?1:Q.indexOf(a)-Q.indexOf(b))))}
-      else L.map(q=>[weight(q,focus.includes(q.t)?1.5:1),q.id]).sort((a,b)=>b[0]-a[0]).slice(0,n).forEach(x=>chosen.add(x[1]))}
-    return {focus,list:shuffle([...chosen].map(id=>byId[id])).concat(tail),tier};
-  }
   let i=0;while(chosen.size<nonRead&&i<300){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
   const pq=passageQs(P,h,focus.includes('read')?readK+2:readK,tr,tier);
   const list=shuffle([...chosen].slice(0,Math.max(size-pq.length,Math.round(size*0.6))).map(id=>byId[id])).concat(pq);
@@ -1183,16 +1332,18 @@ function buildLevel(tr,n){
 // ---------- quiz ----------
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
+function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick,...(x.w?{w:x.w}:{})}))};saveST()}
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
+  if(p.list.some(x=>byId[x.id]&&locked(byId[x.id])))return null;
+  if(paperOn(tr)&&picks(p)===0&&!p.list.some(x=>x.w||(byId[x.id]||{}).typ))return null; // susunan lama yang belum dijawab: pakai susunan baru
   return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,p.list.length-1),began:p.began,exam:isBoss(tr,p.level),
-    list:p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}})}}
+    list:p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:okText(q,t)})),pick:x.pick,w:x.w||''}})}}
 function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins(plan.list.length);
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat. Di bawah ${BOSS_DOWN}: kembali dulu ke soal tingkat sebelumnya.`:
+  const msg=plan.asli?'Ini soal asli OMNAS-15 tingkat Provinsi! 25 pilihan ganda, lalu 5 teks yang jawabannya kamu ketik sendiri.':boss&&paperOn(tr)?`Edisi Bos! 25 pilihan ganda dan 5 teks isian dalam ${mins} menit, seperti lomba sungguhan.`:boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat. Di bawah ${BOSS_DOWN}: kembali dulu ke soal tingkat sebelumnya.`:
     first?`Petualangan dimulai! Di Pulau Kata kamu akan ketemu banyak monster kata. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
@@ -1200,11 +1351,11 @@ function intro(){pageMusic();
    <div class="introhero ${boss?'boss':''}">${boss?(heroTs.length?heroTs:[...new Set(plan.list.map(q=>q.t))]).slice(0,4).map(t=>BMON(t)).join(''):heroTs.map(t=>MON(t)).join('')}</div>
    ${robi('normal',esc(msg))}
    ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
-   <p><span class="tier">${'★'.repeat(plan.tier)} ${esc(tierName(plan.tier))}</span></p>
-   <div class="chips" style="justify-content:center"><span>${PENCIL} ${plan.list.length} soal</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.iob?'<span>benar +5 · salah −1 · kosong 0</span>':''}</div>
+   <p><span class="tier">${paperOn(tr)?(plan.asli?'★★★ Soal asli OMNAS-15 Provinsi':'★★★ Setingkat OMNAS Provinsi'):'★'.repeat(plan.tier)+' '+esc(tierName(plan.tier))}</span></p>
+   <div class="chips" style="justify-content:center"><span>${PENCIL} ${paperOn(tr)?'25 pilihan ganda + 5 teks isian':plan.list.length+' soal'}</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.iob?'<span>benar +5 · salah −1 · kosong 0</span>':''}</div>
    ${canSay?`<p class="muted">Ketuk tombol ${SAY.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"')} untuk mendengar soalnya dibacakan.</p>`:''}
    <div class="row"><button class="btn big" id="go">Ayo main!</button></div><div class="pausebar"><button id="back">Kembali ke peta</button></div></div>`;
-  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
+  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:optsOf(q,plan.asli),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
   document.getElementById('back').onclick=home;
 }
 function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins(S.list.length)*60;
@@ -1221,26 +1372,67 @@ function musicQ(){if(!window.bgm)return;const m=document.getElementById('mus');c
 // ---------- event (hadiah.js): optional, a few questions from the weakest topics, big coins; does not change the latihan number ----------
 const SUBJ='e';
 function startEvent(){const x=window.HADIAH&&HADIAH.eventFor(SUBJ);if(!x||x.done)return;const E=x.E,tr=ST.track,h=history(),st=topicStats();
-  const ti=typeof tierInfo==='function'?tierInfo(tr).tier:9,P=pool(tr).filter(q=>!q.p&&(!q.d||q.d<=ti));
+  const ti=typeof tierInfo==='function'?tierInfo(tr).tier:9,P=pool(tr).filter(q=>!q.p&&!q.enc&&(!q.d||q.d<=ti));
   const weak=Object.keys(TOPICS).filter(t=>st[t]&&st[t].pct!==null&&st[t].level!=='good'&&P.some(q=>q.t===t)).sort((a,b)=>st[a].pct-st[b].pct).slice(0,3);
   const w=q=>(weak.includes(q.t)?5:1)*(h[q.id]&&!h[q.id].at(-1)?3:h[q.id]?1:1.5)*(0.5+Math.random());
   const list=P.slice().sort((a,b)=>w(b)-w(a)).slice(0,E.n);if(!list.length)return;
   S={track:tr,level:0,event:E,focus:weak,list:list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:false};renderQ();window.scrollTo(0,0)}
 document.addEventListener('click',e=>{if(!S&&e.target.closest&&e.target.closest('#hd-evgo'))startEvent()});
+// ---------- isian singkat: satu teks dengan beberapa kotak, jawabannya diketik ----------
+const normT=t=>String(t||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?;:"“”]/g,' ').replace(/\s+/g,' ').trim();
+function gradeTyp(x){const v=normT(x.w),ok=[x.q.o[0],...x.q.acc].some(a=>normT(a)===v),key={t:x.q.o[0],ok:true};
+  x.opts=ok?[key]:[key,{t:(x.w||'').trim(),ok:false}];x.pick=ok?0:1}
+function renderTyp(){
+  const p=S.list[S.i].q.p,a=S.list.findIndex(x=>x.q.p===p),G=S.list.filter(x=>x.q.p===p),end=a+G.length-1;S.i=a;
+  const pas=PASSAGES[p],graded=!S.exam&&G.every(x=>x.pick!==null),es=[...new Set(S.list.filter(x=>x.q.typ).map(x=>x.q.p))],done=S.list.filter(x=>x.pick!==null).length;
+  const byN=Object.fromEntries(G.map(x=>[x.q.n,x])),right=x=>x.pick!==null&&x.opts[x.pick].ok,good=G.filter(right).length;
+  const box=n=>{const x=byN[n];if(!x)return '';const g=graded?(right(x)?'ok':'no'):'',v=x.w||(x.pick!==null?x.opts[x.pick].t:'');
+    return `<span class="blk ${g}"><b>${n}</b><input data-n="${n}" size="${Math.max(7,Math.min(14,x.q.o[0].length+4))}" value="${esc(v)}" ${graded?'disabled':''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-label="Jawaban nomor ${n}">${g==='no'?`<em>${esc(x.q.o[0])}</em>`:''}</span>`};
+  const body=pas.text.split(/\((\d+)\) ___/).map((t,i)=>i%2?box(+t):esc(t).replace(/\n+/g,'<span class="pg"></span>')).join('');
+  const bad=graded?G.filter(x=>!right(x)):[],lastG=end===S.list.length-1;
+  app.innerHTML=`<div class="card pop">
+   <div class="qhead"><span class="qnum">Isian ${es.indexOf(p)+1}/${es.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
+    <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
+    ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${S.list.filter(right).length}</span>`}</div>
+   <div class="qtext" style="margin-top:10px;font-size:18px">${esc(ESN[pas.es][1])}</div>
+   <div class="passage isian"><h3>${esc(pas.title)}${canSay?` <button class="say" data-say="p" aria-label="Dengarkan teks">${SAY}</button>`:''}</h3>${body}</div>
+   ${graded?`<div class="fb ${bad.length?'no':'ok'}">${robi(bad.length>G.length/2?'sad':'happy',`${good} dari ${G.length} benar!`+(bad.length?' Ini jurus untuk yang belum tepat.':' Hebat sekali!'))}
+     ${bad.map(x=>`<div class="isfix"><b>(${x.q.n}) ${esc(x.q.o[0])}</b><br>${esc(x.q.e)}</div>`).join('')}</div>`:''}
+   <p class="muted" id="ismsg" style="text-align:center;font-weight:700"></p>
+   <div class="row">${S.exam&&a>0?`<button class="btn ghost" id="prev">Sebelumnya</button>`:''}
+    ${graded||S.exam?`<button class="btn" id="next">${lastG?'Selesai, lihat hasil':'Lanjut ▶'}</button>`:`<button class="btn" id="cek">Periksa jawaban</button>`}</div>
+   <div class="pausebar"><button id="pause">Istirahat dulu (lanjutkan nanti)</button></div></div>`;
+  musicQ();
+  app.querySelectorAll('.say').forEach(b=>b.onclick=()=>say(pas.title+'. '+pas.text.replace(/\(\d+\) ___/g,'___')));
+  const ins=[...app.querySelectorAll('.isian input')];
+  ins.forEach((el,k)=>{
+    el.oninput=()=>{const x=byN[el.dataset.n];x.w=el.value;
+      if(S.exam){if(el.value.trim())gradeTyp(x);else{x.pick=null;x.opts=optsOf(x.q)}}
+      if(window.HADIAH&&!x.mk){x.mk=1;HADIAH.mark()}saveProgress()};
+    el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();if(ins[k+1])ins[k+1].focus();else el.blur()}}});
+  const cek=document.getElementById('cek');let warned=false;
+  if(cek)cek.onclick=()=>{const kos=G.filter(x=>!(x.w||'').trim());
+    if(kos.length&&!warned){warned=true;document.getElementById('ismsg').textContent='Nomor '+kos.map(x=>x.q.n).join(', ')+' masih kosong. Isi dulu, atau ketuk Periksa sekali lagi.';ins.find(i=>+i.dataset.n===kos[0].q.n).focus();return}
+    G.forEach(gradeTyp);saveProgress();const c=G.filter(right).length;beep(c>=G.length/2);if(c){confetti(6*c);coinPop(c)}renderQ()};
+  const nx=document.getElementById('next');if(nx)nx.onclick=()=>{if(canSay)speechSynthesis.cancel();if(lastG){finish();return}S.i=end+1;saveProgress();renderQ();window.scrollTo(0,0)};
+  const pv=document.getElementById('prev');if(pv)pv.onclick=()=>{S.i=a-1;saveProgress();renderQ();window.scrollTo(0,0)};
+  document.getElementById('pause').onclick=()=>{if(canSay)speechSynthesis.cancel();clearInterval(window._tick);saveProgress();S=null;home()};
+}
 function renderQ(){
+  if(S.list[S.i].q.typ){renderTyp();return}
   const it=S.list[S.i],q=it.q,ans=it.pick!==null,showFb=ans&&!S.exam,done=S.list.filter(x=>x.pick!==null).length;
   const pas=q.p?PASSAGES[q.p]:null;
   const streak=(()=>{let k=0;for(let j=S.i;j>=0;j--){const x=S.list[j];if(x.pick===null)continue;if(x.opts[x.pick].ok)k++;else break}return k})();
   const long=it.opts.some(o=>o.t.length>14);
   const coins=S.exam?null:S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length*(S.event?S.event.pts:1),justOk=ans&&!S.exam&&it.opts[it.pick].ok;
   app.innerHTML=`<div class="card pop">
-   <div class="qhead"><span class="qnum">${S.event?'⚡ ':''}Soal ${S.i+1}/${S.list.length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
+   <div class="qhead"><span class="qnum">${S.event?'⚡ ':''}Soal ${S.i+1}/${S.list.filter(x=>!x.q.typ).length}</span>${window.bgm?`<button class="mus" id="mus">${MNOTE}</button>`:''}
     <div class="prog"><div class="bar"><i style="width:${100*done/S.list.length}%;background:linear-gradient(90deg,var(--sun),var(--org))"></i></div></div>
     ${S.exam?`<span class="timer" id="tm">${fmt(Math.max(0,S.limit-Math.floor((Date.now()-S.began)/1000)))}</span>`:`<span class="coins">${COIN}${coins}</span>`}</div>
    <div class="battle ${justOk?'hit':''} ${S.exam?'bossb':''}">${S.exam?BMON(q.t):MON(q.t,justOk?'happy':null)}<div class="who"><b>${esc(S.exam?bossName(q.t):monName(q.t))}</b><span>${esc(TOPICS[q.t])} · ${'★'.repeat(q.d||2)}</span></div>${streak>=3&&!S.exam?`<span class="combo">Kombo ${streak}!</span>`:''}</div>
    ${pas?`<div class="passage" style="margin-top:10px"><h3>${esc(pas.title)}${canSay?` <button class="say" data-say="p" aria-label="Dengarkan teks">${SAY}</button>`:''}</h3>${esc(pas.text)}</div>`:''}
    <div class="qtext" style="margin-top:10px">${canSay?`<button class="say" data-say="q" aria-label="Dengarkan soal">${SAY}</button>`:''}${esc(q.q)}</div>
-   <div class="opts ${long?'long':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
+   <div class="opts ${long?'long':it.opts.some(o=>/\S{8}/.test(o.t))?'mid':''}">${it.opts.map((o,k)=>{let c='opt';if(ans){if(showFb&&o.ok)c+=' right';if(k===it.pick)c+=showFb?(o.ok?'':' wrong'):' sel'}
      return `<button class="${c}" data-k="${k}" ${showFb?'disabled':''}><span class="k">${'ABCD'[k]}</span><span>${esc(o.t)}</span></button>`}).join('')}</div>
    ${showFb?(()=>{const ok=it.opts[it.pick].ok;return `<div class="fb ${ok?'ok':'no'}">${robi(ok?'happy':'sad',ok?esc(PRAISE[S.i%PRAISE.length])+(streak>=3?` ${streak} benar berturut-turut!`:''):'Belum tepat, tidak apa-apa! Ikuti jurusnya satu per satu, ya.')}
      ${ok?`<details class="how"><summary>Lihat kenapa benar</summary>${stepsHTML(q,false)}</details>`:ingatHTML(q.t)+stepsHTML(q,true,q.o[0])}
@@ -1265,6 +1457,7 @@ function finish(){
   if(S.event){const E=S.event,c=S.list.filter(x=>x.pick!==null&&x.opts[x.pick].ok).length,n=S.list.length;S=null;pageMusic();
     const r=window.HADIAH?HADIAH.eventDone(SUBJ,c,n):{c,n,coins:0};app.innerHTML=HADIAH.eventResultHTML(r,E,robi(c>=n-1?'happy':'normal',c>=n-1?'Hebat! Monster kuatnya mulai kalah!':'Bagus, kamu sudah berani ikut event!'),COIN);
     if(c>=Math.ceil(n/2))confetti(60);beep(c>=Math.ceil(n/2));document.getElementById('hd-home').onclick=home;window.scrollTo(0,0);try{HADIAH.celebrate(true)}catch(e){}return}
+  if(S.exam)S.list.forEach(x=>{if(x.q.typ&&x.pick===null&&(x.w||'').trim())gradeTyp(x)});
   const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
   const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
   store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const ti=tierInfo(a.track),te=ti.ev[a.id]||{};const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+'\nTingkat soal: '+tierName(te.tier||ti.tier)+(te.n?' (benar '+te.pct+'% di soal tingkat ini)':'')+(te.up?'\nNAIK ke '+tierName(te.after)+'!':''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
@@ -1276,7 +1469,7 @@ function showResult(a,fresh){pageMusic();
   const tr=trackOf(a),T=TRACKS[tr],c=a.items.filter(x=>x.ok).length,pct=pctOf(a),sr=stars(pct),byT=analyse(a.items);
   const nextPlan=fresh?buildLevel(tr,a.level+1):null,ti=tierInfo(tr),te=ti.ev[a.id];
   if(fresh){if(sr>=2||(te&&te.up))confetti(te&&te.up?120:60);beep(sr>=1)}
-  const wrong=a.items.filter(x=>!x.ok&&byId[x.q]),blank=a.items.filter(x=>!x.a).length;
+  const wrong=a.items.filter(x=>!x.ok&&byId[x.q]&&!locked(byId[x.q])),blank=a.items.filter(x=>!x.a).length;
   const iobScore=5*c-(a.items.length-c-blank);
   app.innerHTML=`<div class="card pop" style="text-align:center">
     ${robi(sr>=2?'happy':sr===1?'normal':'sad',esc(sr===3?'Sempurna! Kamu juara Pulau Kata!':sr===2?'Bagus sekali! Monsternya kalah!':sr===1?'Lumayan! Kita latih lagi monster yang masih kuat, ya.':'Tidak apa-apa, pahlawan juga pernah kalah. Yuk coba lagi!'))}
@@ -1322,7 +1515,7 @@ function encode(){
     const W=it.some(x=>QI[x.q]>647)?3:2;parts.push((W>2?'A':'a')+TC[trackOf(a)]+b36(a.level)+'-'+b36(Math.floor(a.at/1000))+'-'+b36(a.secs||0)+'-'+it.map(x=>b36(QI[x.q]*2+(x.ok?1:0),W)).join(''))}
   for(const tr in ST.progress){const p=ST.progress[tr];if(!p||!p.list||p.level!==nextLevel(tr))continue;
     parts.push('P'+TC[tr]+b36(p.level)+'-'+b36(p.i||0)+'-'+b36(Math.floor((p.began||Date.now())/1000))+'-'+p.list.filter(x=>QI[x.id]!==undefined).map(x=>{const q=byId[x.id];
-      const k=x.pick===null||x.pick===undefined?4:q.o.indexOf(x.o[x.pick]);return b36(QI[x.id]*5+(k<0?4:k),3)}).join(''))}
+      const k=x.pick===null||x.pick===undefined?4:q.typ?x.pick:q.o.indexOf(x.o[x.pick]);return b36(QI[x.id]*5+(k<0?4:k),3)}).join(''))}
   return parts.join('.');
 }
 function decode(code){
@@ -1336,7 +1529,7 @@ function decode(code){
     if(kind==='a'){const at=parseInt(x,36)*1000;
       out.attempts.push({id:'k'+TC[tr]+h+x,at,track:tr,level:lvl,mode:'level',secs:parseInt(y,36)||0,items:pairs.map(s=>{const n=parseInt(s,36),q=Q[n>>1];return q?{q:q.id,ok:n&1,a:''}:null}).filter(Boolean)})}
     if(kind==='a'||!pairs.length)continue;
-    const list=pairs.map(s=>{const n=parseInt(s,36),q=Q[Math.floor(n/5)],k=n%5;if(!q)return null;const o=shuffle(q.o);return {id:q.id,o,pick:k===4?null:o.indexOf(q.o[k])}}).filter(Boolean);
+    const list=pairs.map(s=>{const n=parseInt(s,36),q=Q[Math.floor(n/5)],k=n%5;if(!q)return null;if(q.typ)return {id:q.id,o:k===1?[q.o[0],'(salah)']:[q.o[0]],pick:k===4?null:k};const o=shuffle(q.o);return {id:q.id,o,pick:k===4?null:o.indexOf(q.o[k])}}).filter(Boolean);
     out.progress[tr]={level:lvl,i:parseInt(x,36)||0,began:parseInt(y,36)*1000,focus:[],list};
   }
   return out;
@@ -1408,6 +1601,20 @@ function wireBackup(){
 }
 
 // ---------- home / map ----------
+// Naskah asli OMNAS-15 dibuka satu kali dengan kode dari orang tua, lalu tersimpan di perangkat ini
+const paketBox=()=>!Q.some(locked)?`<div class="tierbox"><b>★★★ Setingkat OMNAS Provinsi</b><div class="muted">${paperNext()?'Latihan berikutnya: soal asli OMNAS-15!':'25 pilihan ganda + 5 teks isian, seperti lomba.'}</div></div>`:
+  `<div class="tierbox"><b>🔒 Soal asli OMNAS-15</b><div class="muted">Minta Ibu mengetik kodenya di sini. Cukup satu kali.</div><div class="row" style="margin-top:8px"><input id="pkc" class="pkc" maxlength="12" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="Kode" aria-label="Kode soal asli"><button class="btn alt" id="pkgo">Buka</button></div><div class="muted" id="pkm"></div></div>`;
+async function unlockPaket(code){
+  const B=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),K=window.PAKET;
+  const pw=await crypto.subtle.importKey('raw',new TextEncoder().encode(String(code).toUpperCase().replace(/[^A-Z0-9]/g,'')),'PBKDF2',false,['deriveKey']);
+  const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:B(K.s),iterations:250000,hash:'SHA-256'},pw,{name:'AES-GCM',length:256},false,['decrypt']);
+  const D=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:B(K.i)},key,B(K.d))));
+  try{localStorage.setItem(PAKKEY,JSON.stringify(D))}catch(e){}
+  idbPut(PAKKEY,D);openPaket(D)}
+function wirePaket(){const g=document.getElementById('pkgo');if(!g)return;
+  g.onclick=async()=>{const m=document.getElementById('pkm');m.textContent='Membuka…';
+    try{await unlockPaket(document.getElementById('pkc').value);confetti(40);beep(true);home()}catch(e){m.textContent='Kodenya belum cocok. Coba periksa lagi hurufnya.'}}}
+if(Q.some(locked))idbGet(PAKKEY).then(D=>{if(!D||!D.M||!Q.some(locked))return;openPaket(D);try{localStorage.setItem(PAKKEY,JSON.stringify(D))}catch(e){}if(!S&&document.getElementById('pkc'))home()});
 function home(){pageMusic();
   S=null;const tr=ST.track,T=TRACKS[tr],ls=levels(tr),n=nextLevel(tr),st=topicStats(),inprog=loadProgress(tr);
   const best={};for(const a of ls)best[a.level]=a;
@@ -1420,7 +1627,7 @@ function home(){pageMusic();
   <div class="card">${robi('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}</p>
    ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
-   ${(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
+   ${paperOn(tr)?paketBox():(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
    <div class="map world" id="map" style="padding-top:52px"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
       ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
@@ -1438,7 +1645,7 @@ function home(){pageMusic();
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat hasil dan jurusnya lagi.</p></details>`:''}
   ${backupCard()}`;
   document.getElementById('go').onclick=()=>{if(SYNC!=='pending')intro()};
-  wireBackup();
+  wireBackup();wirePaket();
   app.querySelectorAll('.trk').forEach(b=>b.onclick=()=>{ST.track=b.dataset.tr;saveST();home()});
   app.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{ST.omnasLv=+b.dataset.lv;saveST();home()});
   app.querySelectorAll('.node').forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===n)intro();else if(best[l])showResult(best[l],false)});
