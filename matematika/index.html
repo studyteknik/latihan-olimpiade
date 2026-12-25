@@ -9,10 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<script src="../notify.js?v=7"></script>
+<script src="../notify.js?v=8"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=4"></script>
 <script src="../belajar.js?v=1"></script>
+<script src="../bertahap.js?v=1"></script>
 <script src="materi.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
@@ -1156,10 +1157,10 @@ const availUnits=tr=>[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b);
 // Bos = ujian tingkat (sejak 23 Des 2026): soal lebih susah; nilai 70+ naik tingkat (materi baru ekstra, tahap IOB naik),
 // di bawah 50 kembali ke tingkat sebelumnya (satu materi terakhir ditutup lagi, tahap IOB turun).
 const BOSS_TEST_FROM=Date.UTC(2026,11,23),BOSS_UP=70,BOSS_DOWN=50;
-const bossTest=a=>a.mode==='boss'&&a.at>=BOSS_TEST_FROM;
+const bossTest=a=>a.mode==='boss'&&a.at>=BOSS_TEST_FROM&&!a.st; // latihan bertahap (a.st) tidak mengubah tingkat
 function ladder(tr){ // one new unit per Latihan finished with nilai >= 60; Bos: +2 at 70+, -1 below 50
   const done=store.attempts.filter(a=>trackOf(a)===tr&&a.level).sort((x,y)=>x.at-y.at);
-  let g=0;for(const a of done){const p=pctOf(a);g=bossTest(a)?(p>=BOSS_UP?g+2:p<BOSS_DOWN?Math.max(0,g-1):g):p>=60?g+1:g}
+  let g=0;for(const a of done){if(a.st)continue;const p=pctOf(a);g=bossTest(a)?(p>=BOSS_UP?g+2:p<BOSS_DOWN?Math.max(0,g-1):g):p>=60?g+1:g}
   const good=g,av=availUnits(tr),on=av.slice(0,1+good);
   const seen=new Set();for(const a of done)for(const it of a.items){const q=byId[it.q];if(q)seen.add(unitOf(q))}
   const last=on[on.length-1],fresh=last>0&&!seen.has(last)?last:null;
@@ -1171,7 +1172,7 @@ const saveST=()=>{ST.upd=Date.now();const v=JSON.stringify(ST);try{localStorage.
 const trackOf=a=>a.track||'umum';
 // Tahap IOB: 1 Rising Star, 2 Preliminary, 3 Challenge. Naik satu tahap setelah 2 latihan IOB berturut-turut bernilai 70 ke atas (tidak pernah turun).
 const IOBST=['','🥉 Rising Star','🥈 Preliminary','🥇 Challenge'];
-function iobStage(){let s=1,run=0;for(const a of store.attempts.filter(a=>trackOf(a)==='iob'&&a.level).sort((x,y)=>x.at-y.at)){
+function iobStage(){let s=1,run=0;for(const a of store.attempts.filter(a=>trackOf(a)==='iob'&&a.level&&!a.st).sort((x,y)=>x.at-y.at)){
   if(bossTest(a)){const p=pctOf(a);run=0;if(p>=BOSS_UP&&s<3)s++;else if(p<BOSS_DOWN&&s>1)s--;continue}
   if(pctOf(a)>=70){if(++run>=2&&s<3){s++;run=0}}else run=0}return {stage:s,run}}
 const ibOf=q=>q.ib||1;
@@ -1217,7 +1218,12 @@ function kisiQuota(P,size){const st=kisiStats(),have={};for(const q of P){const 
 const kisiTable=()=>{const st=kisiStats();return `<p style="margin:14px 0 4px"><b>Kisi-kisi Final Provinsi OMNAS-16 (Level 2)</b></p>
    <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.keys(KISI).map(k=>`<tr><td>${esc(KISI[k][0])}</td><td class="r">${st[k].n?`<b style="color:var(--${st[k].pct<70?'bad':'ok'})">${st[k].pct}%</b> dari ${st[k].recent.length} soal`:'belum ada'}</td></tr>`).join('')}</table>
    <p class="muted">Dihitung dari 20 jawaban terakhir di tiap materi. Pulau OMNAS-16 hanya berisi materi ini, dan materi yang lemah otomatis lebih sering muncul.</p>`};
+// ---------- latihan bertahap kalau nilai sangat rendah (../bertahap.js) ----------
+const BT=BERTAHAP({esc,TOPICS,byId,trackOf,pctOf,shuffle,history,robi,MON,monName,attempts:()=>store.attempts,stats:()=>topicStats(),
+  pool:tr=>{const f=ladder(tr).fresh;return pool(tr).filter(q=>!f||unitOf(q)!==f)}});
 function buildLevel(tr,n){
+  const g=BT.next(tr);if(g){const ib=iobStage().stage;return {focus:g.a,st:BT.simpan(g),
+    list:BT.build(tr,g,isBoss(tr,n)?TRACKS[tr].bossSize:TRACKS[tr].size,(q,a)=>(own(q,tr)?(a?1:2):1)*(q.lv>1||(tr==='iob'&&q.tr==='iob'&&ibOf(q)===ib&&ib>1)?(a?0.3:0.7):1))}}
   const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n);
   const size=boss?T.bossSize:T.size,readK=T.read,nonRead=size-readK;
   const fresh=q=>!h[q.id],wrong=q=>h[q.id]&&!h[q.id].at(-1);
@@ -1271,30 +1277,31 @@ const BJR=(()=>{const M=MATERI_M({PIC,VIZ,PAL,num,svgW,T}),of={};for(const k in 
 // ---------- quiz ----------
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function saveProgress(){if(S&&!S.event)ST.progress[S.track]={upd:Date.now(),level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
+function saveProgress(){if(S&&!S.event)ST.progress[S.track]={upd:Date.now(),level:S.level,focus:S.focus,i:S.i,began:S.began,...(S.st?{st:S.st}:{}),list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick}))};saveST()}
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
+  if(!p.st&&!p.list.some(x=>x.pick!=null)&&BT.next(tr))return null; // belum dijawab: susun ulang jadi latihan bertahap
   const list=p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}});if(!list.length)return null;
-  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),list}}
+  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),st:p.st,list}}
 function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
   const first=n===1&&!plan.focus.length;
-  const msg=boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
+  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
     first?`Petualangan dimulai! Di sini kamu akan ketemu banyak monster materi. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
    <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
    <div class="introhero ${boss?'boss':''}">${boss?(heroTs.length?heroTs:[...new Set(plan.list.map(q=>q.t))]).slice(0,4).map(t=>BMON(t)).join(''):heroTs.map(t=>MON(t)).join('')}</div>
    ${robi('normal',esc(msg))}
-   ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
-   ${tr==='iob'?`<p style="font-size:14px;margin:4px 0"><b>🏆 ${esc(iobLine())}</b></p>`:''}
-   ${(()=>{const L=ladder(tr);return `<p class="muted" style="font-size:14px">Materi yang sudah dibuka: ${L.count} dari ${L.total}. ${L.fresh?'':L.held?'Materi baru menunggu sampai nilai latihan 60 ke atas, jadi latihan ini mengulang materi yang sudah ada.':L.next!=null?'Materi berikutnya: '+esc(UNITS[L.next].name)+'.':''}</p>
+   ${plan.st?`<div class="bt" style="text-align:left">${BT.daftar(plan.st)}</div>`:plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
+   ${tr==='iob'&&!plan.st?`<p style="font-size:14px;margin:4px 0"><b>🏆 ${esc(iobLine())}</b></p>`:''}
+   ${plan.st?'':(()=>{const L=ladder(tr);return `<p class="muted" style="font-size:14px">Materi yang sudah dibuka: ${L.count} dari ${L.total}. ${L.fresh?'':L.held?'Materi baru menunggu sampai nilai latihan 60 ke atas, jadi latihan ini mengulang materi yang sudah ada.':L.next!=null?'Materi berikutnya: '+esc(UNITS[L.next].name)+'.':''}</p>
    ${L.fresh?`<div class="kenal" style="text-align:left"><b>Materi baru hari ini: ${esc(UNITS[L.fresh].name)}</b> (${esc(UNITS[L.fresh].kelas)}). Mau belajar dulu sebelum mengerjakan soalnya?<div class="row"><button class="btn alt" id="learn">Pelajari materinya dulu</button></div></div>`:''}`})()}
    <div class="chips" style="justify-content:center"><span>${PENCIL} ${plan.list.length} soal</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.score?`<span>benar +${T.score[0]} · salah −${T.score[1]} · kosong 0</span>`:''}</div>
    <p class="muted">Siapkan kertas coretan dan pensil, ya!</p>
    <div class="row"><button class="btn big" id="go">Ayo main!</button></div><div class="pausebar"><button id="back">Kembali ke peta</button></div></div>`;
-  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Matematika',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
+  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:shuffle(q.o.map((t,i)=>({t,ok:i===0}))),pick:null})),i:0,began:Date.now(),exam:boss,st:plan.st};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Matematika',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
   document.getElementById('back').onclick=home;
   const ln=document.getElementById('learn');if(ln)ln.onclick=()=>lesson(ladder(tr).fresh,intro);
 }
@@ -1357,8 +1364,8 @@ function finish(){
     const r=window.HADIAH?HADIAH.eventDone(SUBJ,c,n):{c,n,coins:0};app.innerHTML=HADIAH.eventResultHTML(r,E,robi(c>=n-1?'happy':'normal',c>=n-1?'Hebat! Monster kuatnya mulai kalah!':'Bagus, kamu sudah berani ikut event!'),COIN);
     if(c>=Math.ceil(n/2))confetti(60);beep(c>=Math.ceil(n/2));document.getElementById('hd-home').onclick=home;window.scrollTo(0,0);try{HADIAH.celebrate(true)}catch(e){}return}
   const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
-  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
-  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Matematika: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000),...(S.st?{st:S.st}:{})};
+  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Matematika: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+BT.email(a,BT.next(a.track)),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
   delete ST.progress[S.track];S=null;saveST();
   showResult(a,true);
   try{window.HADIAH&&HADIAH.celebrate()}catch(e){}
@@ -1374,12 +1381,13 @@ function showResult(a,fresh,quiet){pageMusic();
     <h2>Latihan ${a.level} selesai!</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div><div class="bigstars">${[0,1,2].map(i=>STAR(i<sr)).join('')}</div>
     <div class="big">${c}/${a.items.length}</div><div class="coins" style="justify-content:center;margin:4px 0">${COIN} +${c} koin</div><div class="muted">Nilai ${pct} · waktu ${fmt(a.secs||0)}${T.score?` · skor ${esc(T.name)} ${sc} dari ${T.score[0]*a.items.length}`:''}</div></div>
    ${bossTest(a)?`<div class="card">${pct>=BOSS_UP?robi('happy',esc('Bos kalah! Kamu naik tingkat: materi baru terbuka'+(tr==='iob'?' dan tahap IOB naik':'')+'.')):pct<BOSS_DOWN?robi('normal',esc('Bosnya masih kuat (nilai '+pct+'). Kita kembali ke materi sebelumnya dulu supaya makin jago, lalu tantang Bos lagi!')):`<p>Ujian Bos: nilai ${pct}. Butuh ${BOSS_UP} untuk naik tingkat. Tingkatmu tetap.</p>`}</div>`:''}
+   ${fresh?BT.hasil(a,nextPlan.st?BT.next(tr):null):''}
    ${BJR.offerHTML(a,pct)}
    <div class="card"><h2>Hasil melawan monster</h2>
     <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
     <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
-    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
+    ${nextPlan&&!nextPlan.st&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(TOPICS[t])).join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
    ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari: ${esc(PASSAGES[q.p].title)}</div>`:''}<div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${q.kenal?`<div class="kenal"><b>Ingat:</b> ${esc(q.kenal)}</div>`:''}${q.vq?viz(q.v):''}${ingatHTML(q.t)}
     <div>Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}${LESSONS[unitOf(q)]?`<button class="btn ghost learnq" data-u="${unitOf(q)}" style="margin-top:8px">Pelajari materinya: ${esc(UNITS[unitOf(q)].name)}</button>`:''}</li>`}).join('')}</ol></div>`:''}
    <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
@@ -1425,12 +1433,12 @@ const lastAct=()=>Math.max(ST.upd||0,...store.attempts.map(a=>a.at||0),EPOCH);
 function makeCode(){
   const bits=[];const w=(v,n)=>{for(let k=n-1;k>=0;k--)bits.push((v>>k)&1)};
   const t=lastAct(),d=new Date(t),day=Math.max(0,Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-EPOCH)/864e5));
-  w(2,4);w(Math.min(day,16383),14);w(d.getHours()*60+d.getMinutes(),11);
+  w(3,4);w(Math.min(day,16383),14);w(d.getHours()*60+d.getMinutes(),11);
   const at=store.attempts.filter(a=>a.level&&TRK.includes(trackOf(a))).slice(-120);w(at.length,7);
-  for(const a of at){w(TRK.indexOf(trackOf(a)),2);w(Math.min(a.level,127),7);w(pctOf(a),7)}
+  for(const a of at){w(TRK.indexOf(trackOf(a)),2);w(Math.min(a.level,127),7);w(pctOf(a),7);w(a.st?1:0,1)}
   const st=topicStats();for(const k of TKS){const r=st[k].recent;w(r.filter(x=>x).length,5);w(r.length,5)}
   w(Math.max(0,TRK.indexOf(ST.track)),2);
-  for(const tr of TRK){const p=ST.progress[tr];const ok=p&&p.level===nextLevel(tr)&&p.list&&p.list.length;w(ok?1:0,1);if(!ok)continue;
+  for(const tr of TRK){const p=ST.progress[tr];const ok=p&&p.level===nextLevel(tr)&&p.list&&p.list.length;w(ok?1:0,1);if(!ok)continue;w(p.st?1:0,1);
     const L=p.list.filter(x=>QI[x.id]!==undefined).slice(0,31);w(Math.min(p.i||0,L.length-1),5);w(L.length,5);
     for(const x of L){const q=byId[x.id];w(QI[x.id],10);w(x.pick===null||x.pick===undefined?7:q.o.indexOf(x.o[x.pick]),3)}}
   let sum=0;for(let k=0;k<bits.length;k++)sum=(sum+bits[k]*(k%7+1))%256;w(sum,8);
@@ -1441,20 +1449,20 @@ function decodeCode(txt){try{
   const cs=t.toUpperCase().replace(/[^0-9A-Z]/g,'');const bits=[];
   for(const ch of cs){const v=AB.indexOf(ch);if(v<0)return null;for(let k=4;k>=0;k--)bits.push((v>>k)&1)}
   let pos=0;const r=n=>{let v=0;for(let k=0;k<n;k++){if(pos>=bits.length)throw 0;v=v*2+bits[pos++]}return v};
-  const ver=r(4);if(ver!==1&&ver!==2)return null;let when=null;
-  if(ver===2){const day=r(14),min=r(11);when=EPOCH+day*864e5;const d=new Date(when);d.setHours(0,min,0,0);when=d.getTime()}
+  const ver=r(4);if(ver<1||ver>3)return null;let when=null;
+  if(ver>=2){const day=r(14),min=r(11);when=EPOCH+day*864e5;const d=new Date(when);d.setHours(0,min,0,0);when=d.getTime()}
   const atts=[];const na=r(7);
-  for(let k=0;k<na;k++)atts.push({id:'syn'+k+Date.now().toString(36),at:Date.now()-(na-k)*60000,track:TRK[r(2)],level:r(7),pct:r(7),items:[],syn:1});
+  for(let k=0;k<na;k++)atts.push({id:'syn'+k+Date.now().toString(36),at:Date.now()-(na-k)*60000,track:TRK[r(2)],level:r(7),pct:r(7),items:[],syn:1,...(ver>=3&&r(1)?{st:{}}:{})});
   const base={};for(const k of TKS){const ok=r(5),n=r(5);base[k]=Array(n).fill(0).map((_,j)=>j<ok?1:0)}
   const track=TRK[r(2)];const prog={};
-  for(const tr of TRK){if(!r(1))continue;const i=r(5),n=r(5),list=[];
+  for(const tr of TRK){if(!r(1))continue;const bt=ver>=3&&r(1),i=r(5),n=r(5),list=[];
     for(let k=0;k<n;k++){const q=Q[r(10)],pk=r(3);if(!q)return null;const o=shuffle(q.o);list.push({id:q.id,o,pick:pk===7?null:o.indexOf(q.o[pk])})}
-    prog[tr]={i,list}}
+    prog[tr]={i,list,...(bt?{st:{}}:{})}}
   const end=pos;let sum=0;for(let k=0;k<end;k++)sum=(sum+bits[k]*(k%7+1))%256;if(r(8)!==sum)return null;
   return {atts,base,track,prog,when}}catch(e){return null}}
 function useCode(txt){const c=decodeCode(txt);if(!c)return false;
   store={attempts:c.atts,base:c.base};const lv=tr=>{const l=c.atts.filter(a=>a.track===tr);return l.length?Math.max(...l.map(a=>a.level))+1:1};
-  ST={track:c.track,progress:{},upd:Date.now()};for(const tr in c.prog)ST.progress[tr]={upd:Date.now(),level:lv(tr),focus:[],i:c.prog[tr].i,began:Date.now(),list:c.prog[tr].list};
+  ST={track:c.track,progress:{},upd:Date.now()};for(const tr in c.prog)ST.progress[tr]={upd:Date.now(),level:lv(tr),focus:[],i:c.prog[tr].i,began:Date.now(),list:c.prog[tr].list,...(c.prog[tr].st?{st:c.prog[tr].st}:{})};
   saveLocal();saveST();if(ready){for(const a of c.atts)pushRemote(a)}return true}
 
 // ---------- parent view: read-only report from a code or a #lihat- link (never touches this device's own progress) ----------
@@ -1467,7 +1475,7 @@ function report(c,raw){
   const weak=TKS.filter(k=>lvl(st[k])==='weak').sort((a,b)=>st[a].pct-st[b].pct),good=TKS.filter(k=>lvl(st[k])==='good');
   const fmtD=t=>new Date(t).toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const rows=TRK.map(tr=>{const as=c.atts.filter(a=>a.track===tr).sort((x,y)=>x.level-y.level),p=c.prog[tr];if(!as.length&&!p)return '';
-    const avail=[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b),good=as.filter(a=>a.pct>=60).length,on=Math.min(avail.length,1+good);
+    const avail=[...new Set(rawPool(tr).map(unitOf))].sort((a,b)=>a-b),good=as.filter(a=>a.pct>=60&&!a.st).length,on=Math.min(avail.length,1+good);
     const ans=p?p.list.filter(x=>x.pick!==null):[],ok=p?ans.filter(x=>{const q=byId[x.id];return x.o[x.pick]===q.o[0]}).length:0;
     return `<div class="rtrack"><h3>${esc(TRACKS[tr].name)}</h3>
      <p>${as.length?`Latihan selesai: <b>${as.length}</b> · nilai: ${as.map(a=>`<span class="pill ${a.pct>=70?'g':a.pct>=60?'':'w'}">L${a.level}: ${a.pct}</span>`).join(' ')}`:'Belum ada latihan yang selesai.'}</p>
@@ -1501,6 +1509,7 @@ function home(){pageMusic();
   app.innerHTML=warn+(window.HADIAH?HADIAH.eventBanner(SUBJ):'')+`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
   <div class="card">${robi('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}${(()=>{const L=ladder(tr);return ` · Materi dibuka: ${L.count} dari ${L.total}`})()}${tr==='iob'?'<br><b>'+esc(iobLine())+'</b>':''}</p>
+   ${BT.peta(tr)}
    <div class="map world" id="map" style="padding-top:52px"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
       ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>
