@@ -36,7 +36,7 @@
     var m=/Benar (\d+) dari (\d+)(?: \((\d+) kosong\))?.*?waktu (\d+) menit/.exec(body||'')||[];
     var pc=/(\d+)%/.exec(title);
     return {at:Date.now(),sub:subj(title),what:lines[0]||'',pc:pc?+pc[1]:null,c:+m[1]||0,n:+m[2]||0,bl:+m[3]||0,min:+m[4]||0,
-      good:list(g(/^Sudah bagus:/)),weak:list(g(/^Perlu dilatih:/)),tier:g(/^Tingkat soal:/).replace(/^Tingkat soal:\s*/,''),up:g(/^NAIK ke/),sent:false};
+      good:list(g(/^Sudah bagus:/)),weak:list(g(/^Perlu dilatih:/)),tier:g(/^Tingkat soal:/).replace(/^Tingkat soal:\s*/,''),up:g(/^NAIK ke/),step:g(/^Latihan bertahap:/),sent:false};
   }
   window.notifyParent=function(title,body){
     title=String(title||'');var L=loadLog(),d=day(L,dayKey());
@@ -82,6 +82,7 @@
       if(weak.length){an.push('  Perlu dilatih: '+weak.join(', '));allWeak=allWeak.concat(weak.slice(0,2))}
       if(a.length>1){var f=a[0].pc,l=a[a.length-1].pc;if(l-f>=10)an.push('  Nilainya naik dari sesi pertama ('+f+') ke sesi terakhir ('+l+'), tanda dia belajar dari kesalahan.');else if(f-l>=10)an.push('  Nilainya turun dari sesi pertama ('+f+') ke sesi terakhir ('+l+'), mungkin sudah lelah.')}
       a.forEach(function(x){if(x.up)an.push('  '+x.up.replace(/^NAIK/,'Naik tingkat soal')+' Hebat!')});
+      var step=a.filter(function(x){return x.step}).pop();if(step)an.push('  '+step.step);
       var tier=a.filter(function(x){return x.tier}).pop();if(tier&&!tier.up)an.push('  Tingkat soal sekarang: '+tier.tier);
     });
     var bl=0,n=0,fast=ss.filter(function(x){return x.n&&x.min*60/x.n<20&&x.pc!=null&&x.pc<70});ss.forEach(function(x){bl+=x.bl;n+=x.n});

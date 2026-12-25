@@ -9,10 +9,11 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<script src="../notify.js?v=7"></script>
+<script src="../notify.js?v=8"></script>
 <script src="../music.js?v=2"></script>
 <script src="../hadiah.js?v=4"></script>
 <script src="../belajar.js?v=1"></script>
+<script src="../bertahap.js?v=1"></script>
 <script src="materi.js?v=1"></script>
 <script src="paket.js?v=2"></script>
 
@@ -1237,7 +1238,8 @@ function tierInfo(tr,atts){
   if(paperOn(tr))return {tier:3,streak:0,ev:{}}; // selalu setingkat naskah lomba
   let t=tr==='omnas'&&ST.omnasLv===3?3:1,streak=0;const ev={},t0=t;
   const ls=(atts||store.attempts).filter(a=>a.level&&trackOf(a)===tr).sort((x,y)=>x.level-y.level||x.at-y.at);
-  for(const a of ls){const it=a.items.filter(x=>byId[x.q]&&byId[x.q].d>=t),k=it.filter(x=>x.ok).length,n=it.length;
+  for(const a of ls){if(a.st)continue; // latihan bertahap tidak mengubah tingkat
+    const it=a.items.filter(x=>byId[x.q]&&byId[x.q].d>=t),k=it.filter(x=>x.ok).length,n=it.length;
     const pct=n?Math.round(100*k/n):null,counted=n>=TIER_MIN,pass=counted&&pct>=TIER_PASS;
     const e={tier:t,k,n,pct,pass,counted,up:false};
     if(a.mode==='boss'&&a.at>=BOSS_TEST_FROM){ // Bos = ujian tingkat: 70+ naik, di bawah 50 kembali ke tingkat sebelumnya
@@ -1292,7 +1294,16 @@ function buildPaper(){
 const okText=(q,t)=>t===q.o[0]||(q.also||[]).includes(t);
 const optsOf=(q,asli)=>{const o=q.o.map(t=>({t,ok:okText(q,t)}));return q.typ?o:asli&&q.org?q.org.map(t=>o.find(x=>x.t===t)):shuffle(o)};
 // Build Latihan n of a track from the analysis of all earlier Latihan
+// ---------- latihan bertahap kalau nilai sangat rendah (../bertahap.js) ----------
+const BT=BERTAHAP({esc,TOPICS,byId,trackOf,pctOf,shuffle,history,robi,MON,monName,attempts:()=>store.attempts,stats:()=>topicStats(),
+  pool:pool});
 function buildLevel(tr,n){
+  const g=BT.next(tr);if(g){const ti=tierInfo(tr).tier,t=paperOn(tr)?2:ti; // materi yang dilatih mulai dari soal yang lebih mudah
+    const list=BT.build(tr,g,isBoss(tr,n)&&!paperOn(tr)?TRACKS[tr].bossSize:TRACKS[tr].size,(q,a)=>{const d=q.d||2;return (own(q,tr)&&!a?1.5:1)*(d>t?0.25:d===t?(a?2:3):(a?3:1.5))});
+    if(paperOn(tr)&&!g.mulai&&g.nilai>=70){ // sudah lancar: tambah satu teks isian dari materi yang dikuasai
+      const h=history(),ps=[...new Set(pool(tr).filter(q=>q.typ&&g.k.includes(q.t)).map(q=>q.p))].map(p=>{const qs=Q.filter(q=>q.p===p);return [qs.filter(q=>h[q.id]).length+Math.random(),qs]}).sort((a,b)=>a[0]-b[0]);
+      if(ps.length)list.push(...ps[0][1])}
+    return {focus:g.a,st:BT.simpan(g),list,tier:ti}}
   if(paperOn(tr))return buildPaper();
   const T=TRACKS[tr],P=pool(tr),h=history(),st=topicStats(),boss=isBoss(tr,n),tier=tierInfo(tr).tier;
   const tw=q=>{const d=q.d||2;return d===tier?3:d===tier-1?1:d===tier+1?(boss?3.5:0.4):0.12}; // mostly current tier, some review below
@@ -1343,30 +1354,31 @@ const BJR=(()=>{const M=MATERI_E,of={};for(const k in M)M[k].ids.split(' ').forE
 
 let S=null;
 const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
-function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick,...(x.w?{w:x.w}:{})}))};saveST()}
+function saveProgress(){if(S&&!S.event)ST.progress[S.track]={level:S.level,focus:S.focus,i:S.i,began:S.began,...(S.st?{st:S.st}:{}),list:S.list.map(x=>({id:x.q.id,o:x.opts.map(o=>o.t),pick:x.pick,...(x.w?{w:x.w}:{})}))};saveST()}
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
   if(p.list.some(x=>byId[x.id]&&locked(byId[x.id])))return null;
-  if(paperOn(tr)&&picks(p)===0&&!p.list.some(x=>x.w||(byId[x.id]||{}).typ))return null; // susunan lama yang belum dijawab: pakai susunan baru
-  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,p.list.length-1),began:p.began,exam:isBoss(tr,p.level),
+  if(!p.st&&picks(p)===0&&BT.next(tr))return null; // belum dijawab: susun ulang jadi latihan bertahap
+  if(paperOn(tr)&&!p.st&&picks(p)===0&&!p.list.some(x=>x.w||(byId[x.id]||{}).typ))return null; // susunan lama yang belum dijawab: pakai susunan baru
+  return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,p.list.length-1),began:p.began,exam:isBoss(tr,p.level),st:p.st,
     list:p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:okText(q,t)})),pick:x.pick,w:x.w||''}})}}
 function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
   const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins(plan.list.length);
   const first=n===1&&!plan.focus.length;
-  const msg=plan.asli?'Ini soal asli OMNAS-15 tingkat Provinsi! 25 pilihan ganda, lalu 5 teks yang jawabannya kamu ketik sendiri.':boss&&paperOn(tr)?`Edisi Bos! 25 pilihan ganda dan 5 teks isian dalam ${mins} menit, seperti lomba sungguhan.`:boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat. Di bawah ${BOSS_DOWN}: kembali dulu ke soal tingkat sebelumnya.`:
+  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):plan.asli?'Ini soal asli OMNAS-15 tingkat Provinsi! 25 pilihan ganda, lalu 5 teks yang jawabannya kamu ketik sendiri.':boss&&paperOn(tr)?`Edisi Bos! 25 pilihan ganda dan 5 teks isian dalam ${mins} menit, seperti lomba sungguhan.`:boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat. Di bawah ${BOSS_DOWN}: kembali dulu ke soal tingkat sebelumnya.`:
     first?`Petualangan dimulai! Di Pulau Kata kamu akan ketemu banyak monster kata. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
    <h2>${boss?'Monster Bos · ':''}Latihan ${n}</h2><div class="muted" style="font-weight:700">${esc(T.name)}</div>
    <div class="introhero ${boss?'boss':''}">${boss?(heroTs.length?heroTs:[...new Set(plan.list.map(q=>q.t))]).slice(0,4).map(t=>BMON(t)).join(''):heroTs.map(t=>MON(t)).join('')}</div>
    ${robi('normal',esc(msg))}
-   ${plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
-   <p><span class="tier">${paperOn(tr)?(plan.asli?'★★★ Soal asli OMNAS-15 Provinsi':'★★★ Setingkat OMNAS Provinsi'):'★'.repeat(plan.tier)+' '+esc(tierName(plan.tier))}</span></p>
-   <div class="chips" style="justify-content:center"><span>${PENCIL} ${paperOn(tr)?'25 pilihan ganda + 5 teks isian':plan.list.length+' soal'}</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.iob?'<span>benar +5 · salah −1 · kosong 0</span>':''}</div>
+   ${plan.st?`<div class="bt" style="text-align:left">${BT.daftar(plan.st)}</div>`:plan.focus.length?`<div class="focus" style="justify-content:center">${plan.focus.map(t=>`<span>${esc(monName(t))}: ${esc(TOPICS[t])}${st[t].pct!==null?' · '+st[t].pct+'%':''}</span>`).join('')}</div>`:''}
+   ${plan.st&&paperOn(tr)?'':`<p><span class="tier">${paperOn(tr)?(plan.asli?'★★★ Soal asli OMNAS-15 Provinsi':'★★★ Setingkat OMNAS Provinsi'):'★'.repeat(plan.tier)+' '+esc(tierName(plan.tier))}</span></p>`}
+   <div class="chips" style="justify-content:center"><span>${PENCIL} ${paperOn(tr)&&!plan.st?'25 pilihan ganda + 5 teks isian':plan.list.length+' soal'}</span>${boss?`<span>${CLOCK} ${mins} menit</span>`:''}${T.iob?'<span>benar +5 · salah −1 · kosong 0</span>':''}</div>
    ${canSay?`<p class="muted">Ketuk tombol ${SAY.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"')} untuk mendengar soalnya dibacakan.</p>`:''}
    <div class="row"><button class="btn big" id="go">Ayo main!</button></div><div class="pausebar"><button id="back">Kembali ke peta</button></div></div>`;
-  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:optsOf(q,plan.asli),pick:null})),i:0,began:Date.now(),exam:boss};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
+  document.getElementById('go').onclick=()=>{S={track:tr,level:n,focus:plan.focus,list:plan.list.map(q=>({q,opts:optsOf(q,plan.asli),pick:null})),i:0,began:Date.now(),exam:boss,st:plan.st};saveProgress();try{window.notifyParent&&notifyParent('Mulai latihan Bahasa Inggris',TRACKS[tr].name+' · Latihan '+n+(boss?' (Bos)':'')+' · '+S.list.length+' soal','pencil2')}catch(e){}startTimer();renderQ()};
   document.getElementById('back').onclick=home;
 }
 function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins(S.list.length)*60;
@@ -1470,8 +1482,8 @@ function finish(){
     if(c>=Math.ceil(n/2))confetti(60);beep(c>=Math.ceil(n/2));document.getElementById('hd-home').onclick=home;window.scrollTo(0,0);try{HADIAH.celebrate(true)}catch(e){}return}
   if(S.exam)S.list.forEach(x=>{if(x.q.typ&&x.pick===null&&(x.w||'').trim())gradeTyp(x)});
   const items=S.list.map(x=>({q:x.q.id,ok:x.pick!==null&&x.opts[x.pick].ok?1:0,a:x.pick!==null?x.opts[x.pick].t:''}));
-  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000)};
-  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const ti=tierInfo(a.track),te=ti.ev[a.id]||{};const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+'\nTingkat soal: '+tierName(te.tier||ti.tier)+(te.n?' (benar '+te.pct+'% di soal tingkat ini)':'')+(te.up?'\nNAIK ke '+tierName(te.after)+'!':''),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
+  const a={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),track:S.track,level:S.level,mode:isBoss(S.track,S.level)?'boss':'level',items,secs:Math.round((Date.now()-S.began)/1000),...(S.st?{st:S.st}:{})};
+  store.attempts.push(a);saveLocal();pushRemote(a);try{if(window.notifyParent){const ti=tierInfo(a.track),te=ti.ev[a.id]||{};const c=items.filter(x=>x.ok).length,tot=items.length,bl=items.filter(x=>!x.a).length,pc=Math.round(100*c/tot),bt=analyse(items),nm=t=>(typeof TOPICS!=='undefined'&&TOPICS[t])||t,lem=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]<0.6).map(nm),bag=Object.keys(bt).filter(t=>bt[t][0]/bt[t][1]>=0.8).map(nm);notifyParent('Selesai latihan Bahasa Inggris: '+pc+'%',TRACKS[a.track].name+' · Latihan '+a.level+'\nBenar '+c+' dari '+tot+(bl?' ('+bl+' kosong)':'')+' · waktu '+Math.max(1,Math.round(a.secs/60))+' menit'+(bag.length?'\nSudah bagus: '+bag.join(', '):'')+(lem.length?'\nPerlu dilatih: '+lem.join(', '):'')+'\nTingkat soal: '+tierName(te.tier||ti.tier)+(te.n?' (benar '+te.pct+'% di soal tingkat ini)':'')+(te.up?'\nNAIK ke '+tierName(te.after)+'!':'')+BT.email(a,BT.next(a.track)),pc>=80?'star':pc>=60?'+1':'books')}}catch(e){}
   delete ST.progress[S.track];S=null;saveST();
   showResult(a,true);
   try{window.HADIAH&&HADIAH.celebrate()}catch(e){}
@@ -1493,12 +1505,13 @@ function showResult(a,fresh,quiet){pageMusic();
     ${te.n?`<p>Soal Tingkat ${te.tier} di latihan ini: <b>${te.k} dari ${te.n} benar (${te.pct}%)</b>${te.pass?' ✓':''}</p>`:''}
     ${!te.up&&te.boss==null&&te.after<3&&fresh?`<p>${te.pass?`Satu latihan lagi dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier}, lalu soalmu naik ke ${esc(tierName(te.tier+1))}.`:`Kumpulkan ${TIER_STREAK} latihan berturut-turut dengan nilai minimal ${TIER_PASS}% di soal Tingkat ${te.tier} untuk naik ke ${esc(tierName(te.tier+1))}.`}</p><div class="tdots">${tierDots(te.streak,te.after)}</div>`:''}
     ${te.up&&te.after>=3?'<p>Ini tingkat tertinggi. Soal Mahir setara olimpiade kelas 5–6.</p>':''}</div>`:''}
+   ${fresh?BT.hasil(a,nextPlan.st?BT.next(tr):null):''}
    ${BJR.offerHTML(a,pct)}
    <div class="card"><h2>Hasil melawan monster</h2>
     <div class="mons">${Object.entries(byT).map(([t,[k,n]])=>{const r=k/n,cl=r>=0.8?'good':r<0.6?'weak':'';const bz=a.mode==='boss';return `<div class="mon ${cl}">${(bz?BMON:MON)(t,r>=0.8?'happy':null)}<span class="mn">${esc(bz?bossName(t):monName(t))}</span><span class="mt">${esc(TOPICS[t])}</span><b>${k} / ${n}</b><span class="tag ${r>=0.8?'g':r<0.6?'w':'n'}">${r>=0.8?'kalah!':r<0.6?'masih kuat':'hampir'}</span></div>`}).join('')}</div>
     <details class="how"><summary>Lihat tabel</summary>
     <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.entries(byT).map(([t,[k,n]])=>`<tr><td>${esc(TOPICS[t])}</td><td class="r">${k} / ${n}</td></tr>`).join('')}</table></details>
-    ${nextPlan&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(monName(t))+' ('+esc(TOPICS[t])+')').join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
+    ${nextPlan&&!nextPlan.st&&nextPlan.focus.length?`<p style="margin-top:14px">Latihan ${a.level+1} sudah terbuka dan akan fokus pada: <b>${nextPlan.focus.map(t=>esc(monName(t))+' ('+esc(TOPICS[t])+')').join(', ')}</b>, ditambah soal yang tadi salah.</p>`:''}</div>
    ${wrong.length?`<div class="card"><h2>Jurus untuk soal yang salah</h2><div class="revnav"><button class="btn ghost" id="rvp" aria-label="Soal sebelumnya">◀</button><b id="rvn">1 dari ${wrong.length}</b><button class="btn alt" id="rvx" aria-label="Soal berikutnya">▶</button></div><ol class="review one">${wrong.map(({q:id,a:ch})=>{const q=byId[id];return `<li>${q.p?`<div class="muted">Dari teks: ${esc(PASSAGES[q.p].title)}</div>`:''}<div class="battle">${MON(q.t)}<div class="who"><b>${esc(monName(q.t))}</b><span>${esc(TOPICS[q.t])}</span></div></div><div style="white-space:pre-line"><b>${esc(q.q)}</b></div>${ingatHTML(q.t)}
     <div style="margin-top:8px">Jawabanmu: <span class="x">${ch?esc(ch):'(tidak dijawab)'}</span></div>${stepsHTML(q,true,q.o[0])}</li>`}).join('')}</ol></div>`:''}
    <div class="row">${fresh?`<button class="btn" id="nx">Lanjut ke Latihan ${a.level+1}</button>`:''}<button class="btn alt" id="hm">Ke peta pulau</button></div>`;
@@ -1521,13 +1534,15 @@ saveLocal=()=>{_saveLocal();idbPut(KEY,store)};
 const QI=Object.fromEntries(Q.map((q,i)=>[q.id,i])); // questions are only ever appended, so indexes stay stable
 const TC={umum:'u',omnas:'o',iob:'i'},CT={u:'umum',o:'omnas',i:'iob'};
 const b36=(n,w)=>n.toString(36).padStart(w||1,'0');
+const stCode=s=>s?'-'+[s.k,s.a,s.p].map(l=>(l||[]).map(t=>b36(Object.keys(TOPICS).indexOf(t))).join('')).join('z'):'';
+const stOf=c=>{if(!c)return {};const [k,a,p]=c.split('z').map(x=>[...x].map(i=>Object.keys(TOPICS)[parseInt(i,36)]).filter(Boolean));return {st:k.length&&a?{k,a,p:p||[]}:{}}};
 function encode(){
   const parts=['E1','s'+ST.omnasLv+TC[ST.track],'t'+b36(Math.floor(Math.max(ST.upd||0,...store.attempts.map(a=>a.at))/1000))];
   for(const a of store.attempts){if(!a.level)continue;const it=a.items.filter(x=>QI[x.q]!==undefined);
-    const W=it.some(x=>QI[x.q]>647)?3:2;parts.push((W>2?'A':'a')+TC[trackOf(a)]+b36(a.level)+'-'+b36(Math.floor(a.at/1000))+'-'+b36(a.secs||0)+'-'+it.map(x=>b36(QI[x.q]*2+(x.ok?1:0),W)).join(''))}
+    const W=it.some(x=>QI[x.q]>647)?3:2;parts.push((W>2?'A':'a')+TC[trackOf(a)]+b36(a.level)+'-'+b36(Math.floor(a.at/1000))+'-'+b36(a.secs||0)+'-'+it.map(x=>b36(QI[x.q]*2+(x.ok?1:0),W)).join('')+stCode(a.st))}
   for(const tr in ST.progress){const p=ST.progress[tr];if(!p||!p.list||p.level!==nextLevel(tr))continue;
     parts.push('P'+TC[tr]+b36(p.level)+'-'+b36(p.i||0)+'-'+b36(Math.floor((p.began||Date.now())/1000))+'-'+p.list.filter(x=>QI[x.id]!==undefined).map(x=>{const q=byId[x.id];
-      const k=x.pick===null||x.pick===undefined?4:q.typ?x.pick:q.o.indexOf(x.o[x.pick]);return b36(QI[x.id]*5+(k<0?4:k),3)}).join(''))}
+      const k=x.pick===null||x.pick===undefined?4:q.typ?x.pick:q.o.indexOf(x.o[x.pick]);return b36(QI[x.id]*5+(k<0?4:k),3)}).join('')+stCode(p.st))}
   return parts.join('.');
 }
 function decode(code){
@@ -1536,13 +1551,13 @@ function decode(code){
   for(const p of parts.slice(1)){
     if(p[0]==='s'){out.lv=+p[1]===3?3:2;out.track=CT[p[2]]||null;continue}
     if(p[0]==='t'){out.when=parseInt(p.slice(1),36)*1000;continue}
-    const tr=CT[p[1]];if(!tr)continue;const [h,x,y,body='']=p.slice(2).split('-');const lvl=parseInt(h,36);
+    const tr=CT[p[1]];if(!tr)continue;const [h,x,y,body='',bt]=p.slice(2).split('-');const lvl=parseInt(h,36);
     const kind=p[0].toLowerCase(),pairs=body.match(kind===p[0]?/.{2}/g:/.{3}/g)||[]; // huruf besar = 3 digit per soal
     if(kind==='a'){const at=parseInt(x,36)*1000;
-      out.attempts.push({id:'k'+TC[tr]+h+x,at,track:tr,level:lvl,mode:'level',secs:parseInt(y,36)||0,items:pairs.map(s=>{const n=parseInt(s,36),q=Q[n>>1];return q?{q:q.id,ok:n&1,a:''}:null}).filter(Boolean)})}
+      out.attempts.push({id:'k'+TC[tr]+h+x,at,track:tr,level:lvl,mode:'level',secs:parseInt(y,36)||0,items:pairs.map(s=>{const n=parseInt(s,36),q=Q[n>>1];return q?{q:q.id,ok:n&1,a:''}:null}).filter(Boolean),...stOf(bt)})}
     if(kind==='a'||!pairs.length)continue;
     const list=pairs.map(s=>{const n=parseInt(s,36),q=Q[Math.floor(n/5)],k=n%5;if(!q)return null;if(q.typ)return {id:q.id,o:k===1?[q.o[0],'(salah)']:[q.o[0]],pick:k===4?null:k};const o=shuffle(q.o);return {id:q.id,o,pick:k===4?null:o.indexOf(q.o[k])}}).filter(Boolean);
-    out.progress[tr]={level:lvl,i:parseInt(x,36)||0,began:parseInt(y,36)*1000,focus:[],list};
+    out.progress[tr]={level:lvl,i:parseInt(x,36)||0,began:parseInt(y,36)*1000,focus:[],list,...stOf(bt)};
   }
   return out;
 }
@@ -1626,7 +1641,7 @@ function home(){pageMusic();
   <div class="card">${robi('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}</p>
    ${tr==='omnas'?`<div class="seg">Level OMNAS: <button class="${ST.omnasLv===2?'on':''}" data-lv="2">Level 2 (kelas 3–4)</button><button class="${ST.omnasLv===3?'on':''}" data-lv="3">Level 3 (kelas 5–6)</button></div>`:''}
-   ${paperOn(tr)?paketBox():(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
+   ${BT.next(tr)?BT.peta(tr):paperOn(tr)?paketBox():(()=>{const ti=tierInfo(tr);return `<div class="tierbox"><b>${'★'.repeat(ti.tier)} ${esc(tierName(ti.tier))}</b><span class="tdots">${tierDots(ti.streak,ti.tier)}</span><div class="muted">${esc(tierLine(tr,ti))}</div></div>`})()}
    <div class="map world" id="map" style="padding-top:52px"><svg class="trail" id="trail"></svg>${shown.map((i,k)=>{const a=best[i],cur=i===n,locked=i>n,boss=isBoss(tr,i);
      return `<div class="stop"><button class="node ${a?'done':''} ${cur?'cur':''} ${boss?'boss':''}" style="left:${xs[k%4]}%" data-l="${i}" ${locked?'disabled':''} aria-label="Latihan ${i}">
       ${cur?`<span class="pipo-here">${ROBI('happy')}</span>`:''}<span class="disc">${locked?LOCK:boss?MON('',null,true):i}</span><span class="lab">${boss?'Bos ':'Latihan '}${i}</span>

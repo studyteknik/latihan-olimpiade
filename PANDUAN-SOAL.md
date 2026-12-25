@@ -63,6 +63,13 @@ soal tesnya ada di `matematika/materi.js` dan `inggris/materi.js`. Beri setiap s
 utama topiknya. Setiap materi punya 3 cara menjelaskan yang benar-benar berbeda dengan contoh sehari-hari, dan
 soal tesnya harus bisa dijawab dari penjelasan itu. Naikkan `materi.js?v=N` atau `belajar.js?v=N` kalau berubah.
 
+## Latihan bertahap kalau nilai sangat rendah
+
+Kalau nilai latihan di bawah 50, latihan berikutnya di pulau itu disusun oleh `bertahap.js`: sebagian besar materi
+yang sudah dikuasai ditambah paling banyak 2 materi yang belum. Materi baru ditambahkan setelah materi yang dilatih
+benar 70% ke atas (atau benar semua di latihan terakhir). Angka batasnya ada di baris pertama fungsi (`RENDAH`, `PAHAM`, dan seterusnya). Naikkan
+`bertahap.js?v=N` kalau berubah. Urutan `TOPICS` Bahasa Inggris dipakai kode simpan, jadi hanya tambah di akhir.
+
 ## Cek sebelum merge
 
 Buka kedua halaman di Chromium (Playwright): tidak ada error, `Q.length` bertambah,
