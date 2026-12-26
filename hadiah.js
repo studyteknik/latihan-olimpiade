@@ -77,6 +77,8 @@
    ,bolt:'<path d="M56 14L26 54h20l-6 32 32-42H52z" fill="#ffd84d" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/>'
    ,target:'<circle cx="50" cy="50" r="28" fill="#fff" stroke="#1b2340" stroke-width="3"/><circle cx="50" cy="50" r="20" fill="#ef476f"/><circle cx="50" cy="50" r="12" fill="#fff"/><circle cx="50" cy="50" r="5" fill="#ef476f"/><path d="M50 50L80 20" stroke="#1b2340" stroke-width="3"/><path d="M80 20l-8 0 0-6M80 20l0 8 6 0" stroke="#1b2340" stroke-width="2.5" fill="none"/>'
    ,medal:'<path d="M36 14l14 26 14-26" fill="none" stroke="#4d96ff" stroke-width="8"/><circle cx="50" cy="56" r="20" fill="#ffd84d" stroke="#1b2340" stroke-width="3"/><path d="M50 44l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#ffb703" stroke="#1b2340" stroke-width="1.5"/>'
+   ,tent:'<g transform="translate(11 13) scale(.78)"><path d="M50 24L18 74h64z" fill="#2a9d4a" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M50 24L38 74h24z" fill="#ffe3a3" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 40L44 74h12z" fill="#5a3a1a"/><path d="M50 26V12" stroke="#1b2340" stroke-width="3" stroke-linecap="round"/><path d="M51 12l15 5-15 5z" fill="#ff8a3d" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M14 76h72" stroke="#1b2340" stroke-width="3" stroke-linecap="round"/></g>'
+   ,dragonegg:'<g transform="translate(9 11) scale(.82)"><path d="M24 66q-6-2-8 4q6 10 34 10t34-10q-2-6-8-4" fill="#c98a3c" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 18q22 14 22 36q0 20-22 20t-22-20q0-22 22-36z" fill="#2a9d8f" stroke="#1b2340" stroke-width="3" stroke-linejoin="round"/><path d="M40 34l5-4 5 4-5 6zM54 42l5-4 5 4-5 6zM36 52l5-4 5 4-5 6zM52 60l5-4 5 4-5 6z" fill="#8ac926" stroke="#1b2340" stroke-width="1.5" stroke-linejoin="round"/><path d="M50 18l-3 9 7 5-4 8" fill="none" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 46q2-10 7-15" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/></g>'
   };
   var STK=[
    {id:'s2',n:'Tunas Rajin',why:'Latihan 2 hari berturut-turut',ic:'sprout',bg:'#c8f7b0',t:function(s){return s.best>=2}},
@@ -119,9 +121,12 @@
   var DAY=864e5,W0=new Date(2026,0,5).getTime(); // a Monday
   function monday(t){var d=new Date(t||Date.now());d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d}
   function wkOf(t){return Math.round((monday(t).getTime()-W0)/(7*DAY))}
+  // weekly lists: an entry with mg:<week number> is new in that week and shown then; afterwards it joins the normal rotation
+  function forWk(L,wk){for(var i=0;i<L.length;i++)if(L[i].mg===wk)return L[i];var a=L.filter(function(x){return !(x.mg>wk)}),N=a.length;return a[((wk%N)+N)%N]}
   var THEMES=[{n:'Bulan Sabit',ic:'moon',bg:'#1b2a6b'},{n:'Kapal Layar',ic:'ship',bg:'#cfe9ff'},{n:'Paus Biru',ic:'whale',bg:'#bdf0ff'},{n:'Jamur Ajaib',ic:'mushroom',bg:'#fff1a8'},
     {n:'Layang-layang',ic:'kite',bg:'#d9f4ff'},{n:'Kaktus Ceria',ic:'cactus',bg:'#ffeccc'},{n:'Balon Merah',ic:'balloon',bg:'#e7d4ff'},{n:'Penyu Laut',ic:'turtle',bg:'#c9f0e4'},
-    {n:'Planet Cincin',ic:'planet',bg:'#1b2a6b'},{n:'Kupu-kupu',ic:'butterfly',bg:'#fff1a8'},{n:'Kembang Api',ic:'firework',bg:'#1b2a6b'},{n:'Bunga Mekar',ic:'flower',bg:'#c8f7b0'}];
+    {n:'Planet Cincin',ic:'planet',bg:'#1b2a6b'},{n:'Kupu-kupu',ic:'butterfly',bg:'#fff1a8'},{n:'Kembang Api',ic:'firework',bg:'#1b2a6b'},{n:'Bunga Mekar',ic:'flower',bg:'#c8f7b0'},
+    {n:'Telur Naga',ic:'dragonegg',bg:'#ffd6b8',mg:51}];
   // t = difficulty (0..2): goes up by one after every 3 weekly stickers, so the challenge keeps growing
   var CH=[
    {g:function(t){return 40+15*t},d:function(g){return 'Kumpulkan '+g+' koin minggu ini'},p:function(w){return w.coins}},
@@ -140,14 +145,14 @@
     s.m.concat(s.e).filter(inW).forEach(function(a){w.coins+=okN(a);w.n++;if(pct(a)>=80)w.hi++});
     for(var k in H.ev)if(H.ev[k].at>=t0&&H.ev[k].at<t1){w.ev++;w.coins+=H.ev[k].coins||0}
     for(i=0;i<7;i++)if(s.set[dkey(t0+i*DAY+12*36e5)])w.days++;
-    var c=CH[((wk%CH.length)+CH.length)%CH.length],th=THEMES[((wk%THEMES.length)+THEMES.length)%THEMES.length],g=c.g(tier),p=Math.min(g,c.p(w,g)),d0=new Date(t0),d1=new Date(t1-DAY);
+    var c=CH[((wk%CH.length)+CH.length)%CH.length],th=forWk(THEMES,wk),g=c.g(tier),p=Math.min(g,c.p(w,g)),d0=new Date(t0),d1=new Date(t1-DAY);
     return {wk:wk,tier:tier,goal:g,prog:p,done:p>=g,desc:c.d(g),daysLeft:Math.ceil((t1-Date.now())/DAY),
       st:{id:'w'+wk,wk:wk,n:th.n,why:'Tantangan '+d0.getDate()+' '+MON[d0.getMonth()]+' – '+d1.getDate()+' '+MON[d1.getMonth()]+': '+c.d(g),ic:th.ic,bg:th.bg}};
   }
   function hasExtra(id){return H.extra.some(function(x){return x.id===id})}
 
   // ---------- events on certain days (optional, extra coins), questions from topics the child still needs to catch up on ----------
-  var SPECIAL={'1-1':['Event Tahun Baru','firework','#1b2a6b'],'4-21':['Event Hari Kartini','flower','#ffe0ea'],'5-2':['Event Hari Pendidikan','pencil','#fff1a8'],
+  var SPECIAL={'1-1':['Event Tahun Baru','firework','#1b2a6b'],'1-10':['Event Hari Sejuta Pohon','sprout','#c8f7b0'],'4-21':['Event Hari Kartini','flower','#ffe0ea'],'5-2':['Event Hari Pendidikan','pencil','#fff1a8'],
     '7-23':['Event Hari Anak','balloon','#cfe9ff'],'8-17':['Event Hari Merdeka','flag','#ffe3e3'],'10-28':['Event Sumpah Pemuda','star','#e7d4ff'],
     '11-10':['Event Hari Pahlawan','shield','#ffeccc'],'12-22':['Event Hari Ibu','heart','#ffe0ea']};
   function event(d){d=d?new Date(d):new Date();var k=(d.getMonth()+1)+'-'+d.getDate(),sp=SPECIAL[k],dw=d.getDay();
@@ -228,9 +233,13 @@
    ,{id:'syalpetir',slot:'neck',lim:1,n:'Syal Petir',p:60,svg:'<path d="M14 58q26 12 52 0l2 7q-28 12-56 0z" fill="#ffd23f" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 63l5-3-1 4 5-3M44 66l5-3-1 4 5-3" stroke="#1b2340" stroke-width="1.8" fill="none"/>'}
    ,{id:'tamengdada',slot:'neck',lim:1,n:'Lencana Pahlawan',p:80,svg:'<path d="M40 58l8 3v6q0 6-8 9q-8-3-8-9v-6z" fill="#3d6ff0" stroke="#1b2340" stroke-width="2"/><path d="M40 61l1.5 3 3 .4-2.2 2 .6 3-2.9-1.6-2.9 1.6.6-3-2.2-2 3-.4z" fill="#ffd84d"/>'}
    ,{id:'robot',slot:'color',lim:1,n:'Pipo Robot',p:130,c:['#aab4c8','#6b7690','#e6ebf4']}
+   // Dec 26 2026
+   ,{id:'astronot',slot:'hat',lim:1,mg:51,n:'Helm Astronot',p:120,svg:'<circle cx="40" cy="38" r="34" fill="rgba(170,220,255,.12)" stroke="#1b2340" stroke-width="5"/><circle cx="40" cy="38" r="34" fill="none" stroke="#e6ebf4" stroke-width="2.5"/><path d="M13 30q4-13 15-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="1" y="32" width="7" height="13" rx="3" fill="#ff8a3d" stroke="#1b2340" stroke-width="2"/><rect x="72" y="32" width="7" height="13" rx="3" fill="#ff8a3d" stroke="#1b2340" stroke-width="2"/>'}
+   ,{id:'duridino',slot:'back',lim:1,mg:51,n:'Duri Dinosaurus',p:100,svg:'<path d="M12 44L2 37L14 35zM14 35L6 24L19 27zM19 27L15 13L26 21zM26 21L27 5L35 17zM45 17L53 5L54 21zM54 21L65 13L61 27zM61 27L74 24L66 35zM66 35L78 37L68 44z" fill="#2a9d4a" stroke="#1b2340" stroke-width="2.2" stroke-linejoin="round"/>'}
   ];
   // this week's limited items: 3 picked by the week number, so the shop changes every Monday
-  function limited(){var L=SHOP.filter(function(x){return x.lim&&!x.hide}),N=L.length,wk=wkOf(Date.now()),k=((wk*3)%N+N)%N,st=Math.max(1,Math.floor(N/3)),out=[];for(var i=0;i<3;i++)out.push(L[(k+i*st)%N]);return out}
+  // items with mg:<this week> are new and always on sale in that week; the rest of the 3 places follow the rotation
+  function limited(){var wk=wkOf(Date.now()),L=SHOP.filter(function(x){return x.lim&&!x.hide&&!(x.mg>=wk)}),N=L.length,k=((wk*3)%N+N)%N,st=Math.max(1,Math.floor(N/3)),out=SHOP.filter(function(x){return x.lim&&!x.hide&&x.mg===wk}).slice(0,3);for(var i=0;out.length<3;i++)out.push(L[(k+i*st)%N]);return out}
   function reqOK(it){if(!it.req)return true;return earnedList().some(function(x){return x.id===it.req})}
   function reqName(it){for(var i=0;i<STK.length;i++)if(STK[i].id===it.req)return STK[i].n;return ''}
   function item(id){for(var i=0;i<SHOP.length;i++)if(SHOP[i].id===id)return SHOP[i]}
@@ -299,7 +308,7 @@
     for(var d in H.days)if(Date.now()-new Date(d.replace(/-/g,'/')).getTime()>400*864e5)delete H.days[d];save()}
 
   function addExtra(st){if(hasExtra(st.id))return false;var x={at:Date.now()};for(var q in st)x[q]=st[q];H.extra.push(x);save();return true}
-  window.HADIAH={state:function(){return H},save:save,addExtra:addExtra,okN:okN,pct:pct,wkOf:wkOf,dkey:dkey,stats:stats,balance:function(){return stats().balance},streak:function(){return stats().streak},dress:dress,PIPO:PIPO,
+  window.HADIAH={state:function(){return H},save:save,addExtra:addExtra,okN:okN,pct:pct,wkOf:wkOf,forWk:forWk,THEMES:THEMES,dkey:dkey,stats:stats,balance:function(){return stats().balance},streak:function(){return stats().streak},dress:dress,PIPO:PIPO,
     SHOP:SHOP,STK:STK,stickerSVG:stickerSVG,earned:earnedList,got:function(){return H.got},owned:function(){return H.owned.slice()},wear:function(){return H.wear},
     buy:buy,wearToggle:wearToggle,limited:limited,reqOK:reqOK,reqName:reqName,weekly:weekly,event:event,nextEvent:nextEvent,eventFor:eventFor,eventDone:eventDone,eventBanner:eventBanner,eventResultHTML:eventResultHTML,celebrate:celebrate,mark:mark,show:show,nextStreakGoal:nextStreakGoal,css:addCss};
 })();

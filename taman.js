@@ -16,9 +16,10 @@
    {id:'pantai',n:'Liburan Pantai',sky:['#3fc1ff','#c9f4ff'],page:['#2fb3f0','#c9f4ff'],sun:'sun',deco:'gull'},
    {id:'gugur',n:'Daun Berguguran',sky:['#ffb36b','#ffe8c7'],page:['#f59a4a','#ffe8c7'],sun:'sun',deco:'leaf'},
    {id:'lampion',n:'Festival Lampion',sky:['#2a2370','#c2338f'],page:['#2a2370','#c2338f'],dark:1,sun:'moon',deco:'lantern'},
-   {id:'salju',n:'Salju Ajaib',sky:['#a9c9f0','#f2f8ff'],page:['#8fb6e6','#f2f8ff'],sun:'sun',deco:'snow'}
+   {id:'salju',n:'Salju Ajaib',sky:['#a9c9f0','#f2f8ff'],page:['#8fb6e6','#f2f8ff'],sun:'sun',deco:'snow'},
+   {id:'kembangapi',n:'Pesta Kembang Api',sky:['#141a4d','#3b4fa8'],page:['#141a4d','#4a5fc0'],dark:1,sun:'moon',deco:'firework',mg:51}
   ];
-  function tema(){var wk=R.wkOf(Date.now());return TEMA[((wk%TEMA.length)+TEMA.length)%TEMA.length]}
+  function tema(){return R.forWk(TEMA,R.wkOf(Date.now()))}
 
   // ---------- areas and build steps ----------
   // v = style choices [name, colour]; the scene draws each step from its id
@@ -40,7 +41,13 @@
      {id:'pohon',n:'Tanam pohon buah',c:2,v:[['Apel','#ff595e'],['Jeruk','#ff9a3d'],['Mangga','#ffd23f']]},
      {id:'jembatan',n:'Bangun jembatan kayu',c:2},
      {id:'ayunan',n:'Pasang ayunan',c:2,v:[['Merah','#e63946'],['Biru','#3d6ff0'],['Kuning','#ffb703']]},
-     {id:'mancur',n:'Air mancur',c:3}]}
+     {id:'mancur',n:'Air mancur',c:3}]},
+   {id:'markas',n:'Markas Petualang',st:{id:'a-markas',n:'Markas Petualang',why:'Selesai membangun Markas Petualang di Taman Pipo',ic:'tent',bg:'#ffeccc'},steps:[
+     {id:'tenda',n:'Dirikan tenda',c:3,v:[['Hijau hutan','#2a9d4a'],['Oranye api','#ff8a3d'],['Biru laut','#3d6ff0']]},
+     {id:'unggun',n:'Nyalakan api unggun',c:2},
+     {id:'harta',n:'Temukan peti harta karun',c:2},
+     {id:'menara',n:'Bangun menara pandang',c:2},
+     {id:'bendera',n:'Kibarkan bendera petualang',c:1,v:[['Merah api','#e63946'],['Kuning petir','#ffd23f'],['Hijau daun','#5bc236']]}]}
   ];
   var ALL=[];AREAS.forEach(function(a){a.steps.forEach(function(s){s.area=a;ALL.push(s)})});
 
@@ -62,6 +69,8 @@
     if(t.deco==='leaf')for(i=0;i<10;i++)o+='<path class="tm-fall" style="animation-delay:-'+i*.8+'s" d="M'+((i*67)%340+10)+' '+((i*31)%100+5)+'q6-6 10 0q-4 6-10 0z" fill="'+['#ff8a3d','#e63946','#ffb703'][i%3]+'"/>';
     if(t.deco==='lantern')for(i=0;i<6;i++){var x=30+i*58,y=18+(i%2)*16;o+='<path d="M'+x+' 0V'+y+'" stroke="#ffd84d" stroke-width="1"/><ellipse cx="'+x+'" cy="'+(y+9)+'" rx="8" ry="10" fill="#ff595e" stroke="#ffd84d" stroke-width="1.5"/><ellipse cx="'+x+'" cy="'+(y+9)+'" rx="4" ry="7" fill="#ffb703" opacity=".6"/>'}
     if(t.deco==='snow')for(i=0;i<20;i++)o+='<circle class="tm-fall" style="animation-delay:-'+(i%8)*.5+'s" cx="'+((i*43)%350+5)+'" cy="'+((i*27)%120)+'" r="'+(i%2?2:3)+'" fill="#fff"/>';
+    if(t.deco==='firework')[[60,40,'#ffd84d','#ff8a3d'],[132,24,'#7fe0ff','#ffffff'],[222,28,'#8ae36a','#ffd84d'],[326,86,'#ff7b7b','#ffd84d'],[22,84,'#c9a6ff','#7fe0ff']].forEach(function(f,k){var r=k<3?20:13;
+      for(i=0;i<10;i++){var a=i*Math.PI/5,p=function(d){return (f[0]+d*Math.cos(a)).toFixed(1)+' '+(f[1]+d*Math.sin(a)).toFixed(1)},q=p(r+4).split(' ');o+='<path d="M'+p(r*.35)+'L'+p(r)+'" stroke="'+f[2]+'" stroke-width="2.2" stroke-linecap="round"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="1.6" fill="'+f[3]+'"/>'}});
     return o}
   function sky(t){var o='';
     if(t.sun==='sun')o+='<circle cx="318" cy="34" r="18" fill="#ffd84d"/><circle cx="318" cy="34" r="24" fill="#ffd84d" opacity=".3"/>';
@@ -73,6 +82,9 @@
     o+='<svg viewBox="0 0 360 240" role="img" aria-label="Taman Pipo"><defs><linearGradient id="tmsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+t.sky[0]+'"/><stop offset="1" stop-color="'+t.sky[1]+'"/></linearGradient></defs>';
     o+='<rect width="360" height="240" fill="url(#tmsky)"/>'+sky(t)+deco(t);
     o+='<path d="M0 132q90-22 180-8t180-6V240H0z" fill="'+(t.id==='salju'?'#e9f3ff':'#6cc93f')+'"/><path d="M0 150q90-14 180-4t180-4V240H0z" fill="'+(t.id==='salju'?'#f7fbff':'#5bc236')+'"/>';
+    // lookout tower with a flag, behind the fence
+    if(has('menara'))o+='<g'+nw('menara')+'><path d="M260 160l6-52M294 160l-6-52" stroke="#1b2340" stroke-width="6.5" stroke-linecap="round"/><path d="M260 160l6-52M294 160l-6-52M264 128l27 14M290 128l-27 14" stroke="#a0642d" stroke-width="3.5" stroke-linecap="round"/><path d="M273 160v-52M281 160v-52M273 150h8M273 140h8M273 130h8M273 120h8" stroke="#5a3a1a" stroke-width="2"/><path d="M264 94V78M290 94V78" stroke="#1b2340" stroke-width="3"/><rect x="258" y="94" width="38" height="15" rx="2" fill="#c98a3c" stroke="#1b2340" stroke-width="2.5"/><path d="M267 95v13M277 95v13M287 95v13" stroke="#8a5a2b" stroke-width="1.5"/><path d="M254 80l23-17 23 17z" fill="#8a5a2b" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/></g>';
+    if(has('bendera'))o+='<g'+nw('bendera')+'><path d="M277 64V38" stroke="#1b2340" stroke-width="2.5" stroke-linecap="round"/><path d="M276 39q-8-4-14 0t-12 0v13q6 4 12 0t14 0z" fill="'+col('bendera')+'" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M264 41l-4 5h3l-1 5 5-6h-3z" fill="#fff" stroke="#1b2340" stroke-width=".8" stroke-linejoin="round"/></g>';
     // fence
     if(has('pagar')){var fc=col('pagar');o+='<g'+nw('pagar')+'><path d="M4 146H356M4 158H356" stroke="#1b2340" stroke-width="4"/><path d="M4 146H356M4 158H356" stroke="'+fc+'" stroke-width="2"/>';for(i=8;i<356;i+=16)o+='<path d="M'+i+' 162V140l3-4 3 4v22z" fill="'+fc+'" stroke="#1b2340" stroke-width="1.3"/>';o+='</g>'}
     else o+='<g opacity=".55">'+[20,60,100,260,300,340].map(function(x,k){return '<path d="M'+x+' 162l'+(k%2?3:-3)+'-16" stroke="#8a6a4a" stroke-width="3"/>'}).join('')+'</g>';
@@ -103,6 +115,10 @@
     else o+='<ellipse cx="312" cy="212" rx="34" ry="12" fill="#a0784f" stroke="#7a5a3a" stroke-width="2" stroke-dasharray="5 4"/>';
     if(has('jembatan'))o+='<g'+nw('jembatan')+'><path d="M276 214q36-26 72 0" fill="none" stroke="#1b2340" stroke-width="7"/><path d="M276 214q36-26 72 0" fill="none" stroke="#c98a3c" stroke-width="4"/><path d="M286 206v-8M300 200v-8M312 198v-8M324 200v-8M338 206v-8" stroke="#8a5a2b" stroke-width="2"/></g>';
     if(has('mancur'))o+='<g'+nw('mancur')+'><path d="M296 178h32l-4 10h-24z" fill="#d8d2c8" stroke="#1b2340" stroke-width="2"/><path d="M312 178v-16" stroke="#9fd8ff" stroke-width="4"/><path d="M312 162q-10 2-12 14M312 162q10 2 12 14" stroke="#9fd8ff" stroke-width="2.5" fill="none"/></g>';
+    // adventurer's camp (bottom left): tent, campfire, treasure chest
+    if(has('tenda')){var tc=col('tenda');o+='<g'+nw('tenda')+'><path d="M34 182L6 224h56z" fill="'+tc+'" stroke="#1b2340" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 182L24 224h20z" fill="#ffe3a3" stroke="#1b2340" stroke-width="2" stroke-linejoin="round"/><path d="M34 196l-5 28h10z" fill="#5a3a1a"/><path d="M34 183v-7" stroke="#1b2340" stroke-width="2.5" stroke-linecap="round"/><path d="M12 216l-8 10M56 216l8 10" stroke="#1b2340" stroke-width="1.5"/></g>'}
+    if(has('unggun'))o+='<g'+nw('unggun')+'><circle cx="82" cy="216" r="16" fill="#ffd84d" opacity=".28"/><path d="M72 228l20-6M72 222l20 6" stroke="#1b2340" stroke-width="6" stroke-linecap="round"/><path d="M72 228l20-6M72 222l20 6" stroke="#8a5a2b" stroke-width="3.5" stroke-linecap="round"/><path d="M82 200q9 9 7 17q-1 7-7 7t-7-7q0-5 3-8q0 4 2 5q-2-7 2-14z" fill="#ff7b2c" stroke="#1b2340" stroke-width="1.8" stroke-linejoin="round"/><path d="M82 212q4 4 3 7q-1 3-3 3t-3-3q0-3 3-7z" fill="#ffd84d"/></g>';
+    if(has('harta'))o+='<g'+nw('harta')+'><path d="M105 222q0-8 13-8t13 8z" fill="#c98a3c" stroke="#1b2340" stroke-width="2"/><path d="M108 222q2-4 5-2q3-4 6 0q4-3 8 2z" fill="#ffd84d" stroke="#b98b00" stroke-width="1"/><rect x="105" y="222" width="26" height="12" rx="2" fill="#a0642d" stroke="#1b2340" stroke-width="2"/><rect x="115" y="220" width="6" height="7" rx="1" fill="#ffd84d" stroke="#1b2340" stroke-width="1.3"/></g>';
     // weeds until cleared
     if(!has('rumput'))[[20,200],[70,214],[130,222],[220,206],[250,226],[96,186],[280,190],[330,236],[160,232]].forEach(function(p){o+='<path d="M'+p[0]+' '+p[1]+'l-5-12M'+p[0]+' '+p[1]+'l1-14M'+p[0]+' '+p[1]+'l6-11" stroke="#7a6a2a" stroke-width="2.5" stroke-linecap="round"/>'});
     // Pipo in the garden, wearing the outfit from Toko Pipo
