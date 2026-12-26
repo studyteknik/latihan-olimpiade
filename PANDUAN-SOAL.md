@@ -104,6 +104,10 @@ Anak harus melihat sesuatu yang baru setiap minggu. Selain soal, setiap pembarua
 4. **Stiker mingguan** (`THEMES` di `hadiah.js`): tambah 1 tema stiker baru di akhir (ikon baru di `I` kalau perlu).
 5. **Event**: cek `SPECIAL` untuk hari spesial 2 minggu ke depan. Tambahkan kalau ada hari
    nasional yang cocok untuk anak (bukan hari raya agama tertentu).
+   Tema minggu, tema stiker, dan barang toko baru diberi `mg:<nomor minggu>` supaya langsung tampil di minggu
+   itu (`forWk` dan `limited` di `hadiah.js`); setelah itu ikut giliran biasa. Nomor minggu = `HADIAH.wkOf(tanggal)`:
+   28 Des 2026 = 51, 4 Jan 2027 = 52, 11 Jan 2027 = 53, dan seterusnya. Pakai minggu yang mulai hari Senin
+   setelah pembaruan. Tidak boleh ada dua tema (atau dua tema stiker) dengan `mg` yang sama.
 6. Naikkan `?v=N` untuk file yang berubah (`hadiah.js` dan `taman.js`) di `index.html`,
    `matematika/index.html` dan `inggris/index.html`.
 
@@ -118,6 +122,7 @@ dan stiker yang sudah didapat disimpan dengan `id`. Gambar harus orisinal (bukan
 kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
 | 2026-12-22 | Inggris OMNAS | Naskah Penyisihan Provinsi OMNAS-15 Level 1–4 dan kisi-kisi Final Provinsi OMNAS-16, dari orang tua | x043–x178 |
 | 2026-12-23 | Inggris OMNAS | Susunan naskah Penyisihan Provinsi OMNAS-15 Level 2, dari orang tua | x179–x221, teks isian es11–es53 |
+| 2026-12-26 | Matematika dan Inggris | Dicari lagi; tidak ditemukan sumber yang terbit sejak 21 Des 2026 | tidak ada |
 | 2026-12-22 | Matematika OMNAS | Kisi-kisi Final Provinsi OMNAS-16 Level 2, dari orang tua | x047–x103 |
 
 ## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
