@@ -1145,14 +1145,14 @@ const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',
 sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd();if(window.bgm){if(!sound)bgm.stop();else{if(!bgm.enabled())bgm.toggle();if(S)musicQ();else pageMusic()}}};
 
 // ---------- tracks ----------
-// Sejak 28 Des 2026: latihan biasa 10 soal dan Bos 15 soal supaya anak tidak bosan. Jalur OMNAS Matematika
+// Sejak 28 Des 2026: latihan biasa 10 soal supaya anak tidak bosan; Bos tetap sepanjang lomba (pilihan orang tua). Jalur OMNAS Matematika
 // disembunyikan (off) karena anak tidak ikut lombanya; datanya tetap ada untuk riwayat dan kode simpan lama.
-const minsFor=n=>n>15?60:30; // latihan Bos lama yang belum selesai (25-30 soal) tetap 60 menit
+const BOSS_MINS=60;
 const TRACKS={
-  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:10,boss:5,bossSize:15,read:2},
-  omnas:{name:'OMNAS-16',sub:'Final Provinsi Level 2 (kelas 3–4)',off:1,size:10,boss:3,bossSize:15,read:0},
-  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:10,boss:3,bossSize:15,read:3,score:[5,1]},
-  osn:{name:'OSN SD',sub:'Matematika OSN SD · skor seperti OSN-K: +4 / −1 / 0',size:10,boss:3,bossSize:15,read:2,score:[4,1]}
+  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:10,boss:5,bossSize:25,read:2},
+  omnas:{name:'OMNAS-16',sub:'Final Provinsi Level 2 (kelas 3–4)',off:1,size:10,boss:3,bossSize:25,read:0},
+  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:10,boss:3,bossSize:25,read:3,score:[5,1]},
+  osn:{name:'OSN SD',sub:'Matematika OSN SD · Latihan Bos seperti OSN-K: 30 soal, 60 menit, skor +4 / −1 / 0',size:10,boss:3,bossSize:30,read:2,score:[4,1]}
 };
 const unitOf=q=>UNIT_OF[q.id]||0;
 const rawPool=tr=>tr==='omnas'?Q.filter(kisiOf):Q.filter(q=>!q.tr||q.tr===tr); // OMNAS: hanya materi kisi-kisi Final Provinsi
@@ -1287,9 +1287,9 @@ function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr)
 function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
-  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=minsFor(plan.list.length);
+  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=BOSS_MINS;
   const first=n===1&&!plan.focus.length;
-  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
+  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
     first?`Petualangan dimulai! Di sini kamu akan ketemu banyak monster materi. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
@@ -1307,7 +1307,7 @@ function intro(){pageMusic();
   document.getElementById('back').onclick=home;
   const ln=document.getElementById('learn');if(ln)ln.onclick=()=>lesson(ladder(tr).fresh,intro);
 }
-function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=minsFor(S.list.length)*60;
+function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=BOSS_MINS*60;
   window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
 const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
 // background music while answering (music.js); the purple note button switches it on or off

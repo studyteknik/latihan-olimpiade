@@ -41,8 +41,8 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
 - **Matematika tidak memakai OMNAS** (keputusan orang tua, 28 Des 2026: anak tidak ikut OMNAS Matematika).
   Jangan menambah soal `tr:"omnas"` di Matematika; pakai umum (tanpa `tr`), `"osn"`, atau `"iob"`. Jalurnya
   disembunyikan dengan `off:1` di `TRACKS`; soal dan kunci lamanya jangan dihapus karena dipakai riwayat dan kode simpan.
-- **Panjang latihan Matematika:** 10 soal, Bos 15 soal (`size` dan `bossSize` di `TRACKS`). Jangan dipanjangkan;
-  anak tidak suka latihan yang terlalu banyak soalnya.
+- **Panjang latihan Matematika:** 10 soal; Bos tetap 25 soal (OSN 30), 60 menit (`size` dan `bossSize` di `TRACKS`).
+  Jangan memanjangkan latihan biasa; anak tidak suka latihan yang terlalu banyak soalnya.
 - **Jalur OMNAS Bahasa Inggris (Final Provinsi OMNAS-16, Level 2):** hanya memakai soal yang masuk kisi-kisi resmi.
   Daftar materi dan jatah soalnya ada di `KISI`, dan `kisiOf(q)` menentukan materi tiap soal (di
   `inggris/index.html`). Soal baru `tr:"omnas"` sebaiknya diberi `kk`: Inggris `time`, `gram`, `place`, `syn`, `dlg`,
