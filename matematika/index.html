@@ -17,7 +17,7 @@
 <script src="materi.js?v=1"></script>
 
 <title>Latihan Olimpiade Matematika</title>
-<meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, OMNAS-16 Level 2, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
+<meta name="claude:search" content="Petualangan latihan olimpiade matematika untuk anak SD kelas 3 dan 4, dengan jalur Umum, IOB dan OSN SD (materi kelas 5–6 dibuka bertahap). Latihan 1, 2, 3 dan seterusnya terbuka satu per satu di peta, dan setiap latihan baru disusun dari materi yang masih lemah. Materi dibuka satu per satu mulai dari kelas 1–4, dengan pelajaran lengkap bercerita untuk setiap materi baru. Ada maskot robot, bintang, konfeti, dan pembahasan bergambar langkah demi langkah saat jawaban salah. Soal mengikuti format Math Kangaroo, try out OMNAS dan OSN SD.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -1145,11 +1145,14 @@ const drawSnd=()=>{sndBtn.innerHTML=SPK(sound);sndBtn.setAttribute('aria-label',
 sndBtn.onclick=()=>{sound=!sound;try{localStorage.setItem(SKEY,sound?'1':'0')}catch(e){}drawSnd();if(window.bgm){if(!sound)bgm.stop();else{if(!bgm.enabled())bgm.toggle();if(S)musicQ();else pageMusic()}}};
 
 // ---------- tracks ----------
+// Sejak 28 Des 2026: latihan biasa 10 soal dan Bos 15 soal supaya anak tidak bosan. Jalur OMNAS Matematika
+// disembunyikan (off) karena anak tidak ikut lombanya; datanya tetap ada untuk riwayat dan kode simpan lama.
+const minsFor=n=>n>15?60:30; // latihan Bos lama yang belum selesai (25-30 soal) tetap 60 menit
 const TRACKS={
-  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:15,boss:5,bossSize:25,read:2,mins:()=>60},
-  omnas:{name:'OMNAS-16',sub:'Final Provinsi Level 2 (kelas 3–4) · sesuai kisi-kisi resmi · 25 soal, 60 menit',size:25,boss:3,bossSize:25,read:0,mins:()=>60},
-  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:20,boss:3,bossSize:25,read:3,mins:()=>60,score:[5,1]},
-  osn:{name:'OSN SD',sub:'Matematika OSN SD · Latihan Bos seperti OSN-K: 30 soal, 60 menit, skor +4 / −1 / 0',size:20,boss:3,bossSize:30,read:2,mins:()=>60,score:[4,1]}
+  umum:{name:'Petualangan Umum',sub:'Semua materi olimpiade matematika kelas 3–4',size:10,boss:5,bossSize:15,read:2},
+  omnas:{name:'OMNAS-16',sub:'Final Provinsi Level 2 (kelas 3–4)',off:1,size:10,boss:3,bossSize:15,read:0},
+  iob:{name:'IOB',sub:'Indonesian Olympiad Battle · logika & ketelitian · skor +5 / −1 / 0',size:10,boss:3,bossSize:15,read:3,score:[5,1]},
+  osn:{name:'OSN SD',sub:'Matematika OSN SD · skor seperti OSN-K: +4 / −1 / 0',size:10,boss:3,bossSize:15,read:2,score:[4,1]}
 };
 const unitOf=q=>UNIT_OF[q.id]||0;
 const rawPool=tr=>tr==='omnas'?Q.filter(kisiOf):Q.filter(q=>!q.tr||q.tr===tr); // OMNAS: hanya materi kisi-kisi Final Provinsi
@@ -1166,8 +1169,9 @@ function ladder(tr){ // one new unit per Latihan finished with nilai >= 60; Bos:
   const last=on[on.length-1],fresh=last>0&&!seen.has(last)?last:null;
   const held=done.length&&pctOf(done[done.length-1])<60&&on.length<av.length;
   return {on,fresh,held,next:av[on.length],count:on.length,total:av.length}}
-let ST={track:'omnas',progress:{},upd:0};
+let ST={track:'umum',progress:{},upd:0};
 try{const s=JSON.parse(localStorage.getItem(PKEY)||'null');if(s&&s.progress)ST={...ST,...s}}catch(e){}
+const fixTrack=()=>{if(!TRACKS[ST.track]||TRACKS[ST.track].off)ST.track='umum'};fixTrack();
 const saveST=()=>{ST.upd=Date.now();const v=JSON.stringify(ST);try{localStorage.setItem(PKEY,v)}catch(e){}idbPut(PKEY,v);askPersist();pushState()};
 const trackOf=a=>a.track||'umum';
 // Tahap IOB: 1 Rising Star, 2 Preliminary, 3 Challenge. Naik satu tahap setelah 2 latihan IOB berturut-turut bernilai 70 ke atas (tidak pernah turun).
@@ -1215,9 +1219,6 @@ function kisiQuota(P,size){const st=kisiStats(),have={};for(const q of P){const 
   for(const w of weak)for(let i=0;i<2;i++){const d=ks.filter(k=>!weak.includes(k)&&m[k]>1&&m[k]>=base[k]).sort((a,b)=>(m[b]-m[a])||((st[b].pct||0)-(st[a].pct||0)))[0];if(d){m[d]--;m[w]++}}
   for(const k of ks)while(m[k]>have[k]){const d=ks.filter(x=>m[x]<have[x]).sort((a,b)=>(have[b]-m[b])-(have[a]-m[a]))[0];m[k]--;if(!d)break;m[d]++} // materi yang soalnya belum cukup
   return m}
-const kisiTable=()=>{const st=kisiStats();return `<p style="margin:14px 0 4px"><b>Kisi-kisi Final Provinsi OMNAS-16 (Level 2)</b></p>
-   <table><tr><th>Materi</th><th class="r">Benar</th></tr>${Object.keys(KISI).map(k=>`<tr><td>${esc(KISI[k][0])}</td><td class="r">${st[k].n?`<b style="color:var(--${st[k].pct<70?'bad':'ok'})">${st[k].pct}%</b> dari ${st[k].recent.length} soal`:'belum ada'}</td></tr>`).join('')}</table>
-   <p class="muted">Dihitung dari 20 jawaban terakhir di tiap materi. Pulau OMNAS-16 hanya berisi materi ini, dan materi yang lemah otomatis lebih sering muncul.</p>`};
 // ---------- latihan bertahap kalau nilai sangat rendah (../bertahap.js) ----------
 const BT=BERTAHAP({esc,TOPICS,byId,trackOf,pctOf,shuffle,history,robi,MON,monName,attempts:()=>store.attempts,stats:()=>topicStats(),
   pool:tr=>{const f=ladder(tr).fresh;return pool(tr).filter(q=>!f||unitOf(q)!==f)}});
@@ -1240,13 +1241,13 @@ function buildLevel(tr,n){
     const per=Math.max(1,Math.floor(nonRead/topics.length));shuffle(topics).forEach(t=>take(P.filter(q=>q.t===t),per));
   }else{
     const ranked=Object.keys(TOPICS).filter(t=>st[t].pct!==null&&(topics.includes(t)||(t==='data'&&readK))).sort((a,b)=>st[a].pct-st[b].pct);
-    // weak topics are practised inside the normal latihan (parent: no extra sessions), up to 4 at a time, ~60% of the questions
-    focus=ranked.filter(t=>st[t].level==='weak').slice(0,4);
+    // weak topics are practised inside the normal latihan (parent: no extra sessions), up to 3 at a time, ~60% of the questions
+    focus=ranked.filter(t=>st[t].level==='weak').slice(0,3);
     if(!focus.length)focus=ranked.filter(t=>st[t].level!=='good').slice(0,2);
     focus=focus.filter(t=>st[t].pct<85);
+    const nu=ladder(tr).fresh;if(nu)take(P.filter(q=>unitOf(q)===nu),Math.max(3,Math.round(nonRead*0.3))); // materi baru selalu ikut
     const fNon=focus.filter(t=>t!=='data');
     fNon.forEach(t=>take(P.filter(q=>q.t===t),Math.ceil(nonRead*0.6/Math.max(1,fNon.length))));
-    const nu=ladder(tr).fresh;if(nu)take(P.filter(q=>unitOf(q)===nu),Math.round(nonRead*0.3));
     take(P.filter(wrong),Math.round(nonRead*0.2));
     take(P.filter(q=>own(q,tr)),Math.round(nonRead*(tr==='osn'?0.5:0.3)));
   }
@@ -1257,7 +1258,7 @@ function buildLevel(tr,n){
     return {focus,list:shuffle([...chosen].map(id=>byId[id]))};
   }
   let i=0;while(chosen.size<nonRead&&i<400){take(P.filter(q=>q.t===topics[i%topics.length]),1);i++}
-  const rk=focus.includes('data')?readK+1:readK;const list=shuffle([...chosen].slice(0,size-rk).map(id=>byId[id])).concat(passageQs(P,h,rk,tr));
+  const rk=focus.includes('data')?readK+1:readK;const list=shuffle((boss?shuffle([...chosen]):[...chosen]).slice(0,size-rk).map(id=>byId[id])).concat(passageQs(P,h,rk,tr));
   return {focus,list};
 }
 
@@ -1281,13 +1282,14 @@ function saveProgress(){if(S&&!S.event)ST.progress[S.track]={upd:Date.now(),leve
 function loadProgress(tr){const p=ST.progress[tr];if(!p||p.level!==nextLevel(tr))return null;
   if(!p.st&&!p.list.some(x=>x.pick!=null)&&BT.next(tr))return null; // belum dijawab: susun ulang jadi latihan bertahap
   const list=p.list.filter(x=>byId[x.id]).map(x=>{const q=byId[x.id];return {q,opts:x.o.map(t=>({t,ok:t===q.o[0]})),pick:x.pick}});if(!list.length)return null;
+  if(!isBoss(tr,p.level)){let k=TRACKS[tr].size;list.forEach((x,i)=>{if(x.pick!=null)k=Math.max(k,i+1)});list.length=Math.min(list.length,k)} // latihan lama yang lebih panjang: soal yang belum dijawab dipotong
   return {track:tr,level:p.level,focus:p.focus||[],i:Math.min(p.i||0,list.length-1),began:p.began,exam:isBoss(tr,p.level),st:p.st,list}}
 function intro(){pageMusic();
   const tr=ST.track,T=TRACKS[tr],n=nextLevel(tr),saved=loadProgress(tr);
   if(saved){S=saved;startTimer();renderQ();return}
-  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=T.mins();
+  const plan=buildLevel(tr,n),st=topicStats(),boss=isBoss(tr,n),mins=minsFor(plan.list.length);
   const first=n===1&&!plan.focus.length;
-  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit, seperti lomba sungguhan. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
+  const msg=plan.st?BT.pesan(boss,plan.list.length,mins):boss?`Edisi Bos! Semua monster jadi bos dan soalnya lebih susah. ${plan.list.length} soal dalam ${mins} menit. Nilai ${BOSS_UP} ke atas: naik tingkat, materi baru terbuka. Di bawah ${BOSS_DOWN}: kita ulang dulu materi sebelumnya.`:
     first?`Petualangan dimulai! Di sini kamu akan ketemu banyak monster materi. Jawab soalnya untuk mengumpulkan koin.`:plan.focus.length?'Monster ini masih kuat. Yuk kita kalahkan!':'Semua monster sudah kamu jinakkan. Sekarang kita campur semuanya!';
   const heroTs=plan.focus.length?plan.focus:[...new Set(plan.list.map(q=>q.t))].slice(0,3);
   app.innerHTML=`<div class="card pop" style="text-align:center">
@@ -1305,7 +1307,7 @@ function intro(){pageMusic();
   document.getElementById('back').onclick=home;
   const ln=document.getElementById('learn');if(ln)ln.onclick=()=>lesson(ladder(tr).fresh,intro);
 }
-function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=TRACKS[S.track].mins()*60;
+function startTimer(){clearInterval(window._tick);if(!S.exam)return;S.limit=minsFor(S.list.length)*60;
   window._tick=setInterval(()=>{const el=document.getElementById('tm');const left=S.limit-Math.floor((Date.now()-S.began)/1000);if(left<=0){finish();return}if(el)el.textContent=fmt(left)},1000)}
 const PRAISE=['Benar! Monsternya kena!','Mantap! Dapat koin!','Keren sekali!','Tepat sekali!','Pintar! Serangan jitu!'];
 // background music while answering (music.js); the purple note button switches it on or off
@@ -1463,7 +1465,7 @@ function decodeCode(txt){try{
 function useCode(txt){const c=decodeCode(txt);if(!c)return false;
   store={attempts:c.atts,base:c.base};const lv=tr=>{const l=c.atts.filter(a=>a.track===tr);return l.length?Math.max(...l.map(a=>a.level))+1:1};
   ST={track:c.track,progress:{},upd:Date.now()};for(const tr in c.prog)ST.progress[tr]={upd:Date.now(),level:lv(tr),focus:[],i:c.prog[tr].i,began:Date.now(),list:c.prog[tr].list,...(c.prog[tr].st?{st:c.prog[tr].st}:{})};
-  saveLocal();saveST();if(ready){for(const a of c.atts)pushRemote(a)}return true}
+  fixTrack();saveLocal();saveST();if(ready){for(const a of c.atts)pushRemote(a)}return true}
 
 // ---------- parent view: read-only report from a code or a #lihat- link (never touches this device's own progress) ----------
 const APP_URL=location.origin+location.pathname;
@@ -1506,7 +1508,7 @@ function home(){pageMusic();
   const greet=n===1&&!inprog?`Halo! Aku Pipo. Ayo berpetualang di Pulau Angka! Ketuk tombol kuning untuk mulai.`:inprog?`Latihan ${n} belum selesai. Yuk lanjutkan dari soal nomor ${inprog.i+1}!`:`Latihan ${n} sudah terbuka. Ada monster yang menunggumu!`;
   const hasRep=(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})();
   const warn=hasRep&&!store.attempts.length?`<div class="card"><b>Untuk orang tua:</b> perangkat ini menyimpan laporan progres anak yang terakhir dikirim.<div class="row"><button class="btn alt" id="lr2">Lihat laporan progres anak</button></div></div>`:'';
-  app.innerHTML=warn+(window.HADIAH?HADIAH.eventBanner(SUBJ):'')+`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
+  app.innerHTML=warn+(window.HADIAH?HADIAH.eventBanner(SUBJ):'')+`<div class="label-w">Pilih pulau:</div><div class="tracks">${Object.entries(TRACKS).filter(([,t])=>!t.off).map(([k,t])=>`<button class="trk ${k===tr?'on':''}" data-tr="${k}"><b>${esc(t.name)}</b><span>Latihan ${nextLevel(k)}</span></button>`).join('')}</div>
   <div class="card">${robi('normal',esc(greet))}
    <p class="muted" style="margin:0 0 6px;font-size:13px">${esc(T.sub)}${(()=>{const L=ladder(tr);return ` · Materi dibuka: ${L.count} dari ${L.total}`})()}${tr==='iob'?'<br><b>'+esc(iobLine())+'</b>':''}</p>
    ${BT.peta(tr)}
@@ -1526,12 +1528,11 @@ function home(){pageMusic();
   ${store.attempts.some(a=>a.level)?`<details class="fold"><summary>${STAR(true)}<span>Riwayat latihan</span></summary><table><tr><th>Latihan</th><th>Tanggal</th><th class="r">Nilai</th></tr>
    ${store.attempts.filter(a=>a.level).sort((x,y)=>y.at-x.at).slice(0,12).map(a=>{const c=a.items.filter(x=>x.ok).length;const d=new Date(a.at);return `<tr><td>${esc(TRACKS[trackOf(a)].name)} · ${a.level}</td><td>${a.syn?'dipulihkan':d.toLocaleDateString('id-ID',{day:'numeric',month:'short'})}</td><td class="r">${a.items.length?c+'/'+a.items.length:'nilai '+pctOf(a)}</td></tr>`}).join('')}</table>
    <p class="muted">Ketuk latihan yang sudah selesai di peta untuk melihat analisis dan pembahasannya lagi.</p></details>`:''}
-  <details class="parent"><summary>Untuk orang tua: progres & kisi-kisi</summary>
+  <details class="parent"><summary>Untuk orang tua: progres anak</summary>
    <p><b>Kirim progres ke HP orang tua.</b> Ketuk tombol biru di perangkat anak, pilih nomor Ibu di aplikasi Pesan (iMessage), lalu kirim. Buka link itu di HP Ibu untuk melihat laporannya. Progres anak di perangkat ini tidak berubah.</p>
    <div class="row"><a class="btn wa sms" id="sms" href="sms:?&amp;body=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}">Kirim progres lewat Pesan (iMessage)</a></div>
    <div class="row"><a class="btn wa" id="wa" href="https://wa.me/?text=${encodeURIComponent('Laporan progres latihan matematika: '+APP_URL+'#lihat-'+makeCode())}" target="_blank" rel="noopener">Kirim progres lewat WhatsApp</a></div>
    <div class="row"><button class="btn ghost" id="cl">Salin link laporan</button></div>
-   ${kisiTable()}
    <p style="margin-top:16px"><b>Lihat progres anak di perangkat ini:</b> tempel link atau kode yang dikirim.</p>
    <textarea id="lin" rows="3" placeholder="Tempel link atau kode di sini" aria-label="Link atau kode laporan"></textarea>
    <div class="row"><button class="btn ghost" id="lv">Lihat laporan</button>${(()=>{try{return localStorage.getItem(RKEY)}catch(e){return null}})()?'<button class="btn ghost" id="lr">Laporan terakhir</button>':''}</div><p class="muted" id="lmsg"></p>
@@ -1564,7 +1565,7 @@ if(!openFromHash())home();
 if(location.hash==='#event'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setTimeout(startEvent,200)}
 Promise.all([idbGet(KEY),idbGet(PKEY)]).then(([a,b])=>{let ch=false;
   try{const s=a&&JSON.parse(a);if(s&&Array.isArray(s.attempts)&&s.attempts.length>store.attempts.length){store=s;ch=true;try{localStorage.setItem(KEY,a)}catch(e){}}}catch(e){}
-  try{const t=b&&JSON.parse(b);if(t&&t.progress&&(t.upd||0)>(ST.upd||0)){ST={...ST,...t};ch=true;try{localStorage.setItem(PKEY,b)}catch(e){}}}catch(e){}
+  try{const t=b&&JSON.parse(b);if(t&&t.progress&&(t.upd||0)>(ST.upd||0)){ST={...ST,...t};fixTrack();ch=true;try{localStorage.setItem(PKEY,b)}catch(e){}}}catch(e){}
   if(ch&&!S&&document.getElementById('map'))home()});
 
 const LOCALMSG='Progres tersimpan otomatis di browser ini setiap kali menjawab.';
@@ -1605,7 +1606,7 @@ setTimeout(()=>{if(loading){acct='none';stopWait();setSync(LOCALMSG)}},4000);
       if(a.kind==='state'){try{rState=JSON.parse(a.state)}catch(e){}continue}
       if(!a.id)continue;remote.add(a.id);if(!have.has(a.id)&&Array.isArray(a.items))store.attempts.push({...a,items:a.items.map(x=>({...x}))})}
     store.attempts.sort((x,y)=>x.at-y.at);saveLocal();
-    if(rState&&rState.progress){const m=mergeState(rState);const changed=JSON.stringify(m)!==JSON.stringify(ST);ST=m;try{localStorage.setItem(PKEY,JSON.stringify(ST))}catch(e){}
+    if(rState&&rState.progress){const m=mergeState(rState);const changed=JSON.stringify(m)!==JSON.stringify(ST);ST=m;fixTrack();try{localStorage.setItem(PKEY,JSON.stringify(ST))}catch(e){}
       if(S&&changed){const p=ST.progress[S.track];if(p&&(p.upd||0)>(ST.progress[S.track]?.upd||0)){}}}
     ready=true;acct='ok';
     for(const a of store.attempts)if(!remote.has(a.id))pushRemote(a);

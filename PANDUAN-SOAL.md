@@ -25,8 +25,8 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
 - Sumber baru: tambahkan ke `Object.assign(SOURCES,{...})` dengan nama dan URL halaman.
 - `o[0]` selalu jawaban benar (diacak saat tampil). Empat pilihan, semuanya berbeda.
 - **Matematika:** `st` = langkah pembahasan pendek, bahasa anak, satu hitungan per langkah
-  (gambar dibuat otomatis dari teks langkah). `tr:"osn"`/`"omnas"`/`"iob"` untuk soal khusus
-  jalur lomba, `lv:2` (kelas 5) atau `lv:3` (kelas 6). Soal materi kelas 4 semester 2 ke atas
+  (gambar dibuat otomatis dari teks langkah). `tr:"osn"`/`"iob"` untuk soal khusus
+  jalur lomba (jangan `"omnas"`, lihat di bawah), `lv:2` (kelas 5) atau `lv:3` (kelas 6). Soal materi kelas 4 semester 2 ke atas
   juga didaftarkan di `UNIT_OF` (baris "pembaruan" di bawah `UNIT_OF`), lihat daftar `UNITS`.
   Soal jalur IOB Matematika wajib punya `ib` (tahap): 1 Rising Star (teka-teki ringan bergambar),
   2 Preliminary, 3 Challenge (paling sulit). Anak naik tahap setelah 2 latihan IOB berturut-turut
@@ -38,10 +38,15 @@ lalu ditulis ulang dengan kata-kata sendiri dan ditambahkan ke bank soal.
   `d` (1 Dasar kelas 3, 2 Menengah kelas 4–5, 3 Mahir kelas 5–6). Soal sinonim/antonim
   OMNAS pakai `t:"syn",tr:"omnas",lv:2`.
 
-- **Jalur OMNAS (Final Provinsi OMNAS-16, Level 2):** hanya memakai soal yang masuk kisi-kisi resmi.
-  Daftar materi dan jatah soalnya ada di `KISI`, dan `kisiOf(q)` menentukan materi tiap soal (ada di kedua
-  `index.html`). Soal baru `tr:"omnas"` sebaiknya diberi `kk`: Inggris `time`, `gram`, `place`, `syn`, `dlg`,
-  `text`, `tense`, `proc`; Matematika `des`, `arit`, `kpk`, `logika`, `sudut`, `luas`, `komb`. Teks bacaan baru
+- **Matematika tidak memakai OMNAS** (keputusan orang tua, 28 Des 2026: anak tidak ikut OMNAS Matematika).
+  Jangan menambah soal `tr:"omnas"` di Matematika; pakai umum (tanpa `tr`), `"osn"`, atau `"iob"`. Jalurnya
+  disembunyikan dengan `off:1` di `TRACKS`; soal dan kunci lamanya jangan dihapus karena dipakai riwayat dan kode simpan.
+- **Panjang latihan Matematika:** 10 soal, Bos 15 soal (`size` dan `bossSize` di `TRACKS`). Jangan dipanjangkan;
+  anak tidak suka latihan yang terlalu banyak soalnya.
+- **Jalur OMNAS Bahasa Inggris (Final Provinsi OMNAS-16, Level 2):** hanya memakai soal yang masuk kisi-kisi resmi.
+  Daftar materi dan jatah soalnya ada di `KISI`, dan `kisiOf(q)` menentukan materi tiap soal (di
+  `inggris/index.html`). Soal baru `tr:"omnas"` sebaiknya diberi `kk`: Inggris `time`, `gram`, `place`, `syn`, `dlg`,
+  `text`, `tense`, `proc`. Teks bacaan baru
   untuk OMNAS didaftarkan di `pas` dalam `kisiOf` (`text` atau `proc`). Gaya soal Inggris Level 2: modal
   (can't have, should have), relative pronoun, sinonim/antonim kata sulit, artikel dan preposisi, dialog.
 - **Susunan latihan OMNAS Inggris Level 2** meniru naskah Provinsi OMNAS-15 (`buildPaper`): 25 pilihan ganda
