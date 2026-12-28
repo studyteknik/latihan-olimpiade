@@ -117,7 +117,7 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
         <text class="fl" x="60" y="30" font-size="16" fill="#9b5de5">×</text><text class="fl" x="138" y="58" font-size="16" fill="#ffd84d">3</text></g>
       <g transform="translate(44 36) scale(.4)"><g class="bob" id="pipoM"></g></g>
     </svg></div>
-    <div class="info"><b>Pulau Angka</b><span class="sub">Matematika · OMNAS · IOB · OSN</span>
+    <div class="info"><b>Pulau Angka</b><span class="sub">Matematika · Umum · IOB · OSN</span>
       <div class="stats" id="sm"></div>
       <span class="go">Main ▶</span></div>
   </a>
@@ -184,12 +184,12 @@ details.box summary::-webkit-details-marker{display:none}details.box summary svg
   var NAMES={umum:'Umum',omnas:'OMNAS-16',iob:'IOB',osn:'OSN SD'};
   function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
   // Reads each game's own saved progress (same site, so the same browser storage)
-  function info(key,skey,def){
-    var s=read(key),st=read(skey)||{},at=(s&&s.attempts)||[],tr=st.track||def;
+  function info(key,skey,def,off){
+    var s=read(key),st=read(skey)||{},at=(s&&s.attempts)||[],tr=st.track||def;if(tr===off)tr=def;
     var coins=0,done=0,lv=0;at.forEach(function(a){if(!a.level)return;done++;coins+=(a.items||[]).filter(function(x){return x.ok}).length;if((a.track||'umum')===tr&&a.level>lv)lv=a.level});
     var next=lv+1,p=(st.progress||{})[tr],going=!!(p&&p.level===next&&(p.list||[]).some(function(x){return x.pick!==null&&x.pick!==undefined}));
     return {coins:coins,done:done,next:next,track:NAMES[tr]||tr,going:going,last:at.length?Math.max.apply(null,at.map(function(a){return a.at||0})):0}}
-  var m=info('mat-olymp-v1','mat-olymp-state-v1','omnas'),e=info('eng-olymp-v1','eng-olymp-state-v2','omnas');
+  var m=info('mat-olymp-v1','mat-olymp-state-v1','umum','omnas'),e=info('eng-olymp-v1','eng-olymp-state-v2','omnas');
   function stats(x){return '<span>'+COIN+x.coins+'</span><span>'+STAR+x.track+' · Latihan '+x.next+'</span>'+(x.going?'<span style="background:#fff3e8;border-color:#ff8a3d">belum selesai</span>':'')}
   document.getElementById('sm').innerHTML=stats(m);document.getElementById('se').innerHTML=stats(e);
   var wallet=window.HADIAH?HADIAH.balance():m.coins+e.coins;document.getElementById('coins').innerHTML=COIN+wallet;
