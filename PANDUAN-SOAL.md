@@ -105,7 +105,14 @@ Anak harus melihat sesuatu yang baru setiap minggu. Selain soal, setiap pembarua
    Cek hasilnya dengan screenshot sebelum dan sesudah semua langkah dibangun.
 2. **Tema minggu** (`TEMA` di `taman.js`): tambah 1 tema baru di akhir (langit, warna halaman,
    `sun`, `deco`; boleh menambah jenis `deco` baru di `deco()`). Tema berganti sendiri setiap Senin.
-3. **Toko Pipo** (`SHOP` di `hadiah.js`): tambah 2 barang `lim:1` baru di akhir.
+3. **Toko Pipo** (`SHOP` di `hadiah.js`): tambah **minimal 3** barang `lim:1` baru di akhir, dengan slot yang berbeda-beda
+   (`hat`, `face`, `neck`, `hand` dipegang di kiri x 0–18, `back`, `pet` teman kecil di kanan bawah x 54–80, `color`).
+   Stok disiapkan **beberapa minggu ke depan**: beri `mg` untuk minggu **pertama yang belum punya barang** (2 Jan 2027: stok
+   sudah ada sampai minggu 55), supaya toko tetap punya barang baru walaupun satu pembaruan terlewat. Barang dengan `mg` minggu depan
+   tampil sebagai bayangan "Datang hari Senin". Orang tua meminta aksesoris **selalu ada yang baru** dan tidak pernah habis.
+   Rak mingguan hanya berisi barang yang belum dimiliki anak (`limited`).
+3b. **Cerita Pipo** (`cerita.js`): tambah 1 bab baru di **akhir** `BAB` (5 episode, 4–8 kalimat pendek per episode), lihat bagian
+   "Cerita Pipo" di bawah.
 4. **Stiker mingguan** (`THEMES` di `hadiah.js`): tambah 1 tema stiker baru di akhir (ikon baru di `I` kalau perlu).
 5. **Event**: cek `SPECIAL` untuk hari spesial 2 minggu ke depan. Tambahkan kalau ada hari
    nasional yang cocok untuk anak (bukan hari raya agama tertentu).
@@ -132,7 +139,7 @@ kartun, atau merek yang sudah ada). Tidak ada tugas wajib tambahan untuk anak.
 
 ## Hadiah: stiker dan Toko Pipo (opsional, saat pembaruan mingguan)
 
-Toko dan stiker sudah berganti sendiri setiap Senin (`hadiah.js`): 3 barang "Edisi minggu ini"
+Toko dan stiker sudah berganti sendiri setiap Senin (`hadiah.js`): sampai 6 barang "Edisi minggu ini"
 dari daftar barang `lim:1`, dan satu tantangan mingguan dengan stiker bertema dari `THEMES`.
 Event muncul sendiri di hari Sabtu/Minggu, Rabu, dan hari spesial (`SPECIAL`).
 Kalau mau menambah variasi:
@@ -143,3 +150,20 @@ Kalau mau menambah variasi:
 - Tema stiker mingguan baru: tambahkan di **akhir** `THEMES` (ikon dari `I`, atau ikon baru di `I`).
 - Gambar harus orisinal, bukan karakter game atau kartun yang sudah ada.
 - Naikkan `hadiah.js?v=N` di `index.html`, `matematika/index.html`, dan `inggris/index.html`.
+
+## Cerita Pipo (`cerita.js`)
+
+Cerita petualangan bergambar di halaman utama. Satu latihan selesai membuka satu episode (paling banyak 3 tersimpan), jadi
+tidak ada tugas tambahan. Anak membaca, mencari benda tersembunyi, dan memilih jalan cerita.
+
+- Bab baru: tambahkan di **akhir** `BAB`. Jangan ubah, hapus, atau sisipkan bab atau episode lama, karena progres disimpan
+  sebagai jumlah episode yang sudah dibaca.
+- Isi bab: `id` unik, `n` judul, `h` id barang hadiah, `st` stiker (`id:'cr-bab4'`, ikon dari `I`), `ep` 5 episode. Barang hadiah
+  ditambahkan di akhir `SHOP` dengan `cerita:<nomor bab>`, `p:0`, tanpa `lim`.
+- Setiap bab punya minimal 1 `cari` (benda ditaruh di tempat kosong, jangan menutupi tokoh: dengan 2 tokoh, x sekitar 22, 185,
+  atau 342), 1 `pilih` dengan akibat yang terlihat, tempat baru di `LATAR`, dan kalau cocok tokoh baru di `TOKOH`.
+  Akhir episode dibuat penasaran. Pesan baik (berani, menolong, jujur, tidak menyerah) tanpa menggurui.
+- Cerita sejauh ini: Bab 1 Peta di Dalam Botol, Bab 2 Rimba Bisik, Bab 3 Gunung Naga Tidur. Tiga Mercusuar Cahaya padam karena
+  kristalnya diambil Kapten Capit, penjaga mercusuar yang kesepian, yang sekarang menjadi teman. Dua mercusuar sudah menyala.
+  Bab 4: mercusuar terakhir ada di atas awan. Tokoh: Pipo, Nara (burung hantu), Koko (dino kecil), Lumi (kunang-monster), Gora (naga tua).
+- Semua tokoh, tempat, dan cerita harus orisinal. Naikkan `cerita.js?v=N` di `index.html`. Cek setiap episode dengan screenshot.
